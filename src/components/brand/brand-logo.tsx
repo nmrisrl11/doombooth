@@ -15,9 +15,9 @@ const iconSizes = {
 } as const;
 
 const wordmarkSizes = {
-	sm: "text-base",
-	md: "text-lg",
-	lg: "text-2xl",
+	sm: "text-sm tracking-wide sm:text-base sm:tracking-wider",
+	md: "text-lg tracking-wider",
+	lg: "text-2xl tracking-wider",
 } as const;
 
 export function BrandLogo({
@@ -27,7 +27,7 @@ export function BrandLogo({
 	className,
 }: BrandLogoProps) {
 	return (
-		<div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
+		<div className={cn("inline-flex items-center gap-2 select-none sm:gap-2.5", className)}>
 			<img
 				src="/favicon.svg"
 				alt={showWordmark ? "" : APP_CONFIG.name}
@@ -38,10 +38,7 @@ export function BrandLogo({
 				<div className="flex flex-col leading-none">
 					<span
 						translate="no"
-						className={cn(
-							"font-display font-extrabold tracking-wider text-foreground",
-							wordmarkSizes[size],
-						)}
+						className={cn("font-display font-extrabold text-foreground", wordmarkSizes[size])}
 					>
 						{APP_CONFIG.name}
 					</span>
