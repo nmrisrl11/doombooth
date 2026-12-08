@@ -1,8 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-	<rect width="64" height="64" rx="14" fill="#070A09" />
-	<rect x="2" y="2" width="60" height="60" rx="12" stroke="#22C55E" stroke-opacity="0.35" stroke-width="1.5" />
-	<path d="M16 14H48L44 46L32 54L20 46L16 14Z" fill="#111715" stroke="#CBD5E1" stroke-width="2.2" stroke-linejoin="round" />
-	<path d="M22 28L29 30L23 33L22 28Z" fill="#4ADE80" />
-	<path d="M42 28L35 30L41 33L42 28Z" fill="#4ADE80" />
-	<path d="M26 41H38M28 45H36" stroke="#CBD5E1" stroke-width="1.8" stroke-linecap="round" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+	<defs>
+		<clipPath id="c"><rect width="256" height="256" rx="58" /></clipPath>
+		<clipPath id="b"><rect x="34" y="66" width="188" height="136" rx="36" /></clipPath>
+		<radialGradient id="bg" cx="30%" cy="16%" r="90%">
+			<stop offset="0%" stop-color="#86EFAC" />
+			<stop offset="44%" stop-color="#22C55E" />
+			<stop offset="100%" stop-color="#065F46" />
+		</radialGradient>
+		<radialGradient id="lw" cx="28%" cy="12%" r="58%">
+			<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32" />
+			<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+		</radialGradient>
+		<radialGradient id="vg" cx="88%" cy="92%" r="62%">
+			<stop offset="0%" stop-color="#022C22" stop-opacity="0.48" />
+			<stop offset="100%" stop-color="#022C22" stop-opacity="0" />
+		</radialGradient>
+		<filter id="cs" x="-18%" y="-18%" width="144%" height="148%">
+			<feDropShadow dx="6" dy="14" stdDeviation="9" flood-color="#022C22" flood-opacity="0.52" />
+			<feDropShadow dx="2" dy="4" stdDeviation="2.5" flood-color="#021F17" flood-opacity="0.35" />
+		</filter>
+		<filter id="ls" x="-20%" y="-20%" width="145%" height="145%">
+			<feDropShadow dx="3" dy="7" stdDeviation="5" flood-color="#020A07" flood-opacity="0.55" />
+		</filter>
+		<filter id="sg" x="-60%" y="-60%" width="220%" height="220%">
+			<feDropShadow dx="0" dy="0" stdDeviation="4.5" flood-color="#FFFFFF" flood-opacity="0.85" />
+		</filter>
+		<linearGradient id="bd" x1="48" y1="66" x2="208" y2="202" gradientUnits="userSpaceOnUse">
+			<stop offset="0%" stop-color="#2D4038" />
+			<stop offset="48%" stop-color="#15221C" />
+			<stop offset="100%" stop-color="#09110E" />
+		</linearGradient>
+		<linearGradient id="tp" x1="34" y1="66" x2="222" y2="108" gradientUnits="userSpaceOnUse">
+			<stop offset="0%" stop-color="#FFFFFF" />
+			<stop offset="52%" stop-color="#D8E2EC" />
+			<stop offset="100%" stop-color="#94A3B8" />
+		</linearGradient>
+		<linearGradient id="sh" x1="164" y1="50" x2="196" y2="70" gradientUnits="userSpaceOnUse">
+			<stop offset="0%" stop-color="#86EFAC" />
+			<stop offset="45%" stop-color="#22C55E" />
+			<stop offset="100%" stop-color="#15803D" />
+		</linearGradient>
+		<linearGradient id="fl" x1="58" y1="81" x2="84" y2="91" gradientUnits="userSpaceOnUse">
+			<stop offset="0%" stop-color="#FFFFFF" />
+			<stop offset="55%" stop-color="#BBF7D0" />
+			<stop offset="100%" stop-color="#4ADE80" />
+		</linearGradient>
+		<radialGradient id="lr" cx="32%" cy="26%" r="74%">
+			<stop offset="0%" stop-color="#FFFFFF" />
+			<stop offset="34%" stop-color="#CBD5E1" />
+			<stop offset="74%" stop-color="#475569" />
+			<stop offset="100%" stop-color="#0F172A" />
+		</radialGradient>
+		<radialGradient id="lg" cx="38%" cy="32%" r="66%">
+			<stop offset="0%" stop-color="#BBF7D0" />
+			<stop offset="36%" stop-color="#22C55E" />
+			<stop offset="76%" stop-color="#065F46" />
+			<stop offset="100%" stop-color="#022C22" />
+		</radialGradient>
+	</defs>
+	<g clip-path="url(#c)">
+		<rect width="256" height="256" rx="58" fill="url(#bg)" />
+		<rect width="256" height="256" rx="58" fill="url(#lw)" />
+		<rect width="256" height="256" rx="58" fill="url(#vg)" />
+		<g transform="rotate(-6 128 134)" filter="url(#cs)">
+			<rect x="165" y="51" width="32" height="20" rx="8.5" fill="url(#sh)" />
+			<rect x="170" y="54" width="21" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.72" />
+			<g clip-path="url(#b)">
+				<rect x="34" y="66" width="188" height="136" rx="36" fill="url(#bd)" />
+				<rect x="34" y="66" width="188" height="39" fill="url(#tp)" />
+				<rect x="34" y="104" width="188" height="5.5" fill="#22C55E" />
+				<rect x="34" y="104" width="188" height="2" fill="#BBF7D0" fill-opacity="0.65" />
+				<path d="M58 72H198" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round" />
+				<path d="M68 197H188" stroke="#4ADE80" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round" />
+			</g>
+			<rect x="34" y="66" width="188" height="136" rx="36" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="2.5" />
+			<rect x="54" y="78" width="35" height="16" rx="8" fill="#0B1611" stroke="#CBD5E1" stroke-opacity="0.6" stroke-width="1.5" />
+			<rect x="59" y="82" width="25" height="8" rx="4" fill="url(#fl)" />
+			<circle cx="192" cy="86" r="8.5" fill="#0B1611" stroke="#E2E8F0" stroke-opacity="0.75" stroke-width="1.8" />
+			<circle cx="192" cy="86" r="4.4" fill="#1E293B" />
+			<path d="M189.4 83.4A3.6 3.6 0 0 1 194.6 83.4" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.5" stroke-linecap="round" />
+			<g filter="url(#ls)">
+				<circle cx="128" cy="147" r="49" fill="url(#lr)" />
+				<circle cx="128" cy="147" r="38.5" fill="#070E0B" stroke="#334155" stroke-width="2" />
+				<circle cx="128" cy="147" r="30.5" fill="url(#lg)" />
+				<path d="M106 144L122.5 148.5L109.5 153.5L106 144Z" fill="#ECFDF5" />
+				<path d="M150 144L133.5 148.5L146.5 153.5L150 144Z" fill="#ECFDF5" />
+				<path d="M106 132C112 123 124 120 135 122" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="4.5" stroke-linecap="round" />
+				<circle cx="145" cy="130" r="2.8" fill="#FFFFFF" fill-opacity="0.6" />
+			</g>
+		</g>
+		<g filter="url(#sg)">
+			<path d="M206 28L211.5 44.5L228 50L211.5 55.5L206 72L200.5 55.5L184 50L200.5 44.5L206 28Z" fill="#FFFFFF" />
+			<path d="M180 26L182.4 32.6L189 35L182.4 37.4L180 44L177.6 37.4L171 35L177.6 32.6L180 26Z" fill="#DCFCE7" />
+		</g>
+		<rect x="2" y="2" width="252" height="252" rx="56" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="4" />
+	</g>
 </svg>

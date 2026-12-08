@@ -1,0 +1,22 @@
+{
+	"id": "/",
+	"name": "DOOMBOOTH",
+	"short_name": "DOOMBOOTH",
+	"description": "A 100% client-side browser photobooth inspired by Doomsday. Snap or upload photos, layer frames, filters, and custom SVG stickers, and export instantly.",
+	"lang": "en",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"background_color": "#070a09",
+	"theme_color": "#070a09",
+	"icons": [
+		{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+		{ "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+		{
+			"src": "/icons/icon-maskable-512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

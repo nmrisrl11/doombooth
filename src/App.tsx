@@ -1,4 +1,5 @@
 import { CameraIcon, ShieldCheckIcon, SparklesIcon, UploadIcon } from "lucide-react";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { Button } from "@/components/ui/button";
 import { APP_CONFIG } from "@/config/app";
 
@@ -12,12 +13,7 @@ export function App() {
 
 			<header className="relative z-10 border-b border-border/80 bg-background/80 backdrop-blur-sm">
 				<div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-					<div className="flex items-center gap-2.5">
-						<img src="/favicon.svg" alt="" className="size-8 rounded-md" />
-						<span className="font-display text-lg font-extrabold tracking-wider text-foreground">
-							{APP_CONFIG.name}
-						</span>
-					</div>
+					<BrandLogo size="md" />
 					<span className="rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-accent-glow">
 						TIMELINE // EARTH-616
 					</span>

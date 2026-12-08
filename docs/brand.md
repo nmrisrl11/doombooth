@@ -81,15 +81,18 @@ DOOMBOOTH should feel:
 
 - **Color Philosophy:** Obsidian Armor (`#070A09`) paired with Forged Silver (`#CBD5E1`) and Latverian Emerald (`#16A34A` / `#22C55E`) energy accents, with Rift Crimson (`#EF4444`) reserved strictly for live recording / incursion alert indicators.
 - **Typography:** `Syne` (bold wide display wordmark & poster titles), `Cinzel` (chiseled regal serif for Doom-themed frames), `Plus Jakarta Sans` (clean mobile-friendly UI), and `JetBrains Mono` (HUD timestamps, timeline codes, film-strip numbers).
-- **Logo Mark (Concept):** Geometric stylized metallic mask / fractured emerald monogram paired with bold uppercase `DOOMBOOTH` wordmark.
+- **Logo Mark (Finalized — A1-a Tilted Emerald Clay Camera):** Sculpted obsidian & brushed-titanium instant camera tilted `-6°` on a vibrant Latverian emerald radial-clay squircle, featuring a glowing emerald lens with symmetrical Doom eye-glints, top-left directional drop shadow, and a crisp white capturing spark above the shutter button. Full-bleed maskable source (80% safe-zone padded) saved at `docs/assets/brand/icon-maskable.svg`.
 
-### Planned Brand & Icon Asset Inventory (`public/`)
+### Brand & Icon Asset Inventory (`public/`)
 
-| Path                          | Size / Format                 | Usage                                         |
-| :---------------------------- | :---------------------------- | :-------------------------------------------- |
-| `public/favicon.svg`          | `64×64` SVG                   | Browser favicon and obsidian/emerald badge    |
-| `public/favicon.ico`          | `16 / 32 / 48` multi-size ICO | Legacy browser & Windows tab favicon          |
-| `public/apple-touch-icon.png` | `180×180` PNG                 | iOS home screen icon                          |
-| `public/og-image.jpg`         | `1200×630` JPEG               | Open Graph & Twitter/TikTok link preview card |
-| `public/icons/icon-192.png`   | `192×192` PNG                 | Web app manifest / Android icon               |
-| `public/icons/icon-512.png`   | `512×512` PNG                 | High-res PWA / splash icon                    |
+| Path                                 | Size / Format                 | Usage                                            |
+| :----------------------------------- | :---------------------------- | :----------------------------------------------- |
+| `public/favicon.svg`                 | `256×256` SVG                 | Primary browser favicon & navbar `<BrandLogo />` |
+| `public/favicon.ico`                 | `16 / 32 / 48` multi-size ICO | Legacy browser & Windows tab favicon             |
+| `public/apple-touch-icon.png`        | `180×180` PNG (full-bleed)    | iOS Home Screen icon                             |
+| `public/site.webmanifest`            | Web App Manifest              | PWA install metadata & icon declarations         |
+| `public/icons/favicon-16x16.png`     | `16×16` PNG                   | Small PNG favicon fallback                       |
+| `public/icons/favicon-32x32.png`     | `32×32` PNG                   | Standard PNG favicon fallback                    |
+| `public/icons/icon-192.png`          | `192×192` PNG                 | Android / manifest standard icon                 |
+| `public/icons/icon-512.png`          | `512×512` PNG                 | High-res PWA / splash icon                       |
+| `public/icons/icon-maskable-512.png` | `512×512` PNG (80% safe-zone) | Full-bleed maskable Android adaptive icon        |
