@@ -17,27 +17,27 @@
 
 ## Phase 1 — Core Layout Engine, ThemePack & Zustand Store
 
-- [ ] Define `src/themes/types.ts` and `src/config/app.ts` (including `DEFAULT_ENTRY_STEP: "hero" | "capture"`).
-- [ ] Implement `src/lib/layouts.ts` with exact slot geometry and `cover` crop math for:
+- [x] Define `src/themes/types.ts` and `src/config/app.ts` (including `DEFAULT_ENTRY_STEP: "hero" | "capture"`).
+- [x] Implement `src/lib/layouts.ts` with exact slot geometry and `cover` crop math for:
   - `strip-4` (`600×1800`)
   - `story-9-16` (`1080×1920`)
   - `poster-4-5` (`1080×1350`)
   - `grid-2-2` (`1080×1080`)
-- [ ] Implement `src/store/booth-store.ts` (step, layout, photo slots, frame, filter, stickers, stamp text, active sticker selection).
-- [ ] Write Vitest unit tests in `tests/layouts.test.ts` verifying slot bounds, aspect ratios, and crop math.
+- [x] Implement `src/store/booth-store.ts` (step, layout, photo slots, frame, filter, stickers, stamp text, active sticker selection).
+- [x] Write Vitest unit tests in `tests/layouts.test.ts` verifying slot bounds, aspect ratios, and crop math.
 
 ---
 
 ## Phase 2 — Doomsday Theme Pack (Frames, Filters & Custom SVGs)
 
-- [ ] Implement 5 canvas-compatible filters in `src/lib/filters.ts` (_Natural_, _Latverian Emerald_, _Brushed Chrome_, _Incursion Glitch_, _IMAX Noir_).
-- [ ] Build 5 themed frames in `src/themes/doomsday/frames.ts`:
+- [x] Implement 5 canvas-compatible filters in `src/lib/filters.ts` (_Natural_, _Latverian Emerald_, _Brushed Chrome_, _Incursion Glitch_, _IMAX Noir_).
+- [x] Build 5 themed frames in `src/themes/doomsday/frames.ts`:
   - _Obsidian Armor_, _Latverian Emerald_, _Doomsday Poster_, _Incursion HUD (`EARTH-616`)_, _Fractured Multiverse_.
-- [ ] Craft 15+ crisp original SVG stickers in `src/themes/doomsday/stickers.ts` across 3 categories:
+- [x] Craft 15+ crisp original SVG stickers in `src/themes/doomsday/stickers.ts` across 3 categories:
   - **Masks & Armor** (stylized metallic mask, hood silhouette, glowing emerald eyes)
   - **Arcane & Energy** (runic circle, emerald sparks, fractured portal rift)
   - **Hype Stamps** (`DOOM IS COMING`, `VARIANT DETECTED`, `OPENING WEEKEND`, `EARTH-616`, comic burst)
-- [ ] Build `src/lib/svg-loader.ts` and `src/lib/renderer.ts` (deterministic offscreen canvas compositor).
+- [x] Build `src/lib/svg-loader.ts` and `src/lib/renderer.ts` (deterministic offscreen canvas compositor).
 
 ---
 
