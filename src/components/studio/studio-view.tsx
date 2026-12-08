@@ -1,4 +1,5 @@
 import {
+	AlertCircleIcon,
 	ArrowLeftIcon,
 	CheckIcon,
 	DownloadIcon,
@@ -9,6 +10,8 @@ import {
 import { memo, useCallback, useEffect, useMemo, useRef } from "react";
 import { StickerOverlay } from "@/components/studio/sticker-overlay";
 import { StudioToolDock } from "@/components/studio/studio-tool-dock";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { type ExportStatus, useShare } from "@/hooks/use-share";
 import { getLayoutPreset } from "@/lib/layouts";
@@ -44,12 +47,12 @@ const ExportActionButtons = memo(function ExportActionButtons({
 			>
 				{status === "shared" ? (
 					<>
-						<CheckIcon aria-hidden="true" className="text-accent-glow" />
+						<CheckIcon data-icon="inline-start" aria-hidden="true" className="text-accent-glow" />
 						Shared
 					</>
 				) : (
 					<>
-						<Share2Icon aria-hidden="true" />
+						<Share2Icon data-icon="inline-start" aria-hidden="true" />
 						Share
 					</>
 				)}
@@ -62,17 +65,21 @@ const ExportActionButtons = memo(function ExportActionButtons({
 			>
 				{isExporting ? (
 					<>
-						<LoaderCircleIcon aria-hidden="true" className="animate-spin" />
+						<LoaderCircleIcon
+							data-icon="inline-start"
+							aria-hidden="true"
+							className="animate-spin"
+						/>
 						Exporting...
 					</>
 				) : status === "saved" ? (
 					<>
-						<CheckIcon aria-hidden="true" />
+						<CheckIcon data-icon="inline-start" aria-hidden="true" />
 						Saved PNG
 					</>
 				) : (
 					<>
-						<DownloadIcon aria-hidden="true" />
+						<DownloadIcon data-icon="inline-start" aria-hidden="true" />
 						Save Image
 					</>
 				)}
@@ -182,7 +189,7 @@ export function StudioView() {
 						onClick={() => setStep("capture")}
 						className="booth-tactile"
 					>
-						<ArrowLeftIcon aria-hidden="true" />
+						<ArrowLeftIcon data-icon="inline-start" aria-hidden="true" />
 						Retake Photos
 					</Button>
 					<Button
@@ -191,7 +198,7 @@ export function StudioView() {
 						onClick={() => resetSession("capture")}
 						className="booth-tactile text-muted-foreground hover:text-foreground"
 					>
-						<RotateCcwIcon aria-hidden="true" />
+						<RotateCcwIcon data-icon="inline-start" aria-hidden="true" />
 						New Booth
 					</Button>
 				</div>
@@ -208,30 +215,39 @@ export function StudioView() {
 			</div>
 
 			{share.errorMessage ? (
-				<p
-					role="alert"
-					className="rounded-lg border border-destructive/40 bg-destructive/10 px-3.5 py-2 text-xs text-destructive"
-				>
-					{share.errorMessage}
-				</p>
+				<Alert variant="destructive">
+					<AlertCircleIcon aria-hidden="true" />
+					<AlertDescription>{share.errorMessage}</AlertDescription>
+				</Alert>
 			) : null}
 
 			{/* Main 2-column Studio workspace */}
 			<div className="grid flex-1 items-start gap-6 lg:grid-cols-12">
-				{/* Left: Borderless Floating Interactive Canvas Stage */}
-				<div className="relative flex flex-col items-center justify-center lg:col-span-7">
-					<div className="mb-2.5 flex w-full max-w-lg items-center justify-between text-xs text-muted-foreground">
-						<span className="font-mono text-accent-silver">
+				{/* Left: Theatrical Floating Interactive Canvas Stage */}
+				<div className="relative flex flex-col items-center overflow-hidden rounded-2xl border border-border/70 bg-card/45 px-4 pt-4 pb-6 lg:col-span-7">
+					<div
+						aria-hidden="true"
+						className="booth-stage-glow pointer-events-none absolute inset-0"
+					/>
+					<div
+						aria-hidden="true"
+						className="booth-halftone pointer-events-none absolute inset-0 opacity-35"
+					/>
+
+					<div className="relative z-10 mb-3 flex w-full items-center justify-between gap-2 text-xs">
+						<Badge variant="secondary" className="font-mono text-[11px] uppercase">
 							{layout.name} · {layout.width}×{layout.height}
-						</span>
-						<span>
-							{stickers.length > 0 ? "Drag or rotate stickers" : "Pick a frame, filter, or sticker"}
+						</Badge>
+						<span className="text-muted-foreground">
+							{stickers.length > 0
+								? "Drag to move · Corner handle to scale"
+								: "Pick a frame, filter, or sticker"}
 						</span>
 					</div>
 
 					<div
 						style={{ aspectRatio: `${layout.width} / ${layout.height}` }}
-						className="relative max-h-[60dvh] w-auto max-w-full overflow-hidden rounded-xl border border-accent-silver/25 bg-[#070a09] shadow-[0_24px_64px_rgba(0,0,0,0.75)] lg:max-h-[68dvh]"
+						className="relative z-10 max-h-[60dvh] w-auto max-w-full overflow-hidden rounded-xl border border-accent-silver/25 bg-[#070a09] shadow-[0_24px_64px_rgba(0,0,0,0.75)] lg:max-h-[68dvh]"
 					>
 						<canvas
 							ref={canvasRef}
@@ -254,7 +270,7 @@ export function StudioView() {
 				</div>
 
 				{/* Right / Bottom: Responsive Studio Tool Dock */}
-				<div className="flex flex-col gap-4 lg:sticky lg:top-6 lg:col-span-5">
+				<div className="flex flex-col gap-4 lg:sticky lg:top-20 lg:col-span-5">
 					<StudioToolDock
 						theme={DOOMSDAY_THEME}
 						frameId={frameId}
@@ -271,7 +287,7 @@ export function StudioView() {
 					/>
 
 					{/* Mobile-only thumb-reach Export CTA bar */}
-					<div className="grid grid-cols-2 gap-2.5 lg:hidden">
+					<div className="booth-safe-bottom grid grid-cols-2 gap-2.5 lg:hidden">
 						<ExportActionButtons
 							status={share.status}
 							isExporting={share.isExporting}
