@@ -1,0 +1,22 @@
+export type EntryStep = "hero" | "capture";
+
+/**
+ * Switch to "capture" to enable Direct-to-Booth mode on `/`.
+ */
+export const DEFAULT_ENTRY_STEP: EntryStep = "hero";
+
+export const APP_CONFIG = {
+	name: "DOOMBOOTH",
+	tagline: "Step into the Incursion.",
+	subtitle: "Suit up. Snap. Share the Doom.",
+	privacyNote: "100% local in your browser · Photos never leave your device.",
+	disclaimer:
+		"Unofficial fan-made photobooth inspired by Doomsday. Not affiliated with or endorsed by Marvel Studios or Disney.",
+	maxStickers: 24,
+} as const;
+
+export function formatExportFilename(prefix = "doombooth", date = new Date()): string {
+	const pad = (value: number): string => String(value).padStart(2, "0");
+	const stamp = `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}-${pad(date.getHours())}${pad(date.getMinutes())}`;
+	return `${prefix}-${stamp}.png`;
+}
