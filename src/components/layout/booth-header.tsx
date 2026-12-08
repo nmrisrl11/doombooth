@@ -1,5 +1,16 @@
-import { memo } from "react";
+import { CameraIcon, LayoutGridIcon, MenuIcon, ShieldCheckIcon, UploadIcon } from "lucide-react";
+import { memo, useState } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import {
+	Sheet,
+	SheetContent,
+	SheetDescription,
+	SheetHeader,
+	SheetTitle,
+	SheetTrigger,
+} from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import type { BoothStep } from "@/themes/types";
 
@@ -7,16 +18,30 @@ interface BoothHeaderProps {
 	readonly step: BoothStep;
 	readonly canEnterStudio: boolean;
 	readonly onNavigate: (step: BoothStep) => void;
+	readonly onOpenCamera: () => void;
+	readonly onOpenUpload: () => void;
+	readonly onOpenPrivacy: () => void;
 }
 
 export const BoothHeader = memo(function BoothHeader({
 	step,
 	canEnterStudio,
 	onNavigate,
+	onOpenCamera,
+	onOpenUpload,
+	onOpenPrivacy,
 }: BoothHeaderProps) {
+	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
 	return (
-		<header className="relative z-20 border-b border-border/70 bg-background/90 backdrop-blur-sm">
-			<div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
+		<header className="sticky top-0 z-30 border-b border-border/70 bg-background/85 backdrop-blur-md">
+			{/* Subtle 1px Latverian emerald top energy seam */}
+			<div
+				aria-hidden="true"
+				className="h-px w-full bg-linear-to-r from-transparent via-primary/70 to-transparent"
+			/>
+
+			<div className="mx-auto flex h-15 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
 				<button
 					type="button"
 					onClick={() => onNavigate("hero")}
@@ -27,9 +52,113 @@ export const BoothHeader = memo(function BoothHeader({
 				</button>
 
 				{step === "hero" ? (
-					<span className="shrink-0 font-mono text-[11px] tracking-wider whitespace-nowrap text-muted-foreground">
-						<span className="hidden sm:inline">EARTH-616 · </span>DEC 2026
-					</span>
+					<>
+						{/* Centered cinema-microsite navigation on desktop */}
+						<nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
+							<a
+								href="#formats"
+								className="font-mono text-xs tracking-widest text-muted-foreground uppercase transition-colors hover:text-foreground"
+							>
+								Formats
+							</a>
+							<span aria-hidden="true" className="font-mono text-xs text-border">
+								/
+							</span>
+							<button
+								type="button"
+								onClick={onOpenUpload}
+								className="font-mono text-xs tracking-widest text-muted-foreground uppercase transition-colors hover:text-foreground"
+							>
+								Upload
+							</button>
+							<span aria-hidden="true" className="font-mono text-xs text-border">
+								/
+							</span>
+							<button
+								type="button"
+								onClick={onOpenPrivacy}
+								className="font-mono text-xs tracking-widest text-muted-foreground uppercase transition-colors hover:text-foreground"
+							>
+								Privacy
+							</button>
+						</nav>
+
+						{/* Right CTA + Mobile Sheet */}
+						<div className="flex shrink-0 items-center gap-2">
+							<Button size="sm" onClick={onOpenCamera} className="booth-tactile">
+								<CameraIcon data-icon="inline-start" aria-hidden="true" />
+								<span>Open Booth</span>
+							</Button>
+
+							<Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+								<SheetTrigger asChild>
+									<Button
+										size="icon-sm"
+										variant="outline"
+										aria-label="Open menu"
+										className="md:hidden"
+									>
+										<MenuIcon aria-hidden="true" />
+									</Button>
+								</SheetTrigger>
+								<SheetContent side="right" className="border-l border-border bg-card">
+									<SheetHeader>
+										<SheetTitle className="font-display text-xl font-bold tracking-widest text-foreground uppercase">
+											DOOMBOOTH
+										</SheetTitle>
+										<SheetDescription>100% browser-based Doomsday photobooth.</SheetDescription>
+									</SheetHeader>
+
+									<Separator />
+
+									<div className="flex flex-col gap-2 px-4">
+										<Button
+											className="w-full justify-start"
+											onClick={() => {
+												setMobileMenuOpen(false);
+												onOpenCamera();
+											}}
+										>
+											<CameraIcon data-icon="inline-start" aria-hidden="true" />
+											Open Camera Booth
+										</Button>
+										<Button
+											variant="outline"
+											className="w-full justify-start"
+											onClick={() => {
+												setMobileMenuOpen(false);
+												onOpenUpload();
+											}}
+										>
+											<UploadIcon data-icon="inline-start" aria-hidden="true" />
+											Upload Photo
+										</Button>
+										<Button
+											variant="ghost"
+											className="w-full justify-start text-muted-foreground hover:text-foreground"
+											asChild
+										>
+											<a href="#formats" onClick={() => setMobileMenuOpen(false)}>
+												<LayoutGridIcon data-icon="inline-start" aria-hidden="true" />
+												View Export Formats
+											</a>
+										</Button>
+										<Button
+											variant="ghost"
+											className="w-full justify-start text-muted-foreground hover:text-foreground"
+											onClick={() => {
+												setMobileMenuOpen(false);
+												onOpenPrivacy();
+											}}
+										>
+											<ShieldCheckIcon data-icon="inline-start" aria-hidden="true" />
+											Privacy &amp; Local Processing
+										</Button>
+									</div>
+								</SheetContent>
+							</Sheet>
+						</div>
+					</>
 				) : (
 					<nav
 						aria-label="Booth steps"
@@ -40,7 +169,7 @@ export const BoothHeader = memo(function BoothHeader({
 							aria-current={step === "capture" ? "step" : undefined}
 							onClick={() => onNavigate("capture")}
 							className={cn(
-								"booth-tactile rounded-md px-2 py-1 font-mono text-[11px] font-medium whitespace-nowrap sm:px-3 sm:text-xs",
+								"booth-tactile rounded-md px-2.5 py-1 font-mono text-[11px] font-medium whitespace-nowrap sm:px-3 sm:text-xs",
 								step === "capture"
 									? "bg-primary/20 text-foreground"
 									: "text-muted-foreground hover:text-foreground",
@@ -54,7 +183,7 @@ export const BoothHeader = memo(function BoothHeader({
 							aria-current={step === "studio" ? "step" : undefined}
 							onClick={() => onNavigate("studio")}
 							className={cn(
-								"booth-tactile rounded-md px-2 py-1 font-mono text-[11px] font-medium whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-40 sm:px-3 sm:text-xs",
+								"booth-tactile rounded-md px-2.5 py-1 font-mono text-[11px] font-medium whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-40 sm:px-3 sm:text-xs",
 								step === "studio"
 									? "bg-primary/20 text-foreground"
 									: "text-muted-foreground hover:text-foreground",
