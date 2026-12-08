@@ -10,14 +10,14 @@ type BrandLogoProps = {
 
 const iconSizes = {
 	sm: "size-7",
-	md: "size-9",
-	lg: "size-12",
+	md: "size-8",
+	lg: "size-11",
 } as const;
 
 const wordmarkSizes = {
-	sm: "text-sm tracking-wide sm:text-base sm:tracking-wider",
-	md: "text-lg tracking-wider",
-	lg: "text-2xl tracking-wider",
+	sm: "text-lg tracking-[0.12em]",
+	md: "text-xl tracking-[0.14em]",
+	lg: "text-3xl tracking-[0.14em]",
 } as const;
 
 export function BrandLogo({
@@ -27,23 +27,23 @@ export function BrandLogo({
 	className,
 }: BrandLogoProps) {
 	return (
-		<div className={cn("inline-flex items-center gap-2 select-none sm:gap-2.5", className)}>
+		<div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
 			<img
 				src="/favicon.svg"
 				alt={showWordmark ? "" : APP_CONFIG.name}
 				aria-hidden={showWordmark}
-				className={cn("shrink-0 rounded-lg", iconSizes[size])}
+				className={cn("shrink-0", iconSizes[size])}
 			/>
 			{showWordmark ? (
 				<div className="flex flex-col leading-none">
 					<span
 						translate="no"
-						className={cn("font-display font-extrabold text-foreground", wordmarkSizes[size])}
+						className={cn("font-display font-bold text-foreground uppercase", wordmarkSizes[size])}
 					>
 						{APP_CONFIG.name}
 					</span>
 					{showSublabel ? (
-						<span className="mt-0.5 font-mono text-[11px] tracking-wide text-muted-foreground">
+						<span className="mt-0.5 font-mono text-[10px] tracking-widest text-muted-foreground">
 							DEC 2026 · EARTH-616
 						</span>
 					) : null}

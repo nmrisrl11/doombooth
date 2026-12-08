@@ -1,6 +1,6 @@
 import type { FrameDefinition, FrameDrawContext, Rect } from "@/themes/types";
 
-const FONT_DISPLAY = '"Syne Variable", "Syne", sans-serif';
+const FONT_DISPLAY = '"Oswald Variable", "Oswald", sans-serif';
 const FONT_REGAL = '"Cinzel Variable", "Cinzel", serif';
 const FONT_MONO = '"JetBrains Mono Variable", "JetBrains Mono", monospace';
 

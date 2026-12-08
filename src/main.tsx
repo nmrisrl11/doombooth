@@ -1,7 +1,7 @@
 import "@fontsource-variable/cinzel";
 import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/oswald";
 import "@fontsource-variable/plus-jakarta-sans";
-import "@fontsource-variable/syne";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "@/App";

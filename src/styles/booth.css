@@ -2,6 +2,11 @@
 	background: radial-gradient(ellipse at top, rgba(34, 197, 94, 0.16), transparent 68%);
 }
 
+.booth-halftone {
+	background-image: radial-gradient(rgba(203, 213, 225, 0.08) 1px, transparent 1px);
+	background-size: 16px 16px;
+}
+
 .booth-tactile {
 	transition:
 		transform 140ms var(--ease-out-tactical),
@@ -33,6 +38,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
 	.booth-tactile:active:not(:disabled) {
 		transform: none;
 	}
