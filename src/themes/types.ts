@@ -1,0 +1,138 @@
+export type LayoutId = "strip-4" | "story-9-16" | "poster-4-5" | "grid-2-2";
+
+export type BoothStep = "hero" | "capture" | "studio";
+
+export type StickerCategory = "masks" | "arcane" | "stamps";
+
+export interface Rect {
+	readonly x: number;
+	readonly y: number;
+	readonly width: number;
+	readonly height: number;
+	readonly radius?: number;
+}
+
+export interface SafeZones {
+	readonly top: number;
+	readonly bottom: number;
+	readonly left: number;
+	readonly right: number;
+}
+
+export interface LayoutPreset {
+	readonly id: LayoutId;
+	readonly name: string;
+	readonly shortLabel: string;
+	readonly aspectLabel: string;
+	readonly width: number;
+	readonly height: number;
+	readonly slotCount: number;
+	readonly slots: readonly Rect[];
+	readonly footerRect: Rect;
+	readonly safeZones: SafeZones;
+}
+
+export interface CapturedPhoto {
+	readonly id: string;
+	readonly src: string;
+	readonly width: number;
+	readonly height: number;
+	readonly isObjectUrl?: boolean;
+	readonly mirrored?: boolean;
+	readonly capturedAt: number;
+}
+
+/**
+ * Normalized sticker transform in logical canvas space (`0..1`).
+ * Guarantees pixel-identical placement between the interactive overlay and full-res export.
+ */
+export interface PlacedSticker {
+	readonly id: string;
+	readonly stickerId: string;
+	/** Center X normalized to `[0, 1]` of canvas width. */
+	readonly x: number;
+	/** Center Y normalized to `[0, 1]` of canvas height. */
+	readonly y: number;
+	/** Sticker width relative to canvas width (e.g., `0.24` = 24% of canvas width). */
+	readonly scale: number;
+	/** Clockwise rotation in degrees. */
+	readonly rotation: number;
+	readonly flipX: boolean;
+}
+
+export interface ThemePalette {
+	readonly background: string;
+	readonly surface: string;
+	readonly surfaceElevated: string;
+	readonly foreground: string;
+	readonly muted: string;
+	readonly primary: string;
+	readonly primaryHover: string;
+	readonly accentGlow: string;
+	readonly accentSilver: string;
+	readonly danger: string;
+}
+
+export interface FrameDrawContext {
+	readonly ctx: CanvasRenderingContext2D;
+	readonly layout: LayoutPreset;
+	readonly stampText: string;
+	readonly watermark: string;
+	readonly palette: ThemePalette;
+}
+
+export interface FrameDefinition {
+	readonly id: string;
+	readonly name: string;
+	readonly description: string;
+	readonly accentHex: string;
+	readonly previewBg: string;
+	readonly supportedLayouts?: readonly LayoutId[];
+	readonly drawBackground: (context: FrameDrawContext) => void;
+	readonly drawOverlay: (context: FrameDrawContext) => void;
+}
+
+export interface FilterDefinition {
+	readonly id: string;
+	readonly name: string;
+	readonly shortLabel: string;
+	/** CSS filter string for fast live preview & baseline canvas pass. */
+	readonly cssFilter: string;
+	/** CSS gradient swatch for filter selector UI. */
+	readonly swatchGradient: string;
+	/** Optional deterministic Canvas 2D post-processing pass applied per photo slot. */
+	readonly applyToSlot?: (ctx: CanvasRenderingContext2D, rect: Rect) => void;
+}
+
+export interface StickerDefinition {
+	readonly id: string;
+	readonly name: string;
+	readonly category: StickerCategory;
+	/** Intrinsic width / height ratio matching the SVG viewBox. */
+	readonly aspectRatio: number;
+	/** Default width relative to logical canvas width. */
+	readonly defaultScale: number;
+	/** Self-contained SVG markup (`xmlns` + `viewBox`). */
+	readonly svg: string;
+}
+
+export interface StampPreset {
+	readonly id: string;
+	readonly label: string;
+	readonly text: string;
+}
+
+export interface ThemePack {
+	readonly id: string;
+	readonly name: string;
+	readonly tagline: string;
+	readonly watermark: string;
+	readonly defaultFrameId: string;
+	readonly defaultFilterId: string;
+	readonly defaultStampText: string;
+	readonly palette: ThemePalette;
+	readonly frames: readonly FrameDefinition[];
+	readonly filters: readonly FilterDefinition[];
+	readonly stickers: readonly StickerDefinition[];
+	readonly stamps: readonly StampPreset[];
+}

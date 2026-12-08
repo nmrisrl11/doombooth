@@ -1,0 +1,268 @@
+import { create } from "zustand";
+import { APP_CONFIG, DEFAULT_ENTRY_STEP } from "@/config/app";
+import { clamp, DEFAULT_LAYOUT_ID, getLayoutPreset } from "@/lib/layouts";
+import { DOOMSDAY_THEME } from "@/themes/doomsday";
+import type {
+	BoothStep,
+	CapturedPhoto,
+	LayoutId,
+	PlacedSticker,
+	StickerDefinition,
+	ThemePack,
+} from "@/themes/types";
+
+const MAX_STAMP_LENGTH = 48;
+const MIN_STICKER_SCALE = 0.06;
+const MAX_STICKER_SCALE = 0.9;
+
+function revokePhotoIfObjectUrl(photo: CapturedPhoto | null | undefined): void {
+	if (
+		photo?.isObjectUrl &&
+		typeof URL !== "undefined" &&
+		typeof URL.revokeObjectURL === "function"
+	) {
+		URL.revokeObjectURL(photo.src);
+	}
+}
+
+function createEmptySlots(layoutId: LayoutId): (CapturedPhoto | null)[] {
+	const count = getLayoutPreset(layoutId).slotCount;
+	return Array.from({ length: count }, () => null);
+}
+
+function createStickerInstanceId(): string {
+	if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+		return crypto.randomUUID();
+	}
+	return `stk-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function normalizeRotation(degrees: number): number {
+	const wrapped = ((((degrees + 180) % 360) + 360) % 360) - 180;
+	return Object.is(wrapped, -0) ? 0 : wrapped;
+}
+
+export interface StickerPatch {
+	readonly x?: number;
+	readonly y?: number;
+	readonly scale?: number;
+	readonly rotation?: number;
+	readonly flipX?: boolean;
+}
+
+export interface BoothState {
+	readonly step: BoothStep;
+	readonly layoutId: LayoutId;
+	readonly slots: readonly (CapturedPhoto | null)[];
+	readonly frameId: string;
+	readonly filterId: string;
+	readonly stampText: string;
+	readonly showStamp: boolean;
+	readonly stickers: readonly PlacedSticker[];
+	readonly selectedStickerId: string | null;
+
+	setStep: (step: BoothStep) => void;
+	setLayoutId: (layoutId: LayoutId) => void;
+	setSlotPhoto: (index: number, photo: CapturedPhoto) => void;
+	clearSlotPhoto: (index: number) => void;
+	clearAllPhotos: () => void;
+	setFrameId: (frameId: string) => void;
+	setFilterId: (filterId: string) => void;
+	setStampText: (text: string) => void;
+	setShowStamp: (show: boolean) => void;
+	addSticker: (sticker: Pick<StickerDefinition, "id" | "defaultScale">) => string | null;
+	updateSticker: (id: string, patch: StickerPatch) => void;
+	toggleStickerFlipX: (id: string) => void;
+	bringStickerToFront: (id: string) => void;
+	removeSticker: (id: string) => void;
+	clearStickers: () => void;
+	selectSticker: (id: string | null) => void;
+	resetSession: (nextStep?: BoothStep) => void;
+}
+
+export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
+	return create<BoothState>((set, get) => ({
+		step: DEFAULT_ENTRY_STEP,
+		layoutId: DEFAULT_LAYOUT_ID,
+		slots: createEmptySlots(DEFAULT_LAYOUT_ID),
+		frameId: theme.defaultFrameId,
+		filterId: theme.defaultFilterId,
+		stampText: theme.defaultStampText,
+		showStamp: true,
+		stickers: [],
+		selectedStickerId: null,
+
+		setStep: (step) => set({ step }),
+
+		setLayoutId: (layoutId) => {
+			const current = get();
+			if (current.layoutId === layoutId) return;
+
+			const nextCount = getLayoutPreset(layoutId).slotCount;
+			// Clean up any overflow Object URLs when switching from 4-slot to 1-slot layout.
+			for (let i = nextCount; i < current.slots.length; i++) {
+				revokePhotoIfObjectUrl(current.slots[i]);
+			}
+
+			const nextSlots: (CapturedPhoto | null)[] = Array.from(
+				{ length: nextCount },
+				(_, idx) => current.slots[idx] ?? null,
+			);
+
+			set({ layoutId, slots: nextSlots });
+		},
+
+		setSlotPhoto: (index, photo) => {
+			const current = get();
+			if (index < 0 || index >= current.slots.length) {
+				revokePhotoIfObjectUrl(photo);
+				return;
+			}
+
+			const previous = current.slots[index];
+			if (previous && previous.src !== photo.src) {
+				revokePhotoIfObjectUrl(previous);
+			}
+
+			const nextSlots = current.slots.slice();
+			nextSlots[index] = photo;
+			set({ slots: nextSlots });
+		},
+
+		clearSlotPhoto: (index) => {
+			const current = get();
+			if (index < 0 || index >= current.slots.length) return;
+
+			const previous = current.slots[index];
+			if (!previous) return;
+			revokePhotoIfObjectUrl(previous);
+
+			const nextSlots = current.slots.slice();
+			nextSlots[index] = null;
+			set({ slots: nextSlots });
+		},
+
+		clearAllPhotos: () => {
+			const current = get();
+			for (const slot of current.slots) {
+				revokePhotoIfObjectUrl(slot);
+			}
+			set({ slots: createEmptySlots(current.layoutId) });
+		},
+
+		setFrameId: (frameId) => set({ frameId }),
+
+		setFilterId: (filterId) => set({ filterId }),
+
+		setStampText: (text) => set({ stampText: text.slice(0, MAX_STAMP_LENGTH) }),
+
+		setShowStamp: (showStamp) => set({ showStamp }),
+
+		addSticker: (stickerDef) => {
+			const current = get();
+			if (current.stickers.length >= APP_CONFIG.maxStickers) {
+				return null;
+			}
+
+			const preset = getLayoutPreset(current.layoutId);
+			const safeTopNorm = preset.safeZones.top / preset.height;
+			const safeBottomNorm = 1 - preset.safeZones.bottom / preset.height;
+			const centerY = (safeTopNorm + safeBottomNorm) / 2;
+
+			// Small deterministic stagger so consecutive taps don't hide each other.
+			const offsetIndex = current.stickers.length % 5;
+			const staggerX = (offsetIndex - 2) * 0.03;
+			const staggerY = (offsetIndex - 2) * 0.025;
+
+			const id = createStickerInstanceId();
+			const placed: PlacedSticker = {
+				id,
+				stickerId: stickerDef.id,
+				x: clamp(0.5 + staggerX, 0.15, 0.85),
+				y: clamp(centerY + staggerY, 0.15, 0.82),
+				scale: clamp(stickerDef.defaultScale, MIN_STICKER_SCALE, MAX_STICKER_SCALE),
+				rotation: 0,
+				flipX: false,
+			};
+
+			set({
+				stickers: [...current.stickers, placed],
+				selectedStickerId: id,
+			});
+			return id;
+		},
+
+		updateSticker: (id, patch) => {
+			set((state) => {
+				let changed = false;
+				const nextStickers = state.stickers.map((item) => {
+					if (item.id !== id) return item;
+					changed = true;
+					return {
+						...item,
+						x: patch.x !== undefined ? clamp(patch.x, 0.02, 0.98) : item.x,
+						y: patch.y !== undefined ? clamp(patch.y, 0.02, 0.98) : item.y,
+						scale:
+							patch.scale !== undefined
+								? clamp(patch.scale, MIN_STICKER_SCALE, MAX_STICKER_SCALE)
+								: item.scale,
+						rotation:
+							patch.rotation !== undefined ? normalizeRotation(patch.rotation) : item.rotation,
+						flipX: patch.flipX !== undefined ? patch.flipX : item.flipX,
+					};
+				});
+				return changed ? { stickers: nextStickers } : state;
+			});
+		},
+
+		toggleStickerFlipX: (id) => {
+			set((state) => ({
+				stickers: state.stickers.map((item) =>
+					item.id === id ? { ...item, flipX: !item.flipX } : item,
+				),
+			}));
+		},
+
+		bringStickerToFront: (id) => {
+			set((state) => {
+				const idx = state.stickers.findIndex((item) => item.id === id);
+				if (idx === -1 || idx === state.stickers.length - 1) return state;
+				const target = state.stickers[idx];
+				const next = state.stickers.filter((item) => item.id !== id);
+				next.push(target);
+				return { stickers: next };
+			});
+		},
+
+		removeSticker: (id) => {
+			set((state) => ({
+				stickers: state.stickers.filter((item) => item.id !== id),
+				selectedStickerId: state.selectedStickerId === id ? null : state.selectedStickerId,
+			}));
+		},
+
+		clearStickers: () => set({ stickers: [], selectedStickerId: null }),
+
+		selectSticker: (selectedStickerId) => set({ selectedStickerId }),
+
+		resetSession: (nextStep) => {
+			const current = get();
+			for (const slot of current.slots) {
+				revokePhotoIfObjectUrl(slot);
+			}
+			set({
+				step: nextStep ?? DEFAULT_ENTRY_STEP,
+				layoutId: DEFAULT_LAYOUT_ID,
+				slots: createEmptySlots(DEFAULT_LAYOUT_ID),
+				frameId: theme.defaultFrameId,
+				filterId: theme.defaultFilterId,
+				stampText: theme.defaultStampText,
+				showStamp: true,
+				stickers: [],
+				selectedStickerId: null,
+			});
+		},
+	}));
+}
+
+export const useBoothStore = createBoothStore(DOOMSDAY_THEME);

@@ -1,0 +1,103 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { APP_CONFIG, DEFAULT_ENTRY_STEP } from "@/config/app";
+import { createBoothStore } from "@/store/booth-store";
+import { DOOMSDAY_THEME } from "@/themes/doomsday";
+import type { CapturedPhoto } from "@/themes/types";
+
+function makePhoto(id: string, isObjectUrl = true): CapturedPhoto {
+	return {
+		id,
+		src: `blob:https://doombooth.local/${id}`,
+		width: 1280,
+		height: 720,
+		isObjectUrl,
+		capturedAt: 1700000000000,
+	};
+}
+
+describe("booth-store", () => {
+	afterEach(() => {
+		vi.restoreAllMocks();
+	});
+
+	it("initializes with theme defaults and entry step", () => {
+		const store = createBoothStore(DOOMSDAY_THEME);
+		const state = store.getState();
+
+		expect(state.step).toBe(DEFAULT_ENTRY_STEP);
+		expect(state.layoutId).toBe("strip-4");
+		expect(state.slots).toHaveLength(4);
+		expect(state.frameId).toBe(DOOMSDAY_THEME.defaultFrameId);
+		expect(state.filterId).toBe(DOOMSDAY_THEME.defaultFilterId);
+		expect(state.stampText).toBe(DOOMSDAY_THEME.defaultStampText);
+		expect(state.stickers).toHaveLength(0);
+	});
+
+	it("preserves slots on layout change and revokes overflow object URLs", () => {
+		const revokeSpy = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+		const store = createBoothStore(DOOMSDAY_THEME);
+
+		store.getState().setSlotPhoto(0, makePhoto("p1"));
+		store.getState().setSlotPhoto(1, makePhoto("p2"));
+		store.getState().setSlotPhoto(2, makePhoto("p3"));
+
+		store.getState().setLayoutId("story-9-16");
+		expect(store.getState().slots).toHaveLength(1);
+		expect(store.getState().slots[0]?.id).toBe("p1");
+		expect(revokeSpy).toHaveBeenCalledTimes(2);
+		expect(revokeSpy).toHaveBeenCalledWith("blob:https://doombooth.local/p2");
+		expect(revokeSpy).toHaveBeenCalledWith("blob:https://doombooth.local/p3");
+	});
+
+	it("revokes object URLs when replacing, clearing, or resetting photos", () => {
+		const revokeSpy = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+		const store = createBoothStore(DOOMSDAY_THEME);
+
+		store.getState().setSlotPhoto(0, makePhoto("old"));
+		store.getState().setSlotPhoto(0, makePhoto("new"));
+		expect(revokeSpy).toHaveBeenCalledWith("blob:https://doombooth.local/old");
+
+		store.getState().clearSlotPhoto(0);
+		expect(revokeSpy).toHaveBeenCalledWith("blob:https://doombooth.local/new");
+		expect(store.getState().slots[0]).toBeNull();
+
+		store.getState().setSlotPhoto(1, makePhoto("keep-until-reset"));
+		store.getState().resetSession("capture");
+		expect(revokeSpy).toHaveBeenCalledWith("blob:https://doombooth.local/keep-until-reset");
+		expect(store.getState().step).toBe("capture");
+	});
+
+	it("manages stickers with clamping, z-order, flip, and max limit", () => {
+		const store = createBoothStore(DOOMSDAY_THEME);
+		const sample = DOOMSDAY_THEME.stickers[0];
+
+		const firstId = store.getState().addSticker(sample);
+		const secondId = store.getState().addSticker(sample);
+		expect(firstId).toBeTruthy();
+		expect(secondId).toBeTruthy();
+		expect(store.getState().selectedStickerId).toBe(secondId);
+
+		store.getState().updateSticker(firstId!, { x: 2, y: -1, scale: 5, rotation: 270 });
+		const updated = store.getState().stickers.find((s) => s.id === firstId)!;
+		expect(updated.x).toBe(0.98);
+		expect(updated.y).toBe(0.02);
+		expect(updated.scale).toBe(0.9);
+		expect(updated.rotation).toBe(-90);
+
+		store.getState().toggleStickerFlipX(firstId!);
+		expect(store.getState().stickers.find((s) => s.id === firstId)?.flipX).toBe(true);
+
+		store.getState().bringStickerToFront(firstId!);
+		expect(store.getState().stickers.at(-1)?.id).toBe(firstId);
+
+		store.getState().removeSticker(secondId!);
+		expect(store.getState().stickers).toHaveLength(1);
+		expect(store.getState().selectedStickerId).toBeNull();
+
+		// Enforces maxStickers cap
+		for (let i = 0; i < APP_CONFIG.maxStickers + 5; i++) {
+			store.getState().addSticker(sample);
+		}
+		expect(store.getState().stickers).toHaveLength(APP_CONFIG.maxStickers);
+	});
+});
