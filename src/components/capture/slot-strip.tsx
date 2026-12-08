@@ -1,5 +1,7 @@
-import { ImagePlusIcon, RotateCcwIcon, Trash2Icon } from "lucide-react";
+import { CameraIcon, ImagePlusIcon, RotateCcwIcon, Trash2Icon } from "lucide-react";
 import { memo } from "react";
+import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import type { CapturedPhoto } from "@/themes/types";
 
@@ -21,110 +23,132 @@ export const SlotStrip = memo(function SlotStrip({
 	onClearSlot,
 }: SlotStripProps) {
 	return (
-		<div className="flex flex-col gap-2.5">
-			<div className="flex items-center justify-between">
-				<span className="font-mono text-xs text-accent-silver">
-					CAPTURED SLOTS ({slots.filter(Boolean).length}/{slots.length})
-				</span>
-				<span className="text-xs text-muted-foreground">Tap any slot to retake or replace</span>
-			</div>
+		<div className={cn("grid gap-3", slots.length === 1 ? "grid-cols-1" : "grid-cols-2")}>
+			{slots.map((photo, index) => {
+				const isTarget = index === activeIndex;
+				const slotNumber = String(index + 1).padStart(2, "0");
 
-			<div
-				className={cn(
-					"grid gap-2.5",
-					slots.length === 1 ? "max-w-55 grid-cols-1" : "grid-cols-2 sm:grid-cols-4",
-				)}
-			>
-				{slots.map((photo, index) => {
-					const isTarget = index === activeIndex;
-					const slotNumber = String(index + 1).padStart(2, "0");
-
-					return (
-						<div
-							key={`slot-${index}`}
+				return (
+					<div
+						key={`slot-${index}`}
+						className={cn(
+							"group relative overflow-hidden rounded-xl border bg-background/80 transition-[border-color,box-shadow] duration-150",
+							isTarget
+								? "border-primary ring-2 ring-primary/30"
+								: "border-border/80 hover:border-accent-silver/40",
+						)}
+					>
+						<button
+							type="button"
+							disabled={disabled}
+							onClick={() => onSelectSlot(index)}
+							aria-label={
+								photo
+									? `Select slot ${slotNumber} to retake`
+									: `Select empty slot ${slotNumber} for next capture`
+							}
 							className={cn(
-								"group relative overflow-hidden rounded-xl border bg-surface transition-[border-color,box-shadow] duration-150",
-								isTarget
-									? "border-primary ring-2 ring-primary/35"
-									: "border-border hover:border-accent-silver/40",
+								"booth-tactile relative block w-full overflow-hidden text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed",
+								slots.length === 1 ? "aspect-4/3" : "aspect-4/3",
 							)}
 						>
-							<button
-								type="button"
-								disabled={disabled}
-								onClick={() => onSelectSlot(index)}
-								aria-label={
-									photo
-										? `Select slot ${slotNumber} to retake`
-										: `Select empty slot ${slotNumber} for next capture`
-								}
-								className="booth-tactile relative block aspect-4/3 w-full overflow-hidden text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed"
-							>
-								{photo ? (
+							{photo ? (
+								<>
 									<img
 										src={photo.src}
 										alt={`Captured photo slot ${slotNumber}`}
-										className="size-full object-cover"
+										draggable={false}
+										className="size-full object-cover select-none"
 									/>
-								) : (
-									<div className="flex size-full flex-col items-center justify-center gap-1 bg-surface-elevated/45 text-muted-foreground">
-										<span className="font-mono text-sm font-medium text-accent-silver">
-											{slotNumber}
-										</span>
-										<span className="text-[11px]">{isTarget ? "Ready" : "Empty"}</span>
-									</div>
-								)}
-
-								<span
+									<div
+										aria-hidden="true"
+										className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-linear-to-b from-background/75 via-background/30 to-transparent"
+									/>
+								</>
+							) : (
+								<div
 									className={cn(
-										"absolute top-1.5 left-1.5 rounded px-1.5 py-0.5 font-mono text-[10px]",
+										"flex size-full flex-col items-center justify-center gap-1.5 px-3 text-center transition-colors",
 										isTarget
-											? "bg-primary text-primary-foreground"
-											: "bg-background/80 text-accent-silver",
+											? "bg-primary/5 text-foreground"
+											: "bg-surface/40 text-muted-foreground",
 									)}
 								>
-									{slotNumber}
-								</span>
-							</button>
-
-							{/* Compact per-slot controls */}
-							<div className="flex items-center justify-between border-t border-border/70 bg-background/60 px-2 py-1">
-								<button
-									type="button"
-									disabled={disabled}
-									onClick={() => onReplaceSlot(index)}
-									aria-label={`Upload replacement photo for slot ${slotNumber}`}
-									className="booth-tactile inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-accent-silver hover:bg-surface-elevated hover:text-foreground disabled:opacity-45"
-								>
-									{photo ? (
-										<>
-											<RotateCcwIcon aria-hidden="true" className="size-3" />
-											<span>Replace</span>
-										</>
+									{isTarget ? (
+										<CameraIcon aria-hidden="true" className="size-4 text-accent-glow" />
 									) : (
-										<>
-											<ImagePlusIcon aria-hidden="true" className="size-3" />
-											<span>Upload</span>
-										</>
+										<ImagePlusIcon aria-hidden="true" className="size-4 text-muted-foreground/75" />
 									)}
-								</button>
+									<span className="font-mono text-[11px] tracking-wider uppercase">
+										{isTarget ? "Next shot" : "Empty"}
+									</span>
+								</div>
+							)}
 
-								{photo ? (
-									<button
+							{/* Single top-left slot index badge */}
+							<span
+								className={cn(
+									"pointer-events-none absolute top-2 left-2 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-medium",
+									isTarget
+										? "bg-primary text-primary-foreground"
+										: "border border-border/70 bg-background/85 text-accent-silver",
+								)}
+							>
+								{slotNumber}
+							</span>
+						</button>
+
+						{/* Compact top-right overlay actions (no repetitive bottom bars) */}
+						<div className="absolute top-1.5 right-1.5 z-10 flex items-center gap-1">
+							<Tooltip>
+								<TooltipTrigger asChild>
+									<Button
 										type="button"
+										size="icon-sm"
+										variant="secondary"
 										disabled={disabled}
-										onClick={() => onClearSlot(index)}
-										aria-label={`Remove photo from slot ${slotNumber}`}
-										className="booth-tactile rounded p-1 text-muted-foreground hover:bg-destructive/15 hover:text-destructive disabled:opacity-45"
+										onClick={() => onReplaceSlot(index)}
+										aria-label={
+											photo
+												? `Replace photo in slot ${slotNumber}`
+												: `Upload photo into slot ${slotNumber}`
+										}
+										className="booth-tactile size-7 border border-border/70 bg-background/85 text-accent-silver backdrop-blur-xs hover:bg-surface-elevated hover:text-foreground"
 									>
-										<Trash2Icon aria-hidden="true" className="size-3.5" />
-									</button>
-								) : null}
-							</div>
+										{photo ? (
+											<RotateCcwIcon aria-hidden="true" />
+										) : (
+											<ImagePlusIcon aria-hidden="true" />
+										)}
+									</Button>
+								</TooltipTrigger>
+								<TooltipContent side="top">
+									{photo ? "Replace from gallery" : "Upload into slot"}
+								</TooltipContent>
+							</Tooltip>
+
+							{photo ? (
+								<Tooltip>
+									<TooltipTrigger asChild>
+										<Button
+											type="button"
+											size="icon-sm"
+											variant="secondary"
+											disabled={disabled}
+											onClick={() => onClearSlot(index)}
+											aria-label={`Remove photo from slot ${slotNumber}`}
+											className="booth-tactile size-7 border border-border/70 bg-background/85 text-muted-foreground backdrop-blur-xs hover:border-destructive/50 hover:bg-destructive/15 hover:text-destructive"
+										>
+											<Trash2Icon aria-hidden="true" />
+										</Button>
+									</TooltipTrigger>
+									<TooltipContent side="top">Clear slot</TooltipContent>
+								</Tooltip>
+							) : null}
 						</div>
-					);
-				})}
-			</div>
+					</div>
+				);
+			})}
 		</div>
 	);
 });

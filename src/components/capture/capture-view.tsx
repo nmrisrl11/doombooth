@@ -1,9 +1,11 @@
 import {
+	AlertCircleIcon,
 	ArrowRightIcon,
 	CameraIcon,
 	CameraOffIcon,
 	FlipHorizontal2Icon,
 	RefreshCwIcon,
+	ShieldCheckIcon,
 	SwitchCameraIcon,
 	TimerIcon,
 	Trash2Icon,
@@ -13,7 +15,21 @@ import {
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { LayoutSelector } from "@/components/capture/layout-selector";
 import { SlotStrip } from "@/components/capture/slot-strip";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+	Card,
+	CardContent,
+	CardDescription,
+	CardFooter,
+	CardHeader,
+	CardTitle,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useCamera } from "@/hooks/use-camera";
 import { filesToCapturedPhotos } from "@/lib/image-upload";
 import { getLayoutPreset } from "@/lib/layouts";
@@ -23,6 +39,7 @@ import type { LayoutId } from "@/themes/types";
 
 export type CaptureInputMode = "camera" | "upload";
 type CountdownOption = 0 | 3 | 5;
+type CapturePace = "manual" | "auto";
 
 const COUNTDOWN_OPTIONS: readonly CountdownOption[] = [0, 3, 5];
 
@@ -44,6 +61,7 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 	const isReadyForStudio = filledCount === preset.slotCount;
 
 	const [mode, setMode] = useState<CaptureInputMode>(initialMode);
+	const [capturePace, setCapturePace] = useState<CapturePace>("manual");
 	const [countdownSeconds, setCountdownSeconds] = useState<CountdownOption>(3);
 	const [rawActiveSlotIndex, setActiveSlotIndex] = useState<number>(0);
 	const activeSlotIndex = rawActiveSlotIndex < preset.slotCount ? rawActiveSlotIndex : 0;
@@ -149,7 +167,7 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 	const runCaptureSequence = useCallback(async () => {
 		if (camera.status !== "ready" || isCapturingSequence) return;
 
-		// Build target queue: remaining empty slots from activeSlotIndex onward, or single active slot retake.
+		// Manual mode snaps only the active slot; Auto mode sequences through all remaining empty slots.
 		const emptyIndices: number[] = [];
 		for (let i = 0; i < preset.slotCount; i++) {
 			const idx = (activeSlotIndex + i) % preset.slotCount;
@@ -157,7 +175,8 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 				emptyIndices.push(idx);
 			}
 		}
-		const targets = emptyIndices.length > 0 ? emptyIndices : [activeSlotIndex];
+		const isAutoSequence = capturePace === "auto" && preset.slotCount > 1;
+		const targets = isAutoSequence && emptyIndices.length > 0 ? emptyIndices : [activeSlotIndex];
 
 		const token = ++sequenceTokenRef.current;
 		setIsCapturingSequence(true);
@@ -186,6 +205,17 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 			if (photo) {
 				setSlotPhoto(targetSlot, photo);
 				setStatusAnnouncement(`Captured slot ${targetSlot + 1} of ${preset.slotCount}.`);
+
+				// In manual mode, auto-advance focus to the next empty slot for effortless single-shot pacing.
+				if (!isAutoSequence && preset.slotCount > 1) {
+					for (let offset = 1; offset < preset.slotCount; offset++) {
+						const candidate = (targetSlot + offset) % preset.slotCount;
+						if (!slots[candidate]) {
+							setActiveSlotIndex(candidate);
+							break;
+						}
+					}
+				}
 			}
 
 			// Brief beat between sequential multi-slot snaps so the user can pose.
@@ -205,6 +235,7 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 		preset.slotCount,
 		activeSlotIndex,
 		slots,
+		capturePace,
 		countdownSeconds,
 		waitMs,
 		triggerFlash,
@@ -291,106 +322,150 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 	);
 
 	return (
-		<section className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 lg:py-8">
+		<section className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-4 py-6 sm:px-6 lg:py-8">
 			{/* Screen-reader live region for countdown & capture feedback */}
 			<div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
 				{statusAnnouncement}
 			</div>
 
-			{/* Top controls bar: Layout selector + Camera/Upload mode switch */}
-			<div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-				<div className="w-full lg:max-w-md">
-					<LayoutSelector
-						value={layoutId}
-						disabled={isCapturingSequence}
-						onChange={handleLayoutChange}
-					/>
-				</div>
+			{/* Unified full-width Format Bar: Format ToggleGroup left, live canvas spec right */}
+			<div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/80 bg-card/85 p-1.5">
+				<LayoutSelector
+					value={layoutId}
+					disabled={isCapturingSequence}
+					onChange={handleLayoutChange}
+				/>
 
-				<div
-					role="tablist"
-					aria-label="Capture source"
-					className="grid grid-cols-2 gap-1.5 rounded-xl border border-border bg-surface p-1.5 sm:w-fit"
-				>
-					<button
-						type="button"
-						role="tab"
-						aria-selected={mode === "camera"}
-						onClick={() => handleModeChange("camera")}
-						className={cn(
-							"booth-tactile inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-medium",
-							mode === "camera"
-								? "bg-primary text-primary-foreground"
-								: "text-muted-foreground hover:bg-surface-elevated hover:text-foreground",
-						)}
-					>
-						<CameraIcon aria-hidden="true" className="size-4" />
-						<span>Live Camera</span>
-					</button>
-					<button
-						type="button"
-						role="tab"
-						aria-selected={mode === "upload"}
-						onClick={() => handleModeChange("upload")}
-						className={cn(
-							"booth-tactile inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-medium",
-							mode === "upload"
-								? "bg-primary text-primary-foreground"
-								: "text-muted-foreground hover:bg-surface-elevated hover:text-foreground",
-						)}
-					>
-						<UploadIcon aria-hidden="true" className="size-4" />
-						<span>Upload Photo</span>
-					</button>
+				<div className="hidden items-center gap-2.5 pr-3 font-mono text-xs lg:flex">
+					<span className="text-foreground uppercase">{preset.name}</span>
+					<span aria-hidden="true" className="text-border">
+						/
+					</span>
+					<span className="text-muted-foreground">
+						{preset.width}×{preset.height} px
+					</span>
 				</div>
 			</div>
 
-			{/* Main stage grid: Viewfinder/Upload left, Slots & Continue CTA right */}
-			<div className="grid flex-1 items-start gap-6 lg:grid-cols-12">
-				{/* Left: Camera Viewfinder OR Upload Dropzone */}
-				<div className="flex flex-col gap-4 lg:col-span-7">
+			{/* Main equal-height 2-column stage: Capture/Upload Card (left) & Film Roll Card (right) */}
+			<div className="grid flex-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+				{/* Left: Unified Stage Card with contextual Source Tabs docked inside */}
+				<Card className="flex h-full flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card/85 p-2 shadow-2xl ring-0 lg:col-span-7">
+					{/* Stage Header: Source Tabs directly above what they control + live slot indicator */}
+					<div className="flex flex-wrap items-center justify-between gap-2 px-0.5 pb-2">
+						<Tabs
+							value={mode}
+							onValueChange={(nextValue) => handleModeChange(nextValue as CaptureInputMode)}
+							className="w-full sm:w-auto"
+						>
+							<TabsList className="grid w-full grid-cols-2 rounded-xl border border-border/75 bg-background/80 p-1 group-data-horizontal/tabs:h-10 sm:w-auto">
+								<TabsTrigger
+									value="camera"
+									className="booth-tactile h-full rounded-lg border border-transparent px-3.5 text-xs font-medium text-muted-foreground hover:text-foreground data-active:border-white/15 data-active:bg-surface-elevated data-active:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-none [&[data-state=active]_svg]:text-accent-glow"
+								>
+									<CameraIcon aria-hidden="true" />
+									<span>Live Camera</span>
+								</TabsTrigger>
+								<TabsTrigger
+									value="upload"
+									className="booth-tactile h-full rounded-lg border border-transparent px-3.5 text-xs font-medium text-muted-foreground hover:text-foreground data-active:border-white/15 data-active:bg-surface-elevated data-active:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-none [&[data-state=active]_svg]:text-accent-glow"
+								>
+									<UploadIcon aria-hidden="true" />
+									<span>Upload Photo</span>
+								</TabsTrigger>
+							</TabsList>
+						</Tabs>
+
+						<div className="flex w-full items-center justify-between gap-2.5 sm:w-auto sm:justify-end">
+							{mode === "camera" && preset.slotCount > 1 ? (
+								<div className="inline-flex h-10 items-center rounded-xl border border-border/75 bg-background/80 p-1">
+									<ToggleGroup
+										type="single"
+										size="sm"
+										spacing={1}
+										value={capturePace}
+										disabled={isCapturingSequence}
+										aria-label="Capture pace mode"
+										onValueChange={(nextValue) => {
+											if (nextValue) {
+												setCapturePace(nextValue as CapturePace);
+											}
+										}}
+									>
+										<Tooltip>
+											<TooltipTrigger asChild>
+												<span className="inline-flex">
+													<ToggleGroupItem
+														value="manual"
+														className="booth-tactile h-8 rounded-lg border border-transparent px-2.5 text-xs font-medium text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground data-[state=on]:border-white/15 data-[state=on]:bg-surface-elevated data-[state=on]:text-foreground"
+													>
+														Manual
+													</ToggleGroupItem>
+												</span>
+											</TooltipTrigger>
+											<TooltipContent side="bottom">Snap 1 photo per shutter press</TooltipContent>
+										</Tooltip>
+										<Tooltip>
+											<TooltipTrigger asChild>
+												<span className="inline-flex">
+													<ToggleGroupItem
+														value="auto"
+														className="booth-tactile h-8 rounded-lg border border-transparent px-2.5 text-xs font-medium text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground data-[state=on]:border-white/15 data-[state=on]:bg-surface-elevated data-[state=on]:text-foreground"
+													>
+														Auto
+													</ToggleGroupItem>
+												</span>
+											</TooltipTrigger>
+											<TooltipContent side="bottom">
+												Auto-capture all remaining empty slots
+											</TooltipContent>
+										</Tooltip>
+									</ToggleGroup>
+								</div>
+							) : null}
+
+							<div className="inline-flex items-center gap-2 pr-1.5 font-mono text-[11px] text-accent-silver">
+								<span
+									aria-hidden="true"
+									className={cn(
+										"size-2 rounded-full",
+										mode === "upload"
+											? "bg-accent-glow"
+											: camera.status === "ready"
+												? "bg-accent-glow"
+												: "bg-destructive",
+									)}
+								/>
+								<span>
+									SLOT {String(activeSlotIndex + 1).padStart(2, "0")}/
+									{String(preset.slotCount).padStart(2, "0")}
+								</span>
+							</div>
+						</div>
+					</div>
+
+					{/* Concentric inner viewport: flex-1 stretches smoothly to match Film Roll height */}
 					{mode === "camera" ? (
-						<div className="relative overflow-hidden rounded-2xl border border-border bg-[#050807] shadow-2xl">
-							<div className="relative aspect-4/3 w-full overflow-hidden sm:aspect-16/10">
+						<>
+							<div className="relative min-h-72 w-full flex-1 overflow-hidden rounded-xl border border-border/60 bg-[#050807] sm:min-h-88">
 								<video
 									ref={camera.videoRef}
 									playsInline
 									muted
 									autoPlay
 									className={cn(
-										"size-full object-cover transition-opacity duration-200",
+										"absolute inset-0 size-full object-cover transition-opacity duration-200",
 										camera.mirrored && "-scale-x-100",
 										camera.status === "ready" ? "opacity-100" : "opacity-0",
 									)}
 								/>
 
-								{/* Tactical Corner HUD Ticks */}
-								<div aria-hidden="true" className="pointer-events-none absolute inset-4">
-									<span className="absolute top-0 left-0 h-5 w-5 border-t-2 border-l-2 border-accent-glow/80" />
-									<span className="absolute top-0 right-0 h-5 w-5 border-t-2 border-r-2 border-accent-glow/80" />
-									<span className="absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-accent-glow/80" />
-									<span className="absolute right-0 bottom-0 h-5 w-5 border-r-2 border-b-2 border-accent-glow/80" />
-								</div>
-
-								{/* Top HUD status chip */}
-								<div className="pointer-events-none absolute top-4 right-4 left-4 z-10 flex items-center justify-between">
-									<span className="inline-flex items-center gap-2 rounded-md border border-border/80 bg-background/90 px-2.5 py-1 font-mono text-[11px] text-foreground">
-										<span
-											aria-hidden="true"
-											className={cn(
-												"size-2 rounded-full",
-												camera.status === "ready" ? "bg-primary" : "bg-destructive",
-											)}
-										/>
-										<span>
-											SLOT {String(activeSlotIndex + 1).padStart(2, "0")}/
-											{String(preset.slotCount).padStart(2, "0")}
-										</span>
-									</span>
-
-									<span className="rounded-md border border-border/80 bg-background/90 px-2.5 py-1 font-mono text-[11px] text-accent-silver">
-										{preset.name.toUpperCase()}
-									</span>
+								{/* Clean Tactical Corner HUD Ticks */}
+								<div aria-hidden="true" className="pointer-events-none absolute inset-3.5">
+									<span className="absolute top-0 left-0 size-4 border-t-2 border-l-2 border-accent-glow/75" />
+									<span className="absolute top-0 right-0 size-4 border-t-2 border-r-2 border-accent-glow/75" />
+									<span className="absolute bottom-0 left-0 size-4 border-b-2 border-l-2 border-accent-glow/75" />
+									<span className="absolute right-0 bottom-0 size-4 border-r-2 border-b-2 border-accent-glow/75" />
 								</div>
 
 								{/* Countdown numeral overlay */}
@@ -440,7 +515,7 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 														onClick={camera.retry}
 														className="booth-tactile"
 													>
-														<RefreshCwIcon aria-hidden="true" />
+														<RefreshCwIcon data-icon="inline-start" aria-hidden="true" />
 														Retry Camera
 													</Button>
 													<Button
@@ -448,7 +523,7 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 														onClick={() => handleModeChange("upload")}
 														className="booth-tactile"
 													>
-														<UploadIcon aria-hidden="true" />
+														<UploadIcon data-icon="inline-start" aria-hidden="true" />
 														Upload Photo
 													</Button>
 												</div>
@@ -458,36 +533,44 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 								) : null}
 							</div>
 
-							{/* Camera Controls Bar */}
-							<div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-surface px-4 py-3.5">
-								{/* Countdown selector */}
-								<div
-									role="group"
-									aria-label="Shutter countdown timer"
-									className="inline-flex items-center gap-1 rounded-lg border border-border bg-background/70 p-1"
-								>
-									<TimerIcon aria-hidden="true" className="mx-1.5 size-3.5 text-accent-silver" />
-									{COUNTDOWN_OPTIONS.map((sec) => (
-										<button
-											key={sec}
-											type="button"
-											disabled={isCapturingSequence}
-											aria-pressed={countdownSeconds === sec}
-											onClick={() => setCountdownSeconds(sec)}
-											className={cn(
-												"booth-tactile rounded-md px-2.5 py-1 font-mono text-xs disabled:opacity-50",
-												countdownSeconds === sec
-													? "bg-primary text-primary-foreground"
-													: "text-muted-foreground hover:text-foreground",
-											)}
-										>
-											{sec === 0 ? "Off" : `${sec}s`}
-										</button>
-									))}
+							{/* Mathematically Centered 3-Column Camera Control Deck */}
+							<div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-0.5 pt-2.5 pb-1">
+								{/* Left: Recessed Timer Well */}
+								<div className="inline-flex h-10 w-fit items-center gap-1 justify-self-start rounded-xl border border-border/75 bg-background/80 p-1">
+									<TimerIcon
+										aria-hidden="true"
+										className={cn(
+											"ml-1.5 hidden size-3.5 transition-colors sm:block",
+											countdownSeconds > 0 ? "text-accent-glow" : "text-muted-foreground",
+										)}
+									/>
+									<ToggleGroup
+										type="single"
+										size="sm"
+										spacing={1}
+										value={String(countdownSeconds)}
+										disabled={isCapturingSequence}
+										aria-label="Shutter countdown timer"
+										onValueChange={(nextValue) => {
+											if (nextValue) {
+												setCountdownSeconds(Number(nextValue) as CountdownOption);
+											}
+										}}
+									>
+										{COUNTDOWN_OPTIONS.map((sec) => (
+											<ToggleGroupItem
+												key={sec}
+												value={String(sec)}
+												className="booth-tactile h-8 rounded-lg border border-transparent px-2.5 font-mono text-xs text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground data-[state=on]:border-white/15 data-[state=on]:bg-surface-elevated data-[state=on]:text-foreground"
+											>
+												{sec === 0 ? "Off" : `${sec}s`}
+											</ToggleGroupItem>
+										))}
+									</ToggleGroup>
 								</div>
 
-								{/* Tactile Shutter Button (Forged Silver ring + Latverian Emerald core) */}
-								<div className="flex items-center gap-2">
+								{/* Center: Dead-Center Tactile Shutter Button */}
+								<div className="flex items-center justify-center justify-self-center">
 									{isCapturingSequence ? (
 										<Button
 											variant="destructive"
@@ -495,7 +578,7 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 											onClick={cancelSequence}
 											className="booth-tactile h-12 rounded-full px-5"
 										>
-											<XIcon aria-hidden="true" />
+											<XIcon data-icon="inline-start" aria-hidden="true" />
 											Cancel
 										</Button>
 									) : (
@@ -504,134 +587,218 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 											disabled={camera.status !== "ready"}
 											onClick={() => void runCaptureSequence()}
 											aria-label={
+												capturePace === "auto" &&
+												preset.slotCount > 1 &&
 												filledCount < preset.slotCount
-													? `Snap ${preset.slotCount - filledCount} remaining photo${preset.slotCount - filledCount > 1 ? "s" : ""}`
-													: `Retake slot ${activeSlotIndex + 1}`
+													? `Auto-snap ${preset.slotCount - filledCount} remaining photo${preset.slotCount - filledCount > 1 ? "s" : ""}`
+													: slots[activeSlotIndex]
+														? `Retake slot ${activeSlotIndex + 1}`
+														: `Snap slot ${activeSlotIndex + 1}`
 											}
-											className="booth-tactile group relative flex size-16 items-center justify-center rounded-full border-[3px] border-accent-silver bg-background p-1.5 shadow-[0_0_24px_rgba(22,163,74,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-45"
+											className="booth-tactile group relative flex size-15 items-center justify-center rounded-full border-[3px] border-accent-silver bg-background p-1.5 shadow-[0_0_24px_rgba(22,163,74,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-45"
 										>
 											<span className="size-full rounded-full bg-primary transition-colors duration-150 group-hover:bg-primary/90" />
 										</button>
 									)}
 								</div>
 
-								{/* Mirror & Camera Switch */}
-								<div className="flex items-center gap-1.5">
-									<Button
-										type="button"
-										size="icon"
-										variant={camera.mirrored ? "secondary" : "outline"}
-										disabled={isCapturingSequence || camera.status !== "ready"}
-										onClick={camera.toggleMirror}
-										aria-label={
-											camera.mirrored ? "Disable mirror preview" : "Enable mirror preview"
-										}
-										aria-pressed={camera.mirrored}
-										title="Mirror"
-										className="booth-tactile"
-									>
-										<FlipHorizontal2Icon aria-hidden="true" />
-									</Button>
-									<Button
-										type="button"
-										size="icon"
-										variant="outline"
-										disabled={isCapturingSequence || camera.status !== "ready"}
-										onClick={camera.toggleFacingMode}
-										aria-label="Switch front or rear camera"
-										title="Switch Camera"
-										className="booth-tactile"
-									>
-										<SwitchCameraIcon aria-hidden="true" />
-									</Button>
+								{/* Right: Matching Recessed Camera Well (Mirror & Switch) */}
+								<div className="inline-flex h-10 w-fit items-center gap-1 justify-self-end rounded-xl border border-border/75 bg-background/80 p-1">
+									<Tooltip>
+										<TooltipTrigger asChild>
+											<button
+												type="button"
+												disabled={isCapturingSequence || camera.status !== "ready"}
+												onClick={camera.toggleMirror}
+												aria-label={
+													camera.mirrored ? "Disable mirror preview" : "Enable mirror preview"
+												}
+												aria-pressed={camera.mirrored}
+												className={cn(
+													"booth-tactile inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-45 sm:px-3",
+													camera.mirrored
+														? "border-white/15 bg-surface-elevated text-foreground"
+														: "border-transparent text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground",
+												)}
+											>
+												<FlipHorizontal2Icon
+													aria-hidden="true"
+													className={cn("size-3.5", camera.mirrored && "text-accent-glow")}
+												/>
+												<span className="hidden sm:inline">Mirror</span>
+											</button>
+										</TooltipTrigger>
+										<TooltipContent side="top">
+											{camera.mirrored ? "Mirror preview is on" : "Mirror preview is off"}
+										</TooltipContent>
+									</Tooltip>
+
+									<span aria-hidden="true" className="h-4 w-px bg-border/80" />
+
+									<Tooltip>
+										<TooltipTrigger asChild>
+											<button
+												type="button"
+												disabled={isCapturingSequence || camera.status !== "ready"}
+												onClick={camera.toggleFacingMode}
+												aria-label="Switch front or rear camera"
+												className="booth-tactile inline-flex h-8 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-accent-silver hover:bg-surface-elevated/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-45 sm:px-3"
+											>
+												<SwitchCameraIcon aria-hidden="true" className="size-3.5" />
+												<span className="hidden sm:inline">Switch</span>
+											</button>
+										</TooltipTrigger>
+										<TooltipContent side="top">Switch front / rear camera</TooltipContent>
+									</Tooltip>
 								</div>
 							</div>
-						</div>
+						</>
 					) : (
-						/* Upload Dropzone Mode */
-						<div
-							onDragOver={(event) => {
-								event.preventDefault();
-								setIsDraggingFiles(true);
-							}}
-							onDragLeave={() => setIsDraggingFiles(false)}
-							onDrop={handleDrop}
-							className={cn(
-								"flex min-h-85 flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center transition-colors duration-150 sm:min-h-100",
-								isDraggingFiles
-									? "border-primary bg-primary/10"
-									: "border-border bg-surface/80 hover:border-accent-silver/40",
-							)}
-						>
-							<div className="mb-4 flex size-14 items-center justify-center rounded-2xl border border-border bg-surface-elevated text-accent-glow">
-								<UploadIcon aria-hidden="true" className="size-6" />
+						/* Upload Dropzone Mode: matches Camera card height seamlessly */
+						<>
+							<div
+								onDragOver={(event) => {
+									event.preventDefault();
+									setIsDraggingFiles(true);
+								}}
+								onDragLeave={() => setIsDraggingFiles(false)}
+								onDrop={handleDrop}
+								className={cn(
+									"relative flex min-h-72 flex-1 flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed p-8 text-center transition-colors duration-150 sm:min-h-88",
+									isDraggingFiles
+										? "border-primary bg-primary/10"
+										: "border-border/80 bg-background/75 hover:border-accent-silver/40",
+								)}
+							>
+								<div
+									aria-hidden="true"
+									className="booth-halftone pointer-events-none absolute inset-0 opacity-35"
+								/>
+
+								<div className="relative z-10 flex flex-col items-center">
+									<div className="mb-4 flex size-13 items-center justify-center rounded-xl border border-border bg-surface-elevated text-accent-glow">
+										<UploadIcon aria-hidden="true" className="size-6" />
+									</div>
+
+									<h2 className="font-display text-2xl font-bold tracking-wide text-foreground uppercase">
+										Upload{" "}
+										{preset.slotCount > 1 ? `up to ${preset.slotCount} photos` : "your photo"}
+									</h2>
+									<p className="mt-2 max-w-sm text-sm text-muted-foreground">
+										Drop images here or browse your device gallery to fill your film roll.
+									</p>
+
+									<label htmlFor={bulkFileInputId} className="sr-only">
+										Choose photos to upload
+									</label>
+									<input
+										id={bulkFileInputId}
+										ref={bulkFileInputRef}
+										type="file"
+										accept="image/*"
+										multiple={preset.slotCount > 1}
+										onChange={(event) => {
+											if (event.target.files && event.target.files.length > 0) {
+												void handleBulkUploadFiles(event.target.files);
+												event.target.value = "";
+											}
+										}}
+										className="sr-only"
+									/>
+
+									<Button
+										size="lg"
+										onClick={() => bulkFileInputRef.current?.click()}
+										className="booth-tactile mt-6"
+									>
+										<UploadIcon data-icon="inline-start" aria-hidden="true" />
+										Choose {preset.slotCount > 1 ? "Photos" : "Photo"}
+									</Button>
+
+									{uploadError ? (
+										<Alert variant="destructive" className="mt-5 max-w-sm">
+											<AlertCircleIcon aria-hidden="true" />
+											<AlertDescription>{uploadError}</AlertDescription>
+										</Alert>
+									) : null}
+								</div>
 							</div>
 
-							<h2 className="font-display text-xl font-bold text-foreground">
-								Upload {preset.slotCount > 1 ? `up to ${preset.slotCount} photos` : "your photo"}
-							</h2>
-							<p className="mt-2 max-w-sm text-sm text-muted-foreground">
-								Drop images here or browse your device gallery. Photos stay strictly on your device.
-							</p>
-
-							<label htmlFor={bulkFileInputId} className="sr-only">
-								Choose photos to upload
-							</label>
-							<input
-								id={bulkFileInputId}
-								ref={bulkFileInputRef}
-								type="file"
-								accept="image/*"
-								multiple={preset.slotCount > 1}
-								onChange={(event) => {
-									if (event.target.files && event.target.files.length > 0) {
-										void handleBulkUploadFiles(event.target.files);
-										event.target.value = "";
-									}
-								}}
-								className="sr-only"
-							/>
-
-							<Button
-								size="lg"
-								onClick={() => bulkFileInputRef.current?.click()}
-								className="booth-tactile mt-6"
-							>
-								<UploadIcon aria-hidden="true" />
-								Choose {preset.slotCount > 1 ? "Photos" : "Photo"}
-							</Button>
-
-							{uploadError ? (
-								<p role="alert" className="mt-4 text-xs font-medium text-destructive">
-									{uploadError}
-								</p>
-							) : null}
-						</div>
+							{/* Matching bottom footer strip so Camera & Upload modes share identical geometry */}
+							<div className="flex h-15 items-center justify-between gap-2 px-2 pt-2.5 pb-1 text-xs text-muted-foreground">
+								<span className="inline-flex items-center gap-1.5">
+									<ShieldCheckIcon aria-hidden="true" className="size-3.5 text-accent-silver" />
+									<span>Processed 100% locally in your browser</span>
+								</span>
+								<span className="hidden font-mono text-[11px] text-accent-silver/80 sm:inline">
+									PNG · JPG · WEBP
+								</span>
+							</div>
+						</>
 					)}
-				</div>
+				</Card>
 
-				{/* Right: Slot Strip & Continue CTA */}
-				<div className="flex flex-col gap-5 rounded-2xl border border-border/80 bg-surface/65 p-4 sm:p-5 lg:col-span-5">
-					<SlotStrip
-						slots={slots}
-						activeIndex={activeSlotIndex}
-						disabled={isCapturingSequence}
-						onSelectSlot={setActiveSlotIndex}
-						onReplaceSlot={handleReplaceSlotClick}
-						onClearSlot={handleClearSlot}
-					/>
+				{/* Right: Equal-Height Film Roll Card & Continue CTA */}
+				<Card className="flex h-full flex-col gap-0 rounded-2xl border border-border/80 bg-card/85 p-0 ring-0 lg:col-span-5">
+					<CardHeader className="px-5 pt-5 pb-3">
+						<div className="flex items-center justify-between gap-2">
+							<CardTitle className="font-display text-xl font-bold tracking-wide text-foreground uppercase">
+								Film Roll
+							</CardTitle>
+							<div className="flex items-center gap-1.5">
+								{filledCount > 0 ? (
+									<Button
+										type="button"
+										variant="ghost"
+										size="sm"
+										disabled={isCapturingSequence}
+										onClick={() => {
+											clearAllPhotos();
+											setActiveSlotIndex(0);
+										}}
+										className="booth-tactile h-6 px-2 text-xs text-muted-foreground hover:text-destructive"
+									>
+										<Trash2Icon data-icon="inline-start" aria-hidden="true" />
+										Clear all
+									</Button>
+								) : null}
+								<Badge
+									variant={isReadyForStudio ? "default" : "secondary"}
+									className="font-mono text-[11px]"
+								>
+									{filledCount}/{preset.slotCount} READY
+								</Badge>
+							</div>
+						</div>
+						<CardDescription className="text-xs text-muted-foreground">
+							Tap any slot to set the retake target, or upload directly into a slot.
+						</CardDescription>
+					</CardHeader>
 
-					{/* Hidden single-slot replacement file input */}
-					<input
-						ref={singleReplaceInputRef}
-						type="file"
-						accept="image/*"
-						aria-label="Replace selected photo slot"
-						onChange={(event) => void handleSingleReplaceChange(event)}
-						className="sr-only"
-					/>
+					<CardContent className="flex-1 px-5 pb-5">
+						<SlotStrip
+							slots={slots}
+							activeIndex={activeSlotIndex}
+							disabled={isCapturingSequence}
+							onSelectSlot={setActiveSlotIndex}
+							onReplaceSlot={handleReplaceSlotClick}
+							onClearSlot={handleClearSlot}
+						/>
 
-					<div className="flex flex-col gap-2.5 border-t border-border pt-4">
+						{/* Hidden single-slot replacement file input */}
+						<input
+							ref={singleReplaceInputRef}
+							type="file"
+							accept="image/*"
+							aria-label="Replace selected photo slot"
+							onChange={(event) => void handleSingleReplaceChange(event)}
+							className="sr-only"
+						/>
+					</CardContent>
+
+					<Separator />
+
+					<CardFooter className="bg-transparent px-5 py-4">
 						<Button
 							size="lg"
 							disabled={!isReadyForStudio || isCapturingSequence}
@@ -643,27 +810,10 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 									? "Continue to Studio"
 									: `Add ${preset.slotCount - filledCount} more photo${preset.slotCount - filledCount > 1 ? "s" : ""}`}
 							</span>
-							<ArrowRightIcon aria-hidden="true" />
+							<ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
 						</Button>
-
-						{filledCount > 0 ? (
-							<Button
-								type="button"
-								variant="ghost"
-								size="sm"
-								disabled={isCapturingSequence}
-								onClick={() => {
-									clearAllPhotos();
-									setActiveSlotIndex(0);
-								}}
-								className="booth-tactile w-full text-muted-foreground hover:text-destructive"
-							>
-								<Trash2Icon aria-hidden="true" />
-								Clear All Slots
-							</Button>
-						) : null}
-					</div>
-				</div>
+					</CardFooter>
+				</Card>
 			</div>
 		</section>
 	);
