@@ -1,0 +1,81 @@
+# DOOMBOOTH — Implementation Plan
+
+> Phased build checklist for **Wave 1 (Launch MVP — target Dec 11)** and **Wave 2 (Pre-Showing Polish — target Dec 14–15)**.
+
+---
+
+## Phase 0 — Project Scaffold & Tooling Setup
+
+- [x] Initialize `package.json` with latest React 19, Vite 8, TypeScript 7, Tailwind CSS v4, shadcn/ui (`radix-nova`), `lucide-react`, `zustand`, `@fontsource-variable/*`, `oxlint`, `oxfmt`, `tailwind-lint`, and `vitest`.
+- [x] Configure `tsconfig*.json`, `vite.config.ts`, `vitest.config.ts`, `components.json`, `vercel.json`, `.gitignore`.
+- [x] Configure `.oxlintrc.json`, `.oxfmtrc.json` (with `sortTailwindcss`), and `.vscode/settings.json` (`oxc.oxc-vscode`).
+- [x] Set up modular `src/styles/` (`tokens.css`, `base.css`, `scrollbars.css`, `booth.css`) imported from `src/index.css` with Obsidian/Emerald design tokens and bundled fonts (`Syne`, `Cinzel`, `Plus Jakarta Sans`, `JetBrains Mono`).
+- [x] Add initial shadcn/ui `Button` primitive (additional primitives added as needed in Phases 3–4).
+- [x] Verify clean baseline: `npm run typecheck`, `npm run lint:all`, `npm run format:check`, `npm run test`, `npm run build`.
+
+---
+
+## Phase 1 — Core Layout Engine, ThemePack & Zustand Store
+
+- [ ] Define `src/themes/types.ts` and `src/config/app.ts` (including `DEFAULT_ENTRY_STEP: "hero" | "capture"`).
+- [ ] Implement `src/lib/layouts.ts` with exact slot geometry and `cover` crop math for:
+  - `strip-4` (`600×1800`)
+  - `story-9-16` (`1080×1920`)
+  - `poster-4-5` (`1080×1350`)
+  - `grid-2-2` (`1080×1080`)
+- [ ] Implement `src/store/booth-store.ts` (step, layout, photo slots, frame, filter, stickers, stamp text, active sticker selection).
+- [ ] Write Vitest unit tests in `tests/layouts.test.ts` verifying slot bounds, aspect ratios, and crop math.
+
+---
+
+## Phase 2 — Doomsday Theme Pack (Frames, Filters & Custom SVGs)
+
+- [ ] Implement 5 canvas-compatible filters in `src/lib/filters.ts` (_Natural_, _Latverian Emerald_, _Brushed Chrome_, _Incursion Glitch_, _IMAX Noir_).
+- [ ] Build 5 themed frames in `src/themes/doomsday/frames.ts`:
+  - _Obsidian Armor_, _Latverian Emerald_, _Doomsday Poster_, _Incursion HUD (`EARTH-616`)_, _Fractured Multiverse_.
+- [ ] Craft 15+ crisp original SVG stickers in `src/themes/doomsday/stickers.ts` across 3 categories:
+  - **Masks & Armor** (stylized metallic mask, hood silhouette, glowing emerald eyes)
+  - **Arcane & Energy** (runic circle, emerald sparks, fractured portal rift)
+  - **Hype Stamps** (`DOOM IS COMING`, `VARIANT DETECTED`, `OPENING WEEKEND`, `EARTH-616`, comic burst)
+- [ ] Build `src/lib/svg-loader.ts` and `src/lib/renderer.ts` (deterministic offscreen canvas compositor).
+
+---
+
+## Phase 3 — Short Cinematic Hero & Step 1 (Capture / Upload)
+
+- [ ] Build the **Short Cinematic Hero** (`src/components/hero/`) with obsidian/emerald glow, stylized sample 4-cut strip preview, and `Open Booth` / `Upload Photo` actions.
+- [ ] Build `src/hooks/use-camera.ts` (`getUserMedia`, front/rear camera toggle, mirror toggle, iOS Safari `playsInline`, graceful error states).
+- [ ] Build **Step 1: Capture** (`src/components/capture/`):
+  - Layout selector (`4-Cut`, `9:16`, `4:5`, `2×2`)
+  - Live viewfinder with corner HUD ticks, countdown timer (`Off`, `3s`, `5s`), shutter flash
+  - Auto-sequence capture for multi-slot layouts + tap-to-retake / tap-to-replace any individual slot
+  - Gallery upload support (1–4 images)
+  - `Continue to Studio` CTA once required slots are filled
+
+---
+
+## Phase 4 — Step 2 (Studio, Interactive Stickers & Export)
+
+- [ ] Build **Step 2: Studio** (`src/components/studio/`):
+  - Live scaled preview canvas + synchronized Pointer Events sticker overlay (drag, corner scale/rotate handle, flip, delete, layer bring-to-front)
+  - Responsive tool dock (bottom sheet/tabs on mobile, side panel on desktop) for **Frames**, **Filters**, **Stickers**, and **Stamp**
+  - Custom bottom-plate stamp editor (`DEC 2026`, `EARTH-616`, or custom text)
+- [ ] Build `src/hooks/use-share.ts` for 1-tap high-res PNG download + native mobile Web Share API (`navigator.share`).
+- [ ] Add `public/favicon.svg`, OpenGraph meta tags in `index.html`, privacy note, and fan-made disclaimer.
+
+---
+
+## Phase 5 — Verification & Wave 1 Deploy
+
+- [ ] Run full quality gate: `npm run typecheck`, `npm run lint:all`, `npm run format:check`, `npm run test`, `npm run build`.
+- [ ] Verify mobile & desktop responsive layout, camera/upload fallback, sticker gestures, and high-res PNG export clarity.
+- [ ] Deploy Wave 1 to Vercel (`doombooth.vercel.app`) and test live on mobile HTTPS.
+
+---
+
+## Wave 2 — Pre-Showing Polish (Dec 12–15)
+
+- [ ] Cinema Ticket Stamp overlay (`IMAX · DEC 16 · ROW / SEAT`).
+- [ ] Animated 4-Cut GIF / Boomerang export (`gifenc`).
+- [ ] Muteable Web Audio API countdown & shutter SFX.
+- [ ] Second sticker & frame drop + PWA offline support.
