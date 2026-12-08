@@ -1,10 +1,9 @@
-import { ArrowLeftIcon, SparklesIcon } from "lucide-react";
+import { SparklesIcon } from "lucide-react";
 import { lazy, Suspense, useCallback, useState } from "react";
 import type { CaptureInputMode } from "@/components/capture/capture-view";
 import { HeroSection } from "@/components/hero/hero-section";
 import { BoothFooter } from "@/components/layout/booth-footer";
 import { BoothHeader } from "@/components/layout/booth-header";
-import { Button } from "@/components/ui/button";
 import { useBoothStore } from "@/store/booth-store";
 import type { BoothStep } from "@/themes/types";
 
@@ -12,12 +11,16 @@ const LazyCaptureView = lazy(() =>
 	import("@/components/capture/capture-view").then((mod) => ({ default: mod.CaptureView })),
 );
 
-function ViewFallback() {
+const LazyStudioView = lazy(() =>
+	import("@/components/studio/studio-view").then((mod) => ({ default: mod.StudioView })),
+);
+
+function ViewFallback({ label }: { readonly label: string }) {
 	return (
 		<div className="flex flex-1 items-center justify-center px-4 py-20">
 			<div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 font-mono text-xs text-accent-silver">
 				<SparklesIcon aria-hidden="true" className="size-3.5 animate-pulse text-accent-glow" />
-				<span>Initializing booth...</span>
+				<span>{label}</span>
 			</div>
 		</div>
 	);
@@ -63,30 +66,13 @@ export function App() {
 				{step === "hero" ? (
 					<HeroSection onOpenCamera={handleOpenCamera} onOpenUpload={handleOpenUpload} />
 				) : step === "capture" ? (
-					<Suspense fallback={<ViewFallback />}>
+					<Suspense fallback={<ViewFallback label="Initializing booth..." />}>
 						<LazyCaptureView key={captureMode} initialMode={captureMode} />
 					</Suspense>
 				) : (
-					<section className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
-						<span className="rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-accent-glow">
-							STEP 2 // STUDIO READY
-						</span>
-						<h1 className="font-display text-3xl font-extrabold text-foreground">
-							Photos locked in.
-						</h1>
-						<p className="max-w-md text-sm text-muted-foreground">
-							Studio customization (frames, filters, interactive SVG stickers, and PNG/Web Share
-							export) arrives in Phase 4.
-						</p>
-						<Button
-							variant="outline"
-							onClick={() => setStep("capture")}
-							className="booth-tactile mt-2"
-						>
-							<ArrowLeftIcon aria-hidden="true" />
-							Back to Capture
-						</Button>
-					</section>
+					<Suspense fallback={<ViewFallback label="Loading studio..." />}>
+						<LazyStudioView />
+					</Suspense>
 				)}
 			</main>
 
