@@ -43,9 +43,9 @@
 
 ## Phase 3 — Short Cinematic Hero & Step 1 (Capture / Upload)
 
-- [ ] Build the **Short Cinematic Hero** (`src/components/hero/`) with obsidian/emerald glow, stylized sample 4-cut strip preview, and `Open Booth` / `Upload Photo` actions.
-- [ ] Build `src/hooks/use-camera.ts` (`getUserMedia`, front/rear camera toggle, mirror toggle, iOS Safari `playsInline`, graceful error states).
-- [ ] Build **Step 1: Capture** (`src/components/capture/`):
+- [x] Build the **Short Cinematic Hero** (`src/components/hero/`) with obsidian/emerald glow, stylized sample 4-cut strip preview, and `Open Booth` / `Upload Photo` actions.
+- [x] Build `src/hooks/use-camera.ts` (`getUserMedia`, front/rear camera toggle, mirror toggle, iOS Safari `playsInline`, graceful error states).
+- [x] Build **Step 1: Capture** (`src/components/capture/`):
   - Layout selector (`4-Cut`, `9:16`, `4:5`, `2×2`)
   - Live viewfinder with corner HUD ticks, countdown timer (`Off`, `3s`, `5s`), shutter flash
   - Auto-sequence capture for multi-slot layouts + tap-to-retake / tap-to-replace any individual slot
