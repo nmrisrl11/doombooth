@@ -1,12 +1,13 @@
-import { SparklesIcon } from "lucide-react";
-import { lazy, Suspense, useCallback, useState } from "react";
 import type { CaptureInputMode } from "@/components/capture/capture-view";
 import { LandingPage } from "@/components/landing/landing-page";
 import { BoothFooter } from "@/components/layout/booth-footer";
 import { BoothHeader } from "@/components/layout/booth-header";
 import { PrivacyDialog } from "@/components/layout/privacy-dialog";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { useBoothStore } from "@/store/booth-store";
 import type { BoothStep, LayoutId } from "@/themes/types";
+import { SparklesIcon } from "lucide-react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 
 const LazyCaptureView = lazy(() =>
 	import("@/components/capture/capture-view").then((mod) => ({ default: mod.CaptureView })),
@@ -37,6 +38,14 @@ export function App() {
 
 	const [captureMode, setCaptureMode] = useState<CaptureInputMode>("camera");
 	const [privacyOpen, setPrivacyOpen] = useState(false);
+
+	// Always start each view at the top of the viewport and clear stale section hashes.
+	useEffect(() => {
+		window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+		if (step !== "hero" && window.location.hash) {
+			window.history.replaceState(null, "", window.location.pathname + window.location.search);
+		}
+	}, [step]);
 
 	const handleOpenCamera = useCallback(() => {
 		setCaptureMode("camera");
@@ -70,41 +79,43 @@ export function App() {
 	}, []);
 
 	return (
-		<div className="relative flex min-h-dvh flex-col overflow-x-clip bg-background text-foreground">
-			<BoothHeader
-				step={step}
-				canEnterStudio={canEnterStudio}
-				onNavigate={handleNavigate}
-				onOpenCamera={handleOpenCamera}
-				onOpenUpload={handleOpenUpload}
-				onOpenPrivacy={handleOpenPrivacy}
-			/>
+		<TooltipProvider delayDuration={250}>
+			<div className="relative flex min-h-dvh flex-col overflow-x-clip bg-background text-foreground">
+				<BoothHeader
+					step={step}
+					canEnterStudio={canEnterStudio}
+					onNavigate={handleNavigate}
+					onOpenCamera={handleOpenCamera}
+					onOpenUpload={handleOpenUpload}
+					onOpenPrivacy={handleOpenPrivacy}
+				/>
 
-			<main className="relative z-10 flex flex-1 flex-col">
-				{step === "hero" ? (
-					<LandingPage
-						onOpenCamera={handleOpenCamera}
-						onOpenUpload={handleOpenUpload}
-						onSelectFormat={handleSelectFormat}
-					/>
-				) : step === "capture" ? (
-					<Suspense fallback={<ViewFallback label="Initializing booth..." />}>
-						<LazyCaptureView key={captureMode} initialMode={captureMode} />
-					</Suspense>
-				) : (
-					<Suspense fallback={<ViewFallback label="Loading studio..." />}>
-						<LazyStudioView />
-					</Suspense>
-				)}
-			</main>
+				<main className="relative z-10 flex flex-1 flex-col">
+					{step === "hero" ? (
+						<LandingPage
+							onOpenCamera={handleOpenCamera}
+							onOpenUpload={handleOpenUpload}
+							onSelectFormat={handleSelectFormat}
+						/>
+					) : step === "capture" ? (
+						<Suspense fallback={<ViewFallback label="Initializing booth..." />}>
+							<LazyCaptureView key={captureMode} initialMode={captureMode} />
+						</Suspense>
+					) : (
+						<Suspense fallback={<ViewFallback label="Loading studio..." />}>
+							<LazyStudioView />
+						</Suspense>
+					)}
+				</main>
 
-			<BoothFooter
-				onOpenCamera={handleOpenCamera}
-				onOpenUpload={handleOpenUpload}
-				onOpenPrivacy={handleOpenPrivacy}
-			/>
+				<BoothFooter
+					onOpenCamera={handleOpenCamera}
+					onOpenUpload={handleOpenUpload}
+					onOpenPrivacy={handleOpenPrivacy}
+				/>
 
-			<PrivacyDialog open={privacyOpen} onOpenChange={setPrivacyOpen} />
-		</div>
+				<PrivacyDialog open={privacyOpen} onOpenChange={setPrivacyOpen} />
+			</div>
+		</TooltipProvider>
 	);
 }

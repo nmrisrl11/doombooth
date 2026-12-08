@@ -87,7 +87,7 @@ export const BoothHeader = memo(function BoothHeader({
 						<div className="flex shrink-0 items-center gap-2">
 							<Button size="sm" onClick={onOpenCamera} className="booth-tactile">
 								<CameraIcon data-icon="inline-start" aria-hidden="true" />
-								<span>Open Booth</span>
+								<span>Open Camera</span>
 							</Button>
 
 							<Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -120,7 +120,7 @@ export const BoothHeader = memo(function BoothHeader({
 											}}
 										>
 											<CameraIcon data-icon="inline-start" aria-hidden="true" />
-											Open Camera Booth
+											Open Camera
 										</Button>
 										<Button
 											variant="outline"
@@ -160,36 +160,54 @@ export const BoothHeader = memo(function BoothHeader({
 						</div>
 					</>
 				) : (
-					<nav
-						aria-label="Booth steps"
-						className="inline-flex shrink-0 items-center rounded-lg border border-border bg-surface p-0.5"
-					>
+					<nav aria-label="Booth steps" className="flex shrink-0 items-center gap-1.5 sm:gap-5">
 						<button
 							type="button"
 							aria-current={step === "capture" ? "step" : undefined}
 							onClick={() => onNavigate("capture")}
 							className={cn(
-								"booth-tactile rounded-md px-2.5 py-1 font-mono text-[11px] font-medium whitespace-nowrap sm:px-3 sm:text-xs",
+								"booth-tactile inline-flex items-center gap-1.5 rounded-md px-1 py-1 font-mono text-[11px] tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:gap-2 sm:px-1.5 sm:text-xs sm:tracking-widest",
 								step === "capture"
-									? "bg-primary/20 text-foreground"
+									? "text-foreground"
 									: "text-muted-foreground hover:text-foreground",
 							)}
 						>
-							<span className="hidden sm:inline">1. </span>Capture
+							<span
+								aria-hidden="true"
+								className={cn(
+									"size-1.5 shrink-0 rounded-full transition-colors",
+									step === "capture" ? "bg-accent-glow" : "bg-border",
+								)}
+							/>
+							<span className="hidden text-accent-silver/70 sm:inline">01</span>
+							<span>Capture</span>
 						</button>
+
+						<span aria-hidden="true" className="font-mono text-[11px] text-border sm:text-xs">
+							/
+						</span>
+
 						<button
 							type="button"
 							disabled={!canEnterStudio}
 							aria-current={step === "studio" ? "step" : undefined}
 							onClick={() => onNavigate("studio")}
 							className={cn(
-								"booth-tactile rounded-md px-2.5 py-1 font-mono text-[11px] font-medium whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-40 sm:px-3 sm:text-xs",
+								"booth-tactile inline-flex items-center gap-1.5 rounded-md px-1 py-1 font-mono text-[11px] tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:px-1.5 sm:text-xs sm:tracking-widest",
 								step === "studio"
-									? "bg-primary/20 text-foreground"
+									? "text-foreground"
 									: "text-muted-foreground hover:text-foreground",
 							)}
 						>
-							<span className="hidden sm:inline">2. </span>Studio
+							<span
+								aria-hidden="true"
+								className={cn(
+									"size-1.5 shrink-0 rounded-full transition-colors",
+									step === "studio" ? "bg-accent-glow" : "bg-border",
+								)}
+							/>
+							<span className="hidden text-accent-silver/70 sm:inline">02</span>
+							<span>Studio</span>
 						</button>
 					</nav>
 				)}
