@@ -1,3 +1,44 @@
 .booth-stage-glow {
 	background: radial-gradient(ellipse at top, rgba(34, 197, 94, 0.16), transparent 68%);
 }
+
+.booth-tactile {
+	transition:
+		transform 140ms var(--ease-out-tactical),
+		opacity 140ms var(--ease-out-tactical),
+		background-color 140ms var(--ease-out-tactical),
+		border-color 140ms var(--ease-out-tactical);
+}
+
+.booth-tactile:active:not(:disabled) {
+	transform: scale(0.97);
+}
+
+.booth-shutter-flash {
+	background: radial-gradient(circle, rgba(248, 250, 252, 0.94) 0%, rgba(74, 222, 128, 0.45) 100%);
+	animation: booth-flash 180ms var(--ease-out-tactical) forwards;
+}
+
+.booth-safe-bottom {
+	padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+@keyframes booth-flash {
+	0% {
+		opacity: 0.95;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.booth-tactile:active:not(:disabled) {
+		transform: none;
+	}
+
+	.booth-shutter-flash {
+		animation: none;
+		opacity: 0.25;
+	}
+}
