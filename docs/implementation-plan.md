@@ -9,7 +9,7 @@
 - [x] Initialize `package.json` with latest React 19, Vite 8, TypeScript 7, Tailwind CSS v4, shadcn/ui (`radix-nova`), `lucide-react`, `zustand`, `@fontsource-variable/*`, `oxlint`, `oxfmt`, `tailwind-lint`, and `vitest`.
 - [x] Configure `tsconfig*.json`, `vite.config.ts`, `vitest.config.ts`, `components.json`, `vercel.json`, `.gitignore`.
 - [x] Configure `.oxlintrc.json`, `.oxfmtrc.json` (with `sortTailwindcss`), and `.vscode/settings.json` (`oxc.oxc-vscode`).
-- [x] Set up modular `src/styles/` (`tokens.css`, `base.css`, `scrollbars.css`, `booth.css`) imported from `src/index.css` with Obsidian/Emerald design tokens and bundled fonts (`Syne`, `Cinzel`, `Plus Jakarta Sans`, `JetBrains Mono`).
+- [x] Set up modular `src/styles/` (`tokens.css`, `base.css`, `scrollbars.css`, `booth.css`) imported from `src/index.css` with Obsidian/Emerald design tokens and bundled fonts (`Oswald`, `Cinzel`, `Plus Jakarta Sans`, `JetBrains Mono`).
 - [x] Add initial shadcn/ui `Button` primitive (additional primitives added as needed in Phases 3–4).
 - [x] Verify clean baseline: `npm run typecheck`, `npm run lint:all`, `npm run format:check`, `npm run test`, `npm run build`.
 
@@ -43,12 +43,12 @@
 
 ## Phase 3 — Short Cinematic Hero & Step 1 (Capture / Upload)
 
-- [x] Build the **Short Cinematic Hero** (`src/components/hero/`) with obsidian/emerald glow, stylized sample 4-cut strip preview, and `Open Booth` / `Upload Photo` actions.
+- [x] Build the **Short Cinematic Hero** (`src/components/landing/`) with obsidian/emerald glow, stylized sample 4-cut strip preview, and `Open Camera` / `Upload Photo` actions.
 - [x] Build `src/hooks/use-camera.ts` (`getUserMedia`, front/rear camera toggle, mirror toggle, iOS Safari `playsInline`, graceful error states).
 - [x] Build **Step 1: Capture** (`src/components/capture/`):
   - Layout selector (`4-Cut`, `9:16`, `4:5`, `2×2`)
   - Live viewfinder with corner HUD ticks, countdown timer (`Off`, `3s`, `5s`), shutter flash
-  - Auto-sequence capture for multi-slot layouts + tap-to-retake / tap-to-replace any individual slot
+  - Manual single-shot capture (default, auto-advancing to next empty slot) + Auto-sequence capture for multi-slot layouts + tap-to-retake / tap-to-replace any individual slot
   - Gallery upload support (1–4 images)
   - `Continue to Studio` CTA once required slots are filled
 
