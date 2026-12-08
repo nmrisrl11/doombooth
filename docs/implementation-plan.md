@@ -56,12 +56,12 @@
 
 ## Phase 4 — Step 2 (Studio, Interactive Stickers & Export)
 
-- [ ] Build **Step 2: Studio** (`src/components/studio/`):
+- [x] Build **Step 2: Studio** (`src/components/studio/`):
   - Live scaled preview canvas + synchronized Pointer Events sticker overlay (drag, corner scale/rotate handle, flip, delete, layer bring-to-front)
   - Responsive tool dock (bottom sheet/tabs on mobile, side panel on desktop) for **Frames**, **Filters**, **Stickers**, and **Stamp**
   - Custom bottom-plate stamp editor (`DEC 2026`, `EARTH-616`, or custom text)
-- [ ] Build `src/hooks/use-share.ts` for 1-tap high-res PNG download + native mobile Web Share API (`navigator.share`).
-- [ ] Add `public/favicon.svg`, OpenGraph meta tags in `index.html`, privacy note, and fan-made disclaimer.
+- [x] Build `src/hooks/use-share.ts` for 1-tap high-res PNG download + native mobile Web Share API (`navigator.share`).
+- [x] Add `public/favicon.svg`, OpenGraph meta tags in `index.html`, privacy note, and fan-made disclaimer.
 
 ---
 
