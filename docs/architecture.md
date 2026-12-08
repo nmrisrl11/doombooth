@@ -8,7 +8,7 @@
 
 - **Runtime & Build:** React 19, Vite 8, TypeScript 7, `npm`
 - **Styling & UI:** Tailwind CSS v4 (`@tailwindcss/vite`), shadcn/ui (`radix-nova` style, unified `radix-ui`), `lucide-react`, `tw-animate-css`
-- **Typography:** Bundled local fonts via `@fontsource-variable/*` (`syne`, `cinzel`, `plus-jakarta-sans`, `jetbrains-mono`) so fonts are guaranteed loaded before `<canvas>` export
+- **Typography:** Bundled local fonts via `@fontsource-variable/*` (`oswald`, `cinzel`, `plus-jakarta-sans`, `jetbrains-mono`) so fonts are guaranteed loaded before `<canvas>` export
 - **State:** `zustand` (client-only session state: step, layout, captured photos, frame, filter, stickers, stamp)
 - **Capture & Rendering:** Native `navigator.mediaDevices.getUserMedia` + HTML5 `<canvas>` 2D API + Pointer Events sticker overlay
 - **Tooling & Quality:** `oxlint`, `oxfmt` (with `sortTailwindcss`), `tailwind-lint`, `vitest`, `.vscode/settings.json` (`oxc.oxc-vscode`)
@@ -59,7 +59,7 @@ doombooth/
 ├── src/
 │   ├── components/
 │   │   ├── ui/                 # shadcn/ui primitives (Button, Tabs, Slider, Dialog, etc.)
-│   │   ├── hero/               # Short Cinematic Hero & sample preview strip
+│   │   ├── landing/            # Theatrical Hero, adaptive strip preview, full-dvh Formats section
 │   │   ├── capture/            # Live camera viewfinder, countdown, flash, slot strip, upload picker
 │   │   ├── studio/             # Interactive canvas stage, sticker overlay, frame/filter/sticker drawers
 │   │   └── layout/             # Minimal top bar, step indicator, privacy/fan-made footer

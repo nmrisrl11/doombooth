@@ -13,7 +13,7 @@ Read the relevant doc before scaffolding or implementing any feature:
 | Document                      | Purpose                                                                                                                               |
 | :---------------------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
 | `docs/brand.md`               | Brand identity, naming, voice, microcopy, fan-made legal notice, and icon asset inventory                                             |
-| `docs/design-system.md`       | Dark-first Obsidian/Emerald palette tokens, typography (`Syne`, `Cinzel`, `Plus Jakarta Sans`, `JetBrains Mono`), canvas presets      |
+| `docs/design-system.md`       | Dark-first Obsidian/Emerald palette tokens, typography (`Oswald`, `Cinzel`, `Plus Jakarta Sans`, `JetBrains Mono`), canvas presets    |
 | `docs/architecture.md`        | Tech stack, 2-step flow (+ `DEFAULT_ENTRY_STEP` toggle), folder structure, `ThemePack` contract, Canvas 2D & sticker coordinate model |
 | `docs/mvp.md`                 | Wave 1 MVP scope, capture/upload modes, starter frames & SVG stickers, out-of-scope boundaries, and acceptance criteria               |
 | `docs/implementation-plan.md` | Phased implementation checklist for Wave 1 (Launch MVP) and Wave 2 (Pre-Showing Polish)                                               |

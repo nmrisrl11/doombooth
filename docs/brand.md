@@ -80,7 +80,7 @@ DOOMBOOTH should feel:
 ## Visual Identity Summary
 
 - **Color Philosophy:** Obsidian Armor (`#070A09`) paired with Forged Silver (`#CBD5E1`) and Latverian Emerald (`#16A34A` / `#22C55E`) energy accents, with Rift Crimson (`#EF4444`) reserved strictly for live recording / incursion alert indicators.
-- **Typography:** `Syne` (bold wide display wordmark & poster titles), `Cinzel` (chiseled regal serif for Doom-themed frames), `Plus Jakarta Sans` (clean mobile-friendly UI), and `JetBrains Mono` (HUD timestamps, timeline codes, film-strip numbers).
+- **Typography:** `Oswald` (bold condensed display wordmark & blockbuster poster titles), `Cinzel` (chiseled regal serif for Doom-themed frames), `Plus Jakarta Sans` (clean mobile-friendly UI), and `JetBrains Mono` (HUD timestamps, timeline codes, film-strip numbers).
 - **Logo Mark (Finalized — A1-a Tilted Emerald Clay Camera):** Sculpted obsidian & brushed-titanium instant camera tilted `-6°` on a vibrant Latverian emerald radial-clay squircle, featuring a glowing emerald lens with symmetrical Doom eye-glints, top-left directional drop shadow, and a crisp white capturing spark above the shutter button. Full-bleed maskable source (80% safe-zone padded) saved at `docs/assets/brand/icon-maskable.svg`.
 
 ### Brand & Icon Asset Inventory (`public/`)

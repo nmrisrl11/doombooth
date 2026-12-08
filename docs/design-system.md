@@ -30,7 +30,7 @@ Loaded cleanly (Google Fonts or `@fontsource/*` for zero canvas font-loading fli
 
 | Role                      | Font Family         | Weights      | Usage                                                                |
 | :------------------------ | :------------------ | :----------- | :------------------------------------------------------------------- |
-| **Display / Logo**        | `Syne`              | `700`, `800` | `DOOMBOOTH` wordmark, hero headline, bold poster frame headers       |
+| **Display / Logo**        | `Oswald`            | `500`–`700`  | `DOOMBOOTH` wordmark, hero headline, bold poster frame headers       |
 | **Regal / Frame Display** | `Cinzel`            | `600`, `700` | Optional chiseled serif inside "Doom / Latveria" movie poster frames |
 | **UI Body / Controls**    | `Plus Jakarta Sans` | `400`–`600`  | Buttons, tabs, drawer labels, tooltips, mobile controls              |
 | **HUD / Strip Metadata**  | `JetBrains Mono`    | `400`, `500` | Film-strip codes (`FRAME 01/04`), `EARTH-616`, `DEC 2026` timestamps |
