@@ -1,11 +1,12 @@
 import { SparklesIcon } from "lucide-react";
 import { lazy, Suspense, useCallback, useState } from "react";
 import type { CaptureInputMode } from "@/components/capture/capture-view";
-import { HeroSection } from "@/components/hero/hero-section";
+import { LandingPage } from "@/components/landing/landing-page";
 import { BoothFooter } from "@/components/layout/booth-footer";
 import { BoothHeader } from "@/components/layout/booth-header";
+import { PrivacyDialog } from "@/components/layout/privacy-dialog";
 import { useBoothStore } from "@/store/booth-store";
-import type { BoothStep } from "@/themes/types";
+import type { BoothStep, LayoutId } from "@/themes/types";
 
 const LazyCaptureView = lazy(() =>
 	import("@/components/capture/capture-view").then((mod) => ({ default: mod.CaptureView })),
@@ -32,8 +33,10 @@ export function App() {
 		(state) => state.slots.length > 0 && state.slots.every(Boolean),
 	);
 	const setStep = useBoothStore((state) => state.setStep);
+	const setLayoutId = useBoothStore((state) => state.setLayoutId);
 
 	const [captureMode, setCaptureMode] = useState<CaptureInputMode>("camera");
+	const [privacyOpen, setPrivacyOpen] = useState(false);
 
 	const handleOpenCamera = useCallback(() => {
 		setCaptureMode("camera");
@@ -45,6 +48,15 @@ export function App() {
 		setStep("capture");
 	}, [setStep]);
 
+	const handleSelectFormat = useCallback(
+		(layoutId: LayoutId) => {
+			setLayoutId(layoutId);
+			setCaptureMode("camera");
+			setStep("capture");
+		},
+		[setLayoutId, setStep],
+	);
+
 	const handleNavigate = useCallback(
 		(nextStep: BoothStep) => {
 			if (nextStep === "studio" && !canEnterStudio) return;
@@ -53,18 +65,28 @@ export function App() {
 		[canEnterStudio, setStep],
 	);
 
+	const handleOpenPrivacy = useCallback(() => {
+		setPrivacyOpen(true);
+	}, []);
+
 	return (
 		<div className="relative flex min-h-dvh flex-col overflow-x-clip bg-background text-foreground">
-			<div
-				aria-hidden="true"
-				className="booth-stage-glow pointer-events-none absolute inset-x-0 top-0 h-96"
+			<BoothHeader
+				step={step}
+				canEnterStudio={canEnterStudio}
+				onNavigate={handleNavigate}
+				onOpenCamera={handleOpenCamera}
+				onOpenUpload={handleOpenUpload}
+				onOpenPrivacy={handleOpenPrivacy}
 			/>
-
-			<BoothHeader step={step} canEnterStudio={canEnterStudio} onNavigate={handleNavigate} />
 
 			<main className="relative z-10 flex flex-1 flex-col">
 				{step === "hero" ? (
-					<HeroSection onOpenCamera={handleOpenCamera} onOpenUpload={handleOpenUpload} />
+					<LandingPage
+						onOpenCamera={handleOpenCamera}
+						onOpenUpload={handleOpenUpload}
+						onSelectFormat={handleSelectFormat}
+					/>
 				) : step === "capture" ? (
 					<Suspense fallback={<ViewFallback label="Initializing booth..." />}>
 						<LazyCaptureView key={captureMode} initialMode={captureMode} />
@@ -76,7 +98,13 @@ export function App() {
 				)}
 			</main>
 
-			<BoothFooter />
+			<BoothFooter
+				onOpenCamera={handleOpenCamera}
+				onOpenUpload={handleOpenUpload}
+				onOpenPrivacy={handleOpenPrivacy}
+			/>
+
+			<PrivacyDialog open={privacyOpen} onOpenChange={setPrivacyOpen} />
 		</div>
 	);
 }
