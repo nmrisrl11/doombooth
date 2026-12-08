@@ -67,8 +67,8 @@
 
 ## Phase 5 — Verification & Wave 1 Deploy
 
-- [ ] Run full quality gate: `npm run typecheck`, `npm run lint:all`, `npm run format:check`, `npm run test`, `npm run build`.
-- [ ] Verify mobile & desktop responsive layout, camera/upload fallback, sticker gestures, and high-res PNG export clarity.
+- [x] Run full quality gate: `npm run typecheck`, `npm run lint:all`, `npm run format:check`, `npm run test`, `npm run build`.
+- [x] Verify mobile & desktop responsive layout, camera/upload fallback, sticker gestures, and high-res PNG export clarity.
 - [ ] Deploy Wave 1 to Vercel (`doombooth.vercel.app`) and test live on mobile HTTPS.
 
 ---
