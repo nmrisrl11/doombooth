@@ -346,9 +346,9 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 			</div>
 
 			{/* Main stage grid: Viewfinder/Upload left, Slots & Continue CTA right */}
-			<div className="grid flex-1 items-start gap-6 lg:grid-cols-[1.25fr_0.9fr]">
+			<div className="grid flex-1 items-start gap-6 lg:grid-cols-12">
 				{/* Left: Camera Viewfinder OR Upload Dropzone */}
-				<div className="flex flex-col gap-4">
+				<div className="flex flex-col gap-4 lg:col-span-7">
 					{mode === "camera" ? (
 						<div className="relative overflow-hidden rounded-2xl border border-border bg-[#050807] shadow-2xl">
 							<div className="relative aspect-4/3 w-full overflow-hidden sm:aspect-16/10">
@@ -373,8 +373,8 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 								</div>
 
 								{/* Top HUD status chip */}
-								<div className="pointer-events-none absolute top-4 right-4 left-4 flex items-center justify-between">
-									<span className="inline-flex items-center gap-2 rounded-md bg-background/75 px-2.5 py-1 font-mono text-[11px] text-foreground backdrop-blur-xs">
+								<div className="pointer-events-none absolute top-4 right-4 left-4 z-10 flex items-center justify-between">
+									<span className="inline-flex items-center gap-2 rounded-md border border-border/80 bg-background/90 px-2.5 py-1 font-mono text-[11px] text-foreground">
 										<span
 											aria-hidden="true"
 											className={cn(
@@ -388,7 +388,7 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 										</span>
 									</span>
 
-									<span className="rounded-md bg-background/75 px-2.5 py-1 font-mono text-[11px] text-accent-silver backdrop-blur-xs">
+									<span className="rounded-md border border-border/80 bg-background/90 px-2.5 py-1 font-mono text-[11px] text-accent-silver">
 										{preset.name.toUpperCase()}
 									</span>
 								</div>
@@ -611,7 +611,7 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 				</div>
 
 				{/* Right: Slot Strip & Continue CTA */}
-				<div className="flex flex-col gap-5 rounded-2xl border border-border bg-surface/75 p-4 sm:p-5">
+				<div className="flex flex-col gap-5 rounded-2xl border border-border/80 bg-surface/65 p-4 sm:p-5 lg:col-span-5">
 					<SlotStrip
 						slots={slots}
 						activeIndex={activeSlotIndex}

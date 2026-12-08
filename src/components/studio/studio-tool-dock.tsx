@@ -230,16 +230,16 @@ export const StudioToolDock = memo(function StudioToolDock({
 									disabled={isAtStickerCap}
 									onClick={() => onAddSticker(sticker)}
 									aria-label={`Add ${sticker.name} sticker`}
-									className="booth-tactile flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-background/60 p-2.5 text-center hover:border-primary/60 hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-45"
+									className="booth-tactile flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-background/60 px-1.5 py-2.5 text-center hover:border-primary/60 hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-45"
 								>
 									<img
 										src={dataUrl}
 										alt=""
 										loading="lazy"
 										decoding="async"
-										className="h-12 w-full object-contain"
+										className="h-11 w-full object-contain"
 									/>
-									<span className="line-clamp-1 text-[11px] text-accent-silver">
+									<span className="text-[11px] leading-tight text-accent-silver">
 										{sticker.name}
 									</span>
 								</button>

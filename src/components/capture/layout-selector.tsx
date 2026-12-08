@@ -40,7 +40,7 @@ export const LayoutSelector = memo(function LayoutSelector({
 							{preset.shortLabel}
 						</span>
 						<span className="mt-0.5 font-mono text-[10px] text-accent-silver">
-							{preset.slotCount > 1 ? `${preset.slotCount} shots` : preset.aspectLabel}
+							{preset.slotCount === 1 ? "1 shot" : `${preset.slotCount} shots`}
 						</span>
 					</button>
 				);

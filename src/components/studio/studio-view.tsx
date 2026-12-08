@@ -6,17 +6,80 @@ import {
 	RotateCcwIcon,
 	Share2Icon,
 } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef } from "react";
 import { StickerOverlay } from "@/components/studio/sticker-overlay";
 import { StudioToolDock } from "@/components/studio/studio-tool-dock";
 import { Button } from "@/components/ui/button";
-import { useShare } from "@/hooks/use-share";
+import { type ExportStatus, useShare } from "@/hooks/use-share";
 import { getLayoutPreset } from "@/lib/layouts";
 import { renderBoothCanvas } from "@/lib/renderer";
 import { preloadSvgStickers } from "@/lib/svg-loader";
 import { useBoothStore } from "@/store/booth-store";
 import { DOOMSDAY_THEME } from "@/themes/doomsday";
 import type { StickerDefinition } from "@/themes/types";
+
+interface ExportActionButtonsProps {
+	readonly status: ExportStatus;
+	readonly isExporting: boolean;
+	readonly onShare: () => void;
+	readonly onDownload: () => void;
+	readonly fullWidth?: boolean;
+}
+
+const ExportActionButtons = memo(function ExportActionButtons({
+	status,
+	isExporting,
+	onShare,
+	onDownload,
+	fullWidth = false,
+}: ExportActionButtonsProps) {
+	return (
+		<>
+			<Button
+				size={fullWidth ? "lg" : "sm"}
+				variant="outline"
+				disabled={isExporting}
+				onClick={onShare}
+				className={fullWidth ? "booth-tactile h-11 w-full" : "booth-tactile"}
+			>
+				{status === "shared" ? (
+					<>
+						<CheckIcon aria-hidden="true" className="text-accent-glow" />
+						Shared
+					</>
+				) : (
+					<>
+						<Share2Icon aria-hidden="true" />
+						Share
+					</>
+				)}
+			</Button>
+			<Button
+				size={fullWidth ? "lg" : "sm"}
+				disabled={isExporting}
+				onClick={onDownload}
+				className={fullWidth ? "booth-tactile h-11 w-full" : "booth-tactile"}
+			>
+				{isExporting ? (
+					<>
+						<LoaderCircleIcon aria-hidden="true" className="animate-spin" />
+						Exporting...
+					</>
+				) : status === "saved" ? (
+					<>
+						<CheckIcon aria-hidden="true" />
+						Saved PNG
+					</>
+				) : (
+					<>
+						<DownloadIcon aria-hidden="true" />
+						Save Image
+					</>
+				)}
+			</Button>
+		</>
+	);
+});
 
 export function StudioView() {
 	const layoutId = useBoothStore((state) => state.layoutId);
@@ -109,9 +172,9 @@ export function StudioView() {
 	}, [exportParams, selectSticker, share]);
 
 	return (
-		<section className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 lg:py-8">
+		<section className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-4 py-5 sm:px-6 lg:py-6">
 			{/* Top Studio action strip */}
-			<div className="flex flex-wrap items-center justify-between gap-3">
+			<div className="flex flex-wrap items-center justify-between gap-2">
 				<div className="flex items-center gap-2">
 					<Button
 						size="sm"
@@ -133,49 +196,14 @@ export function StudioView() {
 					</Button>
 				</div>
 
-				<div className="flex items-center gap-2">
-					<Button
-						size="sm"
-						variant="outline"
-						disabled={share.isExporting}
-						onClick={handleShare}
-						className="booth-tactile"
-					>
-						{share.status === "shared" ? (
-							<>
-								<CheckIcon aria-hidden="true" className="text-accent-glow" />
-								Shared
-							</>
-						) : (
-							<>
-								<Share2Icon aria-hidden="true" />
-								Share
-							</>
-						)}
-					</Button>
-					<Button
-						size="sm"
-						disabled={share.isExporting}
-						onClick={handleDownload}
-						className="booth-tactile"
-					>
-						{share.isExporting ? (
-							<>
-								<LoaderCircleIcon aria-hidden="true" className="animate-spin" />
-								Exporting...
-							</>
-						) : share.status === "saved" ? (
-							<>
-								<CheckIcon aria-hidden="true" />
-								Saved PNG
-							</>
-						) : (
-							<>
-								<DownloadIcon aria-hidden="true" />
-								Save Image
-							</>
-						)}
-					</Button>
+				{/* Desktop export actions (mobile uses the thumb-reach bar below the dock) */}
+				<div className="hidden items-center gap-2 lg:flex">
+					<ExportActionButtons
+						status={share.status}
+						isExporting={share.isExporting}
+						onShare={handleShare}
+						onDownload={handleDownload}
+					/>
 				</div>
 			</div>
 
@@ -189,23 +217,21 @@ export function StudioView() {
 			) : null}
 
 			{/* Main 2-column Studio workspace */}
-			<div className="grid flex-1 items-start gap-6 lg:grid-cols-[1.25fr_minmax(320px,420px)]">
-				{/* Left: Centered Interactive Canvas Stage */}
-				<div className="relative flex flex-col items-center justify-center rounded-2xl border border-border bg-surface/60 p-4 sm:p-6">
-					<div className="mb-3 flex w-full items-center justify-between text-xs text-muted-foreground">
+			<div className="grid flex-1 items-start gap-6 lg:grid-cols-12">
+				{/* Left: Borderless Floating Interactive Canvas Stage */}
+				<div className="relative flex flex-col items-center justify-center lg:col-span-7">
+					<div className="mb-2.5 flex w-full max-w-lg items-center justify-between text-xs text-muted-foreground">
 						<span className="font-mono text-accent-silver">
-							{layout.name.toUpperCase()} · {layout.width}×{layout.height}px
+							{layout.name} · {layout.width}×{layout.height}
 						</span>
 						<span>
-							{stickers.length > 0
-								? "Drag stickers or use corner handle"
-								: "Add stickers from the dock"}
+							{stickers.length > 0 ? "Drag or rotate stickers" : "Pick a frame, filter, or sticker"}
 						</span>
 					</div>
 
 					<div
 						style={{ aspectRatio: `${layout.width} / ${layout.height}` }}
-						className="relative max-h-[64dvh] w-auto max-w-full overflow-hidden rounded-xl border border-accent-silver/25 bg-[#070a09] shadow-[0_24px_64px_rgba(0,0,0,0.72)] lg:max-h-[72dvh]"
+						className="relative max-h-[60dvh] w-auto max-w-full overflow-hidden rounded-xl border border-accent-silver/25 bg-[#070a09] shadow-[0_24px_64px_rgba(0,0,0,0.75)] lg:max-h-[68dvh]"
 					>
 						<canvas
 							ref={canvasRef}
@@ -228,7 +254,7 @@ export function StudioView() {
 				</div>
 
 				{/* Right / Bottom: Responsive Studio Tool Dock */}
-				<div className="flex flex-col gap-4">
+				<div className="flex flex-col gap-4 lg:sticky lg:top-6 lg:col-span-5">
 					<StudioToolDock
 						theme={DOOMSDAY_THEME}
 						frameId={frameId}
@@ -244,27 +270,15 @@ export function StudioView() {
 						onToggleShowStamp={setShowStamp}
 					/>
 
-					{/* Bottom full-width Export CTA for thumb reach on mobile */}
+					{/* Mobile-only thumb-reach Export CTA bar */}
 					<div className="grid grid-cols-2 gap-2.5 lg:hidden">
-						<Button
-							size="lg"
-							variant="outline"
-							disabled={share.isExporting}
-							onClick={handleShare}
-							className="booth-tactile h-11"
-						>
-							<Share2Icon aria-hidden="true" />
-							Share
-						</Button>
-						<Button
-							size="lg"
-							disabled={share.isExporting}
-							onClick={handleDownload}
-							className="booth-tactile h-11"
-						>
-							<DownloadIcon aria-hidden="true" />
-							Save Image
-						</Button>
+						<ExportActionButtons
+							status={share.status}
+							isExporting={share.isExporting}
+							onShare={handleShare}
+							onDownload={handleDownload}
+							fullWidth
+						/>
 					</div>
 				</div>
 			</div>
