@@ -67,6 +67,7 @@ export function ExportPreviewDialog({
 		(nextOpen: boolean) => {
 			if (!nextOpen) {
 				setZoomed(false);
+				setSnapshot(null);
 			}
 			onOpenChange(nextOpen);
 		},
