@@ -30,13 +30,12 @@
 
 ## Phase 2 — Doomsday Theme Pack (Frames, Filters & Custom SVGs)
 
-- [x] Implement 5 canvas-compatible filters in `src/lib/filters.ts` (_Natural_, _Latverian Emerald_, _Brushed Chrome_, _Incursion Glitch_, _IMAX Noir_).
-- [x] Build 5 themed frames in `src/themes/doomsday/frames.ts`:
-  - _Obsidian Armor_, _Latverian Emerald_, _Doomsday Poster_, _Incursion HUD (`EARTH-616`)_, _Fractured Multiverse_.
-- [x] Craft 15+ crisp original SVG stickers in `src/themes/doomsday/stickers.ts` across 3 categories:
-  - **Masks & Armor** (stylized metallic mask, hood silhouette, glowing emerald eyes)
-  - **Arcane & Energy** (runic circle, emerald sparks, fractured portal rift)
-  - **Hype Stamps** (`DOOM IS COMING`, `VARIANT DETECTED`, `OPENING WEEKEND`, `EARTH-616`, comic burst)
+- [x] Implement 10 canvas-compatible cinematic & comic filters in `src/lib/filters.ts` (_Natural_, _Latverian Emerald_, _Brushed Chrome_, _Incursion Glitch_, _IMAX Noir_, _Halftone Ink_, _Quantum Realm_, _Asgard Gold_, _Crimson Hex_, _Silver Age '64_).
+- [x] Build 13 themed artwork frames in `src/themes/doomsday/frames.ts` (backed by optimized WebP artwork in `public/images/frames/` with adaptive footer legibility scrims: _IMAX Theatrical_, _Latverian Citadel_, _Multiverse Incursion_, _Comic Splash #616_, _Avengers Gold_, _Vibranium Night_, _Sanctum Portal_, _Quantum Cosmos_, _Sentinel Ash_, _Fantastic Horizon_, _Optic Visor_, _Mjolnir Storm_, _Thunderbolts Noir_).
+- [x] Craft 24 crisp original SVG stickers in `src/themes/doomsday/stickers.ts` across 3 categories:
+  - **Relics** (9 iconic hero/villain items: Star Shield, Storm Hammer, Arc Core, Monarch Mask, Cosmic Gauntlet, Time Amulet, Vibranium Claws, Web Emblem, Emerald Hood)
+  - **Arcane FX** (6 comic/cosmic energy effects: Sling Portal, Emerald Runes, Crimson Hex, Thunder Bolt, Kirby Krackle, Arcane Gaze)
+  - **Comic & Movie Stamps** (9 bold comic bursts & theatrical badges: `DOOM!`, `ASSEMBLE!`, `SNAP!`, `KRAKOOM!`, `MEANWHILE...`, `ISSUE #616`, `VARIANT`, `ADMIT ONE`, `DOOMSDAY 2026`)
 - [x] Build `src/lib/svg-loader.ts` and `src/lib/renderer.ts` (deterministic offscreen canvas compositor).
 
 ---
@@ -58,7 +57,7 @@
 
 - [x] Build **Step 2: Studio** (`src/components/studio/`):
   - Live scaled preview canvas + synchronized Pointer Events sticker overlay (drag, corner scale/rotate handle, flip, delete, layer bring-to-front)
-  - Responsive tool dock (bottom sheet/tabs on mobile, side panel on desktop) for **Frames**, **Filters**, **Stickers**, and **Stamp**
+  - Responsive equal-height darkroom tool dock (`ScrollArea`) for **Frames**, **Filters** (live photo contact sheet), **Stickers**, and **Stamp**, plus a pre-download **Final Print Preview** modal (`Fit` / `Inspect 100%`)
   - Custom bottom-plate stamp editor (`DEC 2026`, `EARTH-616`, or custom text)
 - [x] Build `src/hooks/use-share.ts` for 1-tap high-res PNG download + native mobile Web Share API (`navigator.share`).
 - [x] Add `public/favicon.svg`, OpenGraph meta tags in `index.html`, privacy note, and fan-made disclaimer.
