@@ -116,7 +116,7 @@ All Doomsday branding and assets live inside `src/themes/doomsday/` behind a str
   - `id`, `name`, `tagline`, `watermark`
   - `frames: FrameDefinition[]` — supports each layout (`strip-4`, `story-9-16`, `poster-4-5`, `grid-2-2`) with canvas draw hooks (background fill, metallic borders, HUD ticks, title plates, safe-zone overlays)
   - `filters: FilterDefinition[]` — preview CSS filter + canvas render routine (including subtle grain / RGB split for _Incursion Glitch_)
-  - `stickers: StickerDefinition[]` — categorized inline SVG strings (`masks`, `arcane`, `stamps`) rendered at infinite vector crispness both in DOM preview and high-res `<canvas>` export
+  - `stickers: StickerDefinition[]` — categorized stickers (`masks`, `arcane`, `stamps`) supporting optional transparent die-cut WebP assets (`imageSrc`) with self-contained inline SVG fallback for crisp rendering in both DOM preview and high-res `<canvas>` export
 
 ---
 

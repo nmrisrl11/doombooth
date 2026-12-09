@@ -8,24 +8,24 @@ _DOOMBOOTH_ (`/ˈduːm.buːθ/`) pairs opening-weekend **Doomsday** hype with th
 
 ## Features
 
-| Feature                | What you can do                                                                                                                                                     |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Four export formats    | Switch between **4-Cut Strip** (`600×1800`), **Story / TikTok** (`1080×1920`), **IG Poster** (`1080×1350`), and **2×2 Grid** (`1080×1080`) with exact cover crops.  |
-| Live camera & upload   | Capture via WebRTC (`getUserMedia`) with front/rear switching, mirror parity, `Off / 3s / 5s` timer, and **Manual** or **Auto** multi-shot pacing—or upload images. |
-| Film Roll management   | Tap any slot in the Film Roll to set the retake target, replace individual slots from your gallery, or clear slots cleanly without losing the rest of your strip.   |
-| 15 cinematic frames    | Apply 15 original theatrical, character-power, and comic-splash artwork frames with adaptive dark legibility scrims so footer typography reads cleanly on any art.  |
-| 10 color-grade filters | Preview 10 deterministic Canvas 2D filters live on your own captured photo, including _Latverian Emerald_, _Incursion Glitch_, _IMAX Noir_, and _Halftone Ink_.     |
-| 46 original stickers   | Place lightweight custom SVGs across **Relics** (16), **Arcane FX** (12), and **Stamps** (18 — callouts, quotes & hashtags), then drag, scale, rotate, and flip.    |
-| Bottom-plate stamp     | Toggle and customize the bottom-plate inscription (`DEC 2026 · EARTH-616`, quick presets, or custom text up to 48 characters).                                      |
-| Final Print Preview    | Inspect the exact flattened full-resolution PNG at **Fit** or **100%** zoom (with file-size and pixel readout) before saving or sharing.                            |
-| Deterministic PNG      | Export pixel-accurate PNGs rendered directly via the HTML5 `<canvas>` 2D API with bundled `@fontsource` fonts awaited via `document.fonts.ready` and Web Share API. |
+| Feature                | What you can do                                                                                                                                                                  |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Four export formats    | Switch between **4-Cut Strip** (`600×1800`), **Story / TikTok** (`1080×1920`), **IG Poster** (`1080×1350`), and **2×2 Grid** (`1080×1080`) with exact cover crops.               |
+| Live camera & upload   | Capture via WebRTC (`getUserMedia`) with front/rear switching, mirror parity, `Off / 3s / 5s` timer, and **Manual** or **Auto** multi-shot pacing—or upload images.              |
+| Film Roll management   | Tap any slot in the Film Roll to set the retake target, replace individual slots from your gallery, or clear slots cleanly without losing the rest of your strip.                |
+| 16 cinematic frames    | Apply 16 original theatrical, character-power, and comic-splash artwork frames with adaptive dark legibility scrims so footer typography reads cleanly on any art.               |
+| 10 color-grade filters | Preview 10 deterministic Canvas 2D filters live on your own captured photo, including _Latverian Emerald_, _Incursion Glitch_, _IMAX Noir_, and _Halftone Ink_.                  |
+| 46 original stickers   | Place lightweight die-cut WebP & SVG stickers across **Relics** (16), **Arcane FX** (12), and **Stamps** (18 — callouts, quotes & hashtags), then drag, scale, rotate, and flip. |
+| Bottom-plate stamp     | Toggle and customize the bottom-plate inscription (`DEC 2026 · EARTH-616`, quick presets, or custom text up to 48 characters).                                                   |
+| Final Print Preview    | Inspect the exact flattened full-resolution PNG at **Fit** or **100%** zoom (with file-size and pixel readout) before saving or sharing.                                         |
+| Deterministic PNG      | Export pixel-accurate PNGs rendered directly via the HTML5 `<canvas>` 2D API with bundled `@fontsource` fonts awaited via `document.fonts.ready` and Web Share API.              |
 
 ## Use DOOMBOOTH
 
 1. **Choose your entry mode:** Start from the landing showcase and select **Open Camera**, **Upload Photo**, or pick any format card directly.
 2. **Capture or upload photos:** Pick your layout (`4-Cut`, `9:16`, `4:5`, or `2×2`). In **Live Camera** mode, set your timer (`Off`, `3s`, `5s`), toggle mirror or camera lens, and choose **Manual** (single-shot auto-advance) or **Auto** (sequential multi-slot capture). In **Upload Photo** mode, drop or browse 1–4 images from your device.
 3. **Customize in Studio:** Open **Continue to Studio** once all slots are filled.
-   - **Frames:** Choose from 15 theatrical and comic-splash artwork frames.
+   - **Frames:** Choose from 16 theatrical and comic-splash artwork frames.
    - **Filters:** Pick from 10 live-previewed cinematic and comic-book color grades.
    - **Stickers:** Browse **Relics**, **Arcane FX**, and **Stamps**; tap to place, drag to move, and use the corner handle to scale and rotate.
    - **Stamp:** Toggle the bottom-plate imprint, type a custom inscription, or pick a quick preset.
