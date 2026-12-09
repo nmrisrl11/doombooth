@@ -1,16 +1,13 @@
-import { CameraIcon, LayoutGridIcon, MenuIcon, ShieldCheckIcon, UploadIcon } from "lucide-react";
-import { Fragment, memo, useState } from "react";
+import {
+	CameraIcon,
+	ChevronDownIcon,
+	LayoutGridIcon,
+	ShieldCheckIcon,
+	UploadIcon,
+} from "lucide-react";
+import { Fragment, memo, useCallback, useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import {
-	Sheet,
-	SheetContent,
-	SheetDescription,
-	SheetHeader,
-	SheetTitle,
-	SheetTrigger,
-} from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import type { BoothStep } from "@/themes/types";
 
@@ -32,6 +29,15 @@ const WORKFLOW_STEPS: readonly {
 	{ id: "studio", number: "02", label: "Studio" },
 ];
 
+const FLOAT_SCROLL_THRESHOLD = 180;
+
+type OpenMenu = "docked" | "floating" | null;
+
+function getScrollBehavior(): ScrollBehavior {
+	if (typeof window === "undefined") return "auto";
+	return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
+
 export const BoothHeader = memo(function BoothHeader({
 	step,
 	canEnterStudio,
@@ -40,136 +46,95 @@ export const BoothHeader = memo(function BoothHeader({
 	onOpenUpload,
 	onOpenPrivacy,
 }: BoothHeaderProps) {
-	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+	const [isFloating, setIsFloating] = useState(false);
+	const [formatsInView, setFormatsInView] = useState(false);
+	const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
 
-	return (
-		<header className="sticky top-0 z-30 border-b border-border/70 bg-background/85 backdrop-blur-md">
-			{/* Subtle 1px Latverian emerald top energy seam */}
-			<div
-				aria-hidden="true"
-				className="h-px w-full bg-linear-to-r from-transparent via-primary/70 to-transparent"
-			/>
+	useEffect(() => {
+		if (step !== "hero") return;
 
-			<div className="mx-auto flex h-15 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-				<button
-					type="button"
-					onClick={() => onNavigate("hero")}
-					aria-label="Return to DOOMBOOTH home"
-					className="booth-tactile shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-				>
-					<BrandLogo size="sm" />
-				</button>
+		const handleScroll = () => {
+			const shouldFloat = window.scrollY > FLOAT_SCROLL_THRESHOLD;
+			setIsFloating(shouldFloat);
+			setOpenMenu((prev) => (prev === (shouldFloat ? "docked" : "floating") ? null : prev));
 
-				{step === "hero" ? (
-					<>
-						{/* Centered cinema-microsite navigation on desktop */}
-						<nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
-							<a
-								href="#formats"
-								className="font-mono text-xs tracking-widest text-muted-foreground uppercase transition-colors hover:text-foreground"
-							>
-								Formats
-							</a>
-							<span aria-hidden="true" className="font-mono text-xs text-border">
-								/
-							</span>
-							<button
-								type="button"
-								onClick={onOpenUpload}
-								className="font-mono text-xs tracking-widest text-muted-foreground uppercase transition-colors hover:text-foreground"
-							>
-								Upload
-							</button>
-							<span aria-hidden="true" className="font-mono text-xs text-border">
-								/
-							</span>
-							<button
-								type="button"
-								onClick={onOpenPrivacy}
-								className="font-mono text-xs tracking-widest text-muted-foreground uppercase transition-colors hover:text-foreground"
-							>
-								Privacy
-							</button>
-						</nav>
+			const formatsEl = document.getElementById("formats");
+			if (formatsEl) {
+				const rect = formatsEl.getBoundingClientRect();
+				setFormatsInView(rect.top <= window.innerHeight * 0.42);
+			}
+		};
 
-						{/* Right CTA + Mobile Sheet */}
-						<div className="flex shrink-0 items-center gap-2">
-							<Button size="sm" onClick={onOpenCamera} className="booth-tactile">
-								<CameraIcon data-icon="inline-start" aria-hidden="true" />
-								<span>Open Camera</span>
-							</Button>
+		window.addEventListener("scroll", handleScroll, { passive: true });
+		handleScroll();
+		return () => window.removeEventListener("scroll", handleScroll);
+	}, [step]);
 
-							<Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-								<SheetTrigger asChild>
-									<Button
-										size="icon-sm"
-										variant="outline"
-										aria-label="Open menu"
-										className="md:hidden"
-									>
-										<MenuIcon aria-hidden="true" />
-									</Button>
-								</SheetTrigger>
-								<SheetContent side="right" className="border-l border-border bg-card">
-									<SheetHeader>
-										<SheetTitle className="font-display text-xl font-bold tracking-widest text-foreground uppercase">
-											DOOMBOOTH
-										</SheetTitle>
-										<SheetDescription>100% browser-based Doomsday photobooth.</SheetDescription>
-									</SheetHeader>
+	useEffect(() => {
+		if (!openMenu) return;
+		const startY = window.scrollY;
 
-									<Separator />
+		const closeOnScroll = () => {
+			if (Math.abs(window.scrollY - startY) > 16) {
+				setOpenMenu(null);
+			}
+		};
+		const closeOnEscape = (event: KeyboardEvent) => {
+			if (event.key === "Escape") {
+				setOpenMenu(null);
+			}
+		};
 
-									<div className="flex flex-col gap-2 px-4">
-										<Button
-											className="w-full justify-start"
-											onClick={() => {
-												setMobileMenuOpen(false);
-												onOpenCamera();
-											}}
-										>
-											<CameraIcon data-icon="inline-start" aria-hidden="true" />
-											Open Camera
-										</Button>
-										<Button
-											variant="outline"
-											className="w-full justify-start"
-											onClick={() => {
-												setMobileMenuOpen(false);
-												onOpenUpload();
-											}}
-										>
-											<UploadIcon data-icon="inline-start" aria-hidden="true" />
-											Upload Photo
-										</Button>
-										<Button
-											variant="ghost"
-											className="w-full justify-start text-muted-foreground hover:text-foreground"
-											asChild
-										>
-											<a href="#formats" onClick={() => setMobileMenuOpen(false)}>
-												<LayoutGridIcon data-icon="inline-start" aria-hidden="true" />
-												View Export Formats
-											</a>
-										</Button>
-										<Button
-											variant="ghost"
-											className="w-full justify-start text-muted-foreground hover:text-foreground"
-											onClick={() => {
-												setMobileMenuOpen(false);
-												onOpenPrivacy();
-											}}
-										>
-											<ShieldCheckIcon data-icon="inline-start" aria-hidden="true" />
-											Privacy &amp; Local Processing
-										</Button>
-									</div>
-								</SheetContent>
-							</Sheet>
-						</div>
-					</>
-				) : (
-					<nav aria-label="Booth steps" className="flex shrink-0 items-center gap-1.5 sm:gap-5">
+		window.addEventListener("scroll", closeOnScroll, { passive: true });
+		window.addEventListener("keydown", closeOnEscape);
+		return () => {
+			window.removeEventListener("scroll", closeOnScroll);
+			window.removeEventListener("keydown", closeOnEscape);
+		};
+	}, [openMenu]);
+
+	const handleBrandTop = useCallback(() => {
+		setOpenMenu(null);
+		if (step === "hero") {
+			window.scrollTo({ top: 0, behavior: getScrollBehavior() });
+			if (window.location.hash) {
+				window.history.replaceState(null, "", window.location.pathname + window.location.search);
+			}
+		} else {
+			onNavigate("hero");
+		}
+	}, [onNavigate, step]);
+
+	const handleScrollToFormats = useCallback((event: React.MouseEvent<HTMLAnchorElement>) => {
+		const target = document.getElementById("formats");
+		if (!target) return;
+		event.preventDefault();
+		setOpenMenu(null);
+		target.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
+		if (window.location.hash !== "#formats") {
+			window.history.replaceState(null, "", "#formats");
+		}
+	}, []);
+
+	// Capture & Studio steps: sleek, compact sticky header with 01 Capture / 02 Studio stepper
+	if (step !== "hero") {
+		return (
+			<header className="sticky top-0 z-30 border-b border-border/70 bg-background/85 backdrop-blur-md">
+				<div
+					aria-hidden="true"
+					className="h-px w-full bg-linear-to-r from-transparent via-primary/65 to-transparent"
+				/>
+				<div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+					<button
+						type="button"
+						onClick={handleBrandTop}
+						aria-label="Return to DOOMBOOTH home"
+						className="booth-tactile shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+					>
+						<BrandLogo size="sm" />
+					</button>
+
+					<nav aria-label="Booth steps" className="flex shrink-0 items-center gap-1.5 sm:gap-4">
 						{WORKFLOW_STEPS.map((workflowStep, index) => {
 							const isActive = step === workflowStep.id;
 							const isDisabled = workflowStep.id === "studio" && !canEnterStudio;
@@ -189,7 +154,7 @@ export const BoothHeader = memo(function BoothHeader({
 										aria-current={isActive ? "step" : undefined}
 										onClick={() => onNavigate(workflowStep.id)}
 										className={cn(
-											"booth-tactile inline-flex items-center gap-1.5 rounded-md px-1 py-1 font-mono text-[11px] tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:px-1.5 sm:text-xs sm:tracking-widest",
+											"booth-tactile inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 font-mono text-[11px] tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:text-xs sm:tracking-widest",
 											isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
 										)}
 									>
@@ -209,8 +174,280 @@ export const BoothHeader = memo(function BoothHeader({
 							);
 						})}
 					</nav>
+				</div>
+			</header>
+		);
+	}
+
+	const isDockedMenuOpen = openMenu === "docked";
+	const isFloatingMenuOpen = openMenu === "floating" && isFloating;
+
+	return (
+		<>
+			{/* Tap-outside backdrop for mobile dropdown menus */}
+			{openMenu ? (
+				<div
+					aria-hidden="true"
+					onClick={() => setOpenMenu(null)}
+					className="fixed inset-0 z-40 bg-black/50 md:hidden"
+				/>
+			) : null}
+
+			{/* Docked transparent header overlaying top of full-bleed Hero */}
+			<header
+				className={cn(
+					"booth-capsule-motion absolute inset-x-0 top-0 z-40",
+					isFloating ? "pointer-events-none opacity-0" : "opacity-100",
 				)}
+			>
+				<div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:h-18 sm:px-6">
+					<button
+						type="button"
+						onClick={handleBrandTop}
+						aria-label="DOOMBOOTH — Scroll to top"
+						className="booth-tactile shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+					>
+						<BrandLogo size="sm" />
+					</button>
+
+					<div className="relative flex items-center gap-2 sm:gap-5">
+						<nav aria-label="Primary navigation" className="hidden items-center gap-5 md:flex">
+							<a
+								href="#formats"
+								onClick={handleScrollToFormats}
+								className="text-xs font-medium tracking-wide text-accent-silver/85 transition-colors hover:text-foreground"
+							>
+								Formats
+							</a>
+							<button
+								type="button"
+								onClick={onOpenUpload}
+								className="text-xs font-medium tracking-wide text-accent-silver/85 transition-colors hover:text-foreground"
+							>
+								Upload
+							</button>
+							<button
+								type="button"
+								onClick={onOpenPrivacy}
+								className="text-xs font-medium tracking-wide text-accent-silver/85 transition-colors hover:text-foreground"
+							>
+								Privacy
+							</button>
+						</nav>
+
+						{/* Compact mobile dropdown trigger (replaces heavy Sheet on Landing) */}
+						<button
+							type="button"
+							onClick={() => setOpenMenu((prev) => (prev === "docked" ? null : "docked"))}
+							aria-expanded={isDockedMenuOpen}
+							aria-controls="docked-mobile-nav"
+							aria-label="Toggle navigation menu"
+							className={cn(
+								"booth-tactile inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs font-medium md:hidden",
+								isDockedMenuOpen
+									? "border-white/15 bg-surface-elevated text-foreground"
+									: "border-border/75 bg-background/70 text-accent-silver backdrop-blur-md hover:text-foreground",
+							)}
+						>
+							<span>Menu</span>
+							<ChevronDownIcon
+								aria-hidden="true"
+								className={cn(
+									"size-3.5 transition-transform duration-150",
+									isDockedMenuOpen && "rotate-180",
+								)}
+							/>
+						</button>
+
+						<Button
+							size="sm"
+							onClick={onOpenCamera}
+							className="booth-tactile rounded-full px-3.5 text-xs font-semibold"
+						>
+							<CameraIcon data-icon="inline-start" aria-hidden="true" />
+							<span>Open Camera</span>
+						</Button>
+
+						{/* Docked Mobile Dropdown Panel */}
+						{isDockedMenuOpen ? (
+							<div
+								id="docked-mobile-nav"
+								className="absolute top-full right-0 z-50 mt-2 w-48 rounded-2xl border border-border/80 bg-card/95 p-1.5 shadow-2xl backdrop-blur-xl md:hidden"
+							>
+								<a
+									href="#formats"
+									onClick={handleScrollToFormats}
+									className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-accent-silver transition-colors hover:bg-surface-elevated hover:text-foreground"
+								>
+									<LayoutGridIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
+									Formats
+								</a>
+								<button
+									type="button"
+									onClick={() => {
+										setOpenMenu(null);
+										onOpenUpload();
+									}}
+									className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium text-accent-silver transition-colors hover:bg-surface-elevated hover:text-foreground"
+								>
+									<UploadIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
+									Upload Photo
+								</button>
+								<button
+									type="button"
+									onClick={() => {
+										setOpenMenu(null);
+										onOpenPrivacy();
+									}}
+									className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium text-accent-silver transition-colors hover:bg-surface-elevated hover:text-foreground"
+								>
+									<ShieldCheckIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
+									Privacy
+								</button>
+							</div>
+						) : null}
+					</div>
+				</div>
+			</header>
+
+			{/* Floating Frosted Glass Capsule (morphs in smoothly on scroll, nmrisrl-v4 / threadfx style) */}
+			<div
+				aria-hidden={!isFloating}
+				className={cn(
+					"booth-capsule-motion fixed inset-x-0 top-3.5 z-50 flex flex-col items-center px-3 sm:top-5",
+					isFloating
+						? "pointer-events-auto translate-y-0 opacity-100"
+						: "pointer-events-none -translate-y-4 opacity-0",
+				)}
+			>
+				<div className="relative flex items-center gap-1.5 rounded-full border border-white/12 bg-background/85 p-1.5 pl-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:gap-2 sm:pl-4">
+					<button
+						type="button"
+						tabIndex={isFloating ? 0 : -1}
+						onClick={handleBrandTop}
+						aria-label="DOOMBOOTH — Return to top"
+						className="booth-tactile rounded-full px-1 py-0.5 font-display text-sm font-bold tracking-[0.14em] text-foreground uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+					>
+						DOOM<span className="text-primary">BOOTH</span>
+					</button>
+
+					<span aria-hidden="true" className="h-3.5 w-px bg-border/80" />
+
+					{/* Desktop inline capsule links */}
+					<nav aria-label="Floating navigation" className="hidden items-center gap-0.5 sm:flex">
+						<a
+							href="#formats"
+							tabIndex={isFloating ? 0 : -1}
+							aria-current={formatsInView ? "location" : undefined}
+							onClick={handleScrollToFormats}
+							className={cn(
+								"rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
+								formatsInView
+									? "border border-white/15 bg-surface-elevated text-foreground"
+									: "border border-transparent text-muted-foreground hover:text-foreground",
+							)}
+						>
+							Formats
+						</a>
+						<button
+							type="button"
+							tabIndex={isFloating ? 0 : -1}
+							onClick={onOpenUpload}
+							className="rounded-full border border-transparent px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+						>
+							Upload
+						</button>
+						<button
+							type="button"
+							tabIndex={isFloating ? 0 : -1}
+							onClick={onOpenPrivacy}
+							className="rounded-full border border-transparent px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+						>
+							Privacy
+						</button>
+					</nav>
+
+					{/* Mobile capsule section pill trigger */}
+					<button
+						type="button"
+						tabIndex={isFloating ? 0 : -1}
+						onClick={() => setOpenMenu((prev) => (prev === "floating" ? null : "floating"))}
+						aria-expanded={isFloatingMenuOpen}
+						aria-controls="floating-mobile-nav"
+						aria-label="Toggle floating navigation menu"
+						className={cn(
+							"booth-tactile inline-flex h-7 items-center gap-1 rounded-full border px-2.5 text-xs font-medium sm:hidden",
+							isFloatingMenuOpen
+								? "border-white/15 bg-surface-elevated text-foreground"
+								: "border-transparent bg-surface/80 text-muted-foreground hover:text-foreground",
+						)}
+					>
+						<span>{formatsInView ? "Formats" : "Menu"}</span>
+						<ChevronDownIcon
+							aria-hidden="true"
+							className={cn(
+								"size-3 transition-transform duration-150",
+								isFloatingMenuOpen && "rotate-180",
+							)}
+						/>
+					</button>
+
+					<Button
+						size="sm"
+						tabIndex={isFloating ? 0 : -1}
+						onClick={onOpenCamera}
+						className="booth-tactile h-7 rounded-full px-3 text-xs font-semibold"
+					>
+						<CameraIcon data-icon="inline-start" aria-hidden="true" />
+						<span className="hidden sm:inline">Open Camera</span>
+						<span className="sm:hidden">Camera</span>
+					</Button>
+
+					{/* Floating Mobile Dropdown Panel */}
+					{isFloatingMenuOpen ? (
+						<div
+							id="floating-mobile-nav"
+							className="absolute top-full left-1/2 z-50 mt-2 w-48 -translate-x-1/2 rounded-2xl border border-border/80 bg-card/95 p-1.5 shadow-2xl backdrop-blur-xl sm:hidden"
+						>
+							<a
+								href="#formats"
+								onClick={handleScrollToFormats}
+								className={cn(
+									"flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium transition-colors",
+									formatsInView
+										? "bg-surface-elevated text-foreground"
+										: "text-accent-silver hover:bg-surface-elevated hover:text-foreground",
+								)}
+							>
+								<LayoutGridIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
+								Formats
+							</a>
+							<button
+								type="button"
+								onClick={() => {
+									setOpenMenu(null);
+									onOpenUpload();
+								}}
+								className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium text-accent-silver transition-colors hover:bg-surface-elevated hover:text-foreground"
+							>
+								<UploadIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
+								Upload Photo
+							</button>
+							<button
+								type="button"
+								onClick={() => {
+									setOpenMenu(null);
+									onOpenPrivacy();
+								}}
+								className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium text-accent-silver transition-colors hover:bg-surface-elevated hover:text-foreground"
+							>
+								<ShieldCheckIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
+								Privacy
+							</button>
+						</div>
+					) : null}
+				</div>
 			</div>
-		</header>
+		</>
 	);
 });
