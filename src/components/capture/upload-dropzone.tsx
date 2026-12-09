@@ -40,27 +40,31 @@ export const UploadDropzone = memo(function UploadDropzone({
 				onDragLeave={() => setIsDraggingFiles(false)}
 				onDrop={handleDrop}
 				className={cn(
-					"relative flex min-h-72 flex-1 flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed p-8 text-center transition-colors duration-150 sm:min-h-88",
+					"relative flex min-h-72 flex-1 flex-col items-center justify-center overflow-hidden rounded-xl border p-8 text-center transition-[border-color,background-color] duration-150 sm:min-h-88",
 					isDraggingFiles
 						? "border-primary bg-primary/10"
-						: "border-border/80 bg-background/75 hover:border-accent-silver/40",
+						: "border-white/12 bg-[#0b100e] hover:border-white/22 hover:bg-[#0f1613]",
 				)}
 			>
 				<div
 					aria-hidden="true"
-					className="booth-halftone pointer-events-none absolute inset-0 opacity-35"
+					className="booth-sticker-dots pointer-events-none absolute inset-0 opacity-85"
+				/>
+				<div
+					aria-hidden="true"
+					className="pointer-events-none absolute inset-0 bg-radial from-primary/8 via-transparent to-transparent"
 				/>
 
 				<div className="relative z-10 flex flex-col items-center">
-					<div className="mb-4 flex size-13 items-center justify-center rounded-xl border border-border bg-surface-elevated text-accent-glow">
-						<UploadIcon aria-hidden="true" className="size-6" />
+					<div className="mb-4 flex size-13 items-center justify-center rounded-2xl border border-white/12 bg-surface-elevated text-accent-glow">
+						<UploadIcon aria-hidden="true" className="size-5" />
 					</div>
 
 					<h2 className="font-display text-2xl font-bold tracking-wide text-foreground uppercase">
 						Upload {slotCount > 1 ? `up to ${slotCount} photos` : "your photo"}
 					</h2>
 					<p className="mt-2 max-w-sm text-sm text-muted-foreground">
-						Drop images here or browse your device gallery to fill your film roll.
+						Drop images anywhere in this frame or browse your device gallery.
 					</p>
 
 					<label htmlFor={bulkFileInputId} className="sr-only">
@@ -84,7 +88,7 @@ export const UploadDropzone = memo(function UploadDropzone({
 					<Button
 						size="lg"
 						onClick={() => bulkFileInputRef.current?.click()}
-						className="booth-tactile mt-6"
+						className="booth-tactile mt-6 rounded-full px-6"
 					>
 						<UploadIcon data-icon="inline-start" aria-hidden="true" />
 						Choose {slotCount > 1 ? "Photos" : "Photo"}

@@ -47,7 +47,7 @@ export const SlotStrip = memo(function SlotStrip({
 									? `Select slot ${slotNumber} to retake`
 									: `Select empty slot ${slotNumber} for next capture`
 							}
-							className="booth-tactile relative block aspect-4/3 w-full overflow-hidden text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed"
+							className="relative block aspect-4/3 w-full overflow-hidden text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed"
 						>
 							{photo ? (
 								<>

@@ -61,6 +61,9 @@ export const CameraStage = memo(function CameraStage({
 				? `Retake slot ${activeSlotIndex + 1}`
 				: `Snap slot ${activeSlotIndex + 1}`;
 
+	const showCancel =
+		isCapturingSequence && (countdownSeconds > 0 || (capturePace === "auto" && slotCount > 1));
+
 	return (
 		<>
 			<div className="relative min-h-72 w-full flex-1 overflow-hidden rounded-xl border border-border/60 bg-[#050807] sm:min-h-88">
@@ -75,14 +78,6 @@ export const CameraStage = memo(function CameraStage({
 						camera.status === "ready" ? "opacity-100" : "opacity-0",
 					)}
 				/>
-
-				{/* Clean Tactical Corner HUD Ticks */}
-				<div aria-hidden="true" className="pointer-events-none absolute inset-3.5">
-					<span className="absolute top-0 left-0 size-4 border-t-2 border-l-2 border-accent-glow/75" />
-					<span className="absolute top-0 right-0 size-4 border-t-2 border-r-2 border-accent-glow/75" />
-					<span className="absolute bottom-0 left-0 size-4 border-b-2 border-l-2 border-accent-glow/75" />
-					<span className="absolute right-0 bottom-0 size-4 border-r-2 border-b-2 border-accent-glow/75" />
-				</div>
 
 				{/* Countdown numeral overlay */}
 				{countdownRemaining !== null ? (
@@ -176,14 +171,14 @@ export const CameraStage = memo(function CameraStage({
 					</ToggleGroup>
 				</div>
 
-				{/* Center: Dead-Center Tactile Shutter Button */}
-				<div className="flex items-center justify-center justify-self-center">
-					{isCapturingSequence ? (
+				{/* Center: Dead-Center Tactile Shutter Button (fixed h-15 prevents vertical layout shift) */}
+				<div className="flex h-15 items-center justify-center justify-self-center">
+					{showCancel ? (
 						<Button
 							variant="destructive"
 							size="lg"
 							onClick={onCancelSequence}
-							className="booth-tactile h-12 rounded-full px-5"
+							className="booth-tactile h-11 rounded-full px-5"
 						>
 							<XIcon data-icon="inline-start" aria-hidden="true" />
 							Cancel
@@ -191,7 +186,7 @@ export const CameraStage = memo(function CameraStage({
 					) : (
 						<button
 							type="button"
-							disabled={camera.status !== "ready"}
+							disabled={camera.status !== "ready" || isCapturingSequence}
 							onClick={onRunSequence}
 							aria-label={shutterAriaLabel}
 							className="booth-tactile group relative flex size-15 items-center justify-center rounded-full border-[3px] border-accent-silver bg-background p-1.5 shadow-[0_0_24px_rgba(22,163,74,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-45"
