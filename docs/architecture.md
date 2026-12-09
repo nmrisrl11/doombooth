@@ -59,7 +59,7 @@ doombooth/
 ├── src/
 │   ├── components/
 │   │   ├── ui/                 # shadcn/ui primitives (Button, Tabs, Slider, Dialog, etc.)
-│   │   ├── landing/            # Theatrical Hero, adaptive strip preview, full-dvh Formats section
+│   │   ├── landing/            # Theatrical Hero, interactive 2x2 showcase, comic Formats, draggable Stickers playground
 │   │   ├── capture/            # CaptureView orchestrator, CameraStage, UploadDropzone, LayoutSelector, SlotStrip
 │   │   ├── studio/             # StudioView, StickerOverlay, StudioToolDock + panels/, ExportPreviewDialog
 │   │   └── layout/             # Minimal top bar, step indicator, privacy/fan-made footer
