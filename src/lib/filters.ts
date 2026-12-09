@@ -100,6 +100,85 @@ function applyImaxNoir(ctx: CanvasRenderingContext2D, rect: Rect): void {
 	ctx.restore();
 }
 
+function applyHalftoneInk(ctx: CanvasRenderingContext2D, rect: Rect): void {
+	ctx.save();
+	// Crisp Ben-Day comic halftone dot screen
+	const step = Math.max(8, Math.round(rect.width / 64));
+	const dotR = Math.max(1.1, step * 0.16);
+	ctx.fillStyle = "rgba(7, 10, 9, 0.16)";
+	for (let row = 0, py = rect.y; py < rect.y + rect.height; row++, py += step) {
+		const offset = row % 2 === 0 ? 0 : step / 2;
+		for (let px = rect.x + offset; px < rect.x + rect.width; px += step) {
+			ctx.beginPath();
+			ctx.arc(px, py, dotR, 0, Math.PI * 2);
+			ctx.fill();
+		}
+	}
+	drawRadialVignette(ctx, rect, 0.46, 0.32, "10, 12, 14");
+	ctx.restore();
+}
+
+function applyQuantumRealm(ctx: CanvasRenderingContext2D, rect: Rect): void {
+	ctx.save();
+	ctx.globalCompositeOperation = "soft-light";
+	const cosmic = ctx.createLinearGradient(
+		rect.x,
+		rect.y,
+		rect.x + rect.width,
+		rect.y + rect.height,
+	);
+	cosmic.addColorStop(0, "rgba(34, 211, 238, 0.28)");
+	cosmic.addColorStop(0.5, "rgba(99, 102, 241, 0.16)");
+	cosmic.addColorStop(1, "rgba(217, 70, 239, 0.32)");
+	ctx.fillStyle = cosmic;
+	ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
+
+	ctx.globalCompositeOperation = "source-over";
+	drawRadialVignette(ctx, rect, 0.38, 0.44, "14, 6, 26");
+	ctx.restore();
+}
+
+function applyAsgardGold(ctx: CanvasRenderingContext2D, rect: Rect): void {
+	ctx.save();
+	ctx.globalCompositeOperation = "soft-light";
+	const warm = ctx.createLinearGradient(rect.x, rect.y, rect.x, rect.y + rect.height);
+	warm.addColorStop(0, "rgba(251, 191, 36, 0.28)");
+	warm.addColorStop(0.55, "rgba(217, 119, 6, 0.14)");
+	warm.addColorStop(1, "rgba(69, 26, 3, 0.38)");
+	ctx.fillStyle = warm;
+	ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
+
+	ctx.globalCompositeOperation = "source-over";
+	drawRadialVignette(ctx, rect, 0.42, 0.4, "24, 14, 4");
+	ctx.restore();
+}
+
+function applyCrimsonHex(ctx: CanvasRenderingContext2D, rect: Rect): void {
+	ctx.save();
+	ctx.globalCompositeOperation = "soft-light";
+	const hex = ctx.createLinearGradient(rect.x, rect.y, rect.x + rect.width, rect.y + rect.height);
+	hex.addColorStop(0, "rgba(239, 68, 68, 0.30)");
+	hex.addColorStop(0.55, "rgba(153, 27, 27, 0.18)");
+	hex.addColorStop(1, "rgba(46, 16, 101, 0.38)");
+	ctx.fillStyle = hex;
+	ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
+
+	ctx.globalCompositeOperation = "source-over";
+	drawRadialVignette(ctx, rect, 0.36, 0.48, "24, 5, 10");
+	ctx.restore();
+}
+
+function applySilverAge64(ctx: CanvasRenderingContext2D, rect: Rect): void {
+	ctx.save();
+	ctx.globalCompositeOperation = "multiply";
+	ctx.fillStyle = "rgba(244, 232, 206, 0.18)";
+	ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
+
+	ctx.globalCompositeOperation = "source-over";
+	drawRadialVignette(ctx, rect, 0.44, 0.38, "28, 22, 14");
+	ctx.restore();
+}
+
 export const CORE_FILTERS: readonly FilterDefinition[] = [
 	{
 		id: "natural",
@@ -120,8 +199,8 @@ export const CORE_FILTERS: readonly FilterDefinition[] = [
 		id: "brushed-chrome",
 		name: "Brushed Chrome",
 		shortLabel: "Chrome",
-		cssFilter: "grayscale(1) contrast(1.24) brightness(1.03)",
-		swatchGradient: "linear-gradient(135deg, #0f172a 0%, #94a3b8 55%, #e2e8f0 100%)",
+		cssFilter: "saturate(0.32) contrast(1.22) brightness(1.03)",
+		swatchGradient: "linear-gradient(135deg, #1e293b 0%, #64748b 50%, #e2e8f0 100%)",
 		applyToSlot: applyBrushedChrome,
 	},
 	{
@@ -136,9 +215,49 @@ export const CORE_FILTERS: readonly FilterDefinition[] = [
 		id: "imax-noir",
 		name: "IMAX Noir",
 		shortLabel: "Noir",
-		cssFilter: "contrast(1.26) saturate(0.76) brightness(0.92)",
-		swatchGradient: "linear-gradient(135deg, #070a09 0%, #1f2937 55%, #64748b 100%)",
+		cssFilter: "grayscale(1) contrast(1.32) brightness(0.94)",
+		swatchGradient: "linear-gradient(135deg, #090d0c 0%, #1e293b 55%, #64748b 100%)",
 		applyToSlot: applyImaxNoir,
+	},
+	{
+		id: "halftone-ink",
+		name: "Halftone Ink",
+		shortLabel: "Comic",
+		cssFilter: "contrast(1.36) saturate(1.28) brightness(1.02)",
+		swatchGradient: "linear-gradient(135deg, #0f172a 0%, #eab308 55%, #ef4444 100%)",
+		applyToSlot: applyHalftoneInk,
+	},
+	{
+		id: "quantum-realm",
+		name: "Quantum Realm",
+		shortLabel: "Quantum",
+		cssFilter: "contrast(1.16) saturate(1.22) hue-rotate(-10deg)",
+		swatchGradient: "linear-gradient(135deg, #0891b2 0%, #4f46e5 52%, #c026d3 100%)",
+		applyToSlot: applyQuantumRealm,
+	},
+	{
+		id: "asgard-gold",
+		name: "Asgard Gold",
+		shortLabel: "Asgard",
+		cssFilter: "contrast(1.14) saturate(1.12) sepia(0.24) brightness(1.02)",
+		swatchGradient: "linear-gradient(135deg, #451a03 0%, #d97706 55%, #fde68a 100%)",
+		applyToSlot: applyAsgardGold,
+	},
+	{
+		id: "crimson-hex",
+		name: "Crimson Hex",
+		shortLabel: "Hex",
+		cssFilter: "contrast(1.22) saturate(1.15) brightness(0.94)",
+		swatchGradient: "linear-gradient(135deg, #450a0a 0%, #dc2626 52%, #581c87 100%)",
+		applyToSlot: applyCrimsonHex,
+	},
+	{
+		id: "silver-age-64",
+		name: "Silver Age '64",
+		shortLabel: "Silver '64",
+		cssFilter: "sepia(0.38) contrast(1.08) saturate(0.76) brightness(1.03)",
+		swatchGradient: "linear-gradient(135deg, #292524 0%, #a8a29e 55%, #fef3c7 100%)",
+		applyToSlot: applySilverAge64,
 	},
 ];
 

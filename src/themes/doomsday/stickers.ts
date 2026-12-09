@@ -1,285 +1,475 @@
 import type { StickerDefinition } from "@/themes/types";
 
+/**
+ * 24 original, fan-made, lightweight vector SVG stickers across 3 categories:
+ * - `masks` (UI label: Relics) — 9 iconic hero/villain signature items
+ * - `arcane` (UI label: Arcane FX) — 6 comic & cosmic energy effects
+ * - `stamps` (UI label: Stamps) — 9 bold comic-book & theatrical movie badges
+ */
 export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
-	// ── MASKS & ARMOR (5) ─────────────────────────────────────────────
+	/* ======================================================================== */
+	/* RELICS (9)                                                               */
+	/* ======================================================================== */
 	{
-		id: "iron-mask",
-		name: "Forged Mask",
+		id: "star-shield",
+		name: "Star Shield",
 		category: "masks",
-		aspectRatio: 0.85,
-		defaultScale: 0.34,
-		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 200">
+		aspectRatio: 1,
+		defaultScale: 0.25,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
-    <linearGradient id="im-steel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#e2e8f0"/>
+    <radialGradient id="sh-red" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="65%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </radialGradient>
+    <linearGradient id="sh-sil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
       <stop offset="50%" stop-color="#94a3b8"/>
-      <stop offset="100%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
     </linearGradient>
-    <linearGradient id="im-dark" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#475569"/>
-      <stop offset="100%" stop-color="#0f172a"/>
-    </linearGradient>
-  </defs>
-  <path d="M85 8 L148 34 L156 108 L132 168 L85 192 L38 168 L14 108 L22 34 Z" fill="url(#im-steel)" stroke="#070a09" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M85 8 L148 34 L156 108 L132 168 L85 192 Z" fill="url(#im-dark)" opacity="0.38"/>
-  <path d="M26 64 L85 80 L144 64 L138 96 L85 104 L32 96 Z" fill="#070a09"/>
-  <polygon points="36,75 74,83 68,94 38,89" fill="#4ade80"/>
-  <polygon points="134,75 96,83 102,94 132,89" fill="#4ade80"/>
-  <path d="M52 132 L118 132 L112 162 L58 162 Z" fill="#0f172a" stroke="#cbd5e1" stroke-width="2.5"/>
-  <line x1="66" y1="132" x2="66" y2="162" stroke="#94a3b8" stroke-width="3"/>
-  <line x1="85" y1="132" x2="85" y2="162" stroke="#94a3b8" stroke-width="3"/>
-  <line x1="104" y1="132" x2="104" y2="162" stroke="#94a3b8" stroke-width="3"/>
-  <circle cx="38" cy="44" r="4" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
-  <circle cx="132" cy="44" r="4" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
-  <circle cx="32" cy="120" r="3.5" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
-  <circle cx="138" cy="120" r="3.5" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
-</svg>`,
-	},
-	{
-		id: "cloak-hood",
-		name: "Emerald Hood",
-		category: "masks",
-		aspectRatio: 1.05,
-		defaultScale: 0.56,
-		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 200">
-  <defs>
-    <linearGradient id="ch-cloak" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#16a34a"/>
-      <stop offset="55%" stop-color="#0d4a26"/>
-      <stop offset="100%" stop-color="#052112"/>
-    </linearGradient>
-  </defs>
-  <path d="M105 8 C166 10 198 62 202 184 L160 192 C158 112 146 58 105 56 C64 58 52 112 50 192 L8 184 C12 62 44 10 105 8 Z" fill="url(#ch-cloak)" stroke="#070a09" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M105 26 C150 28 176 74 180 184" fill="none" stroke="#4ade80" stroke-width="3" opacity="0.55"/>
-  <path d="M105 26 C60 28 34 74 30 184" fill="none" stroke="#052112" stroke-width="5" opacity="0.6"/>
-  <polygon points="105,8 122,36 105,46 88,36" fill="#22c55e" opacity="0.45"/>
-</svg>`,
-	},
-	{
-		id: "emerald-eyes",
-		name: "Arcane Gaze",
-		category: "masks",
-		aspectRatio: 2.5,
-		defaultScale: 0.36,
-		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100">
-  <defs>
-    <radialGradient id="ee-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ecfdf5"/>
-      <stop offset="45%" stop-color="#4ade80"/>
-      <stop offset="100%" stop-color="#16a34a" stop-opacity="0"/>
+    <radialGradient id="sh-blu" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
     </radialGradient>
   </defs>
-  <ellipse cx="64" cy="50" rx="54" ry="26" fill="url(#ee-glow)"/>
-  <ellipse cx="186" cy="50" rx="54" ry="26" fill="url(#ee-glow)"/>
-  <polygon points="24,42 98,54 88,66 30,57" fill="#dcfce7" stroke="#22c55e" stroke-width="2.5"/>
-  <polygon points="226,42 152,54 162,66 220,57" fill="#dcfce7" stroke="#22c55e" stroke-width="2.5"/>
-  <line x1="6" y1="49" x2="112" y2="57" stroke="#bbf7d0" stroke-width="2" opacity="0.8"/>
-  <line x1="244" y1="49" x2="138" y2="57" stroke="#bbf7d0" stroke-width="2" opacity="0.8"/>
+  <circle cx="60" cy="60" r="54" fill="url(#sh-red)" stroke="#450a0a" stroke-width="2.5"/>
+  <circle cx="60" cy="60" r="42" fill="url(#sh-sil)"/>
+  <circle cx="60" cy="60" r="31" fill="url(#sh-red)"/>
+  <circle cx="60" cy="60" r="20" fill="url(#sh-blu)"/>
+  <polygon points="60,42 64.6,54.2 77.6,54.8 67.4,62.8 70.9,75.4 60,68.1 49.1,75.4 52.6,62.8 42.4,54.8 55.4,54.2" fill="url(#sh-sil)"/>
+  <path d="M22 44A44 44 0 0 1 76 19" fill="none" stroke="#fff" stroke-opacity="0.32" stroke-width="4" stroke-linecap="round"/>
 </svg>`,
 	},
 	{
-		id: "armor-crest",
-		name: "Latverian Clasp",
+		id: "storm-hammer",
+		name: "Storm Hammer",
+		category: "masks",
+		aspectRatio: 0.85,
+		defaultScale: 0.24,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 120">
+  <defs>
+    <linearGradient id="hm-metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="45%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="hm-grip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#78350f"/>
+      <stop offset="50%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+  </defs>
+  <rect x="44" y="54" width="14" height="52" rx="3" fill="url(#hm-grip)" stroke="#291408" stroke-width="2"/>
+  <path d="M44 64h14M44 74h14M44 84h14M44 94h14" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="41" y="102" width="20" height="8" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+  <path d="M16 14h70l8 8v28l-8 8H16l-8-8V22z" fill="url(#hm-metal)" stroke="#0f172a" stroke-width="2.5"/>
+  <path d="M18 18h66l5 5v24l-5 5H18l-5-5V23z" fill="none" stroke="#e2e8f0" stroke-opacity="0.4" stroke-width="1.5"/>
+  <path d="M24 35h54" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="51" cy="35" r="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+</svg>`,
+	},
+	{
+		id: "arc-core",
+		name: "Arc Core",
 		category: "masks",
 		aspectRatio: 1,
 		defaultScale: 0.22,
-		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
-    <linearGradient id="ac-rim" x1="0" y1="0" x2="1" y2="1">
+    <radialGradient id="ac-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="38%" stop-color="#67e8f9"/>
+      <stop offset="72%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#082f49" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="52" fill="#0f172a" stroke="#94a3b8" stroke-width="4"/>
+  <circle cx="60" cy="60" r="44" fill="none" stroke="#38bdf8" stroke-width="7" stroke-dasharray="14 6"/>
+  <circle cx="60" cy="60" r="34" fill="url(#ac-glow)"/>
+  <polygon points="60,34 84,74 36,74" fill="#e0f2fe" fill-opacity="0.88" stroke="#0369a1" stroke-width="2.5"/>
+  <circle cx="60" cy="60" r="10" fill="#ffffff"/>
+</svg>`,
+	},
+	{
+		id: "monarch-mask",
+		name: "Monarch Mask",
+		category: "masks",
+		aspectRatio: 0.84,
+		defaultScale: 0.26,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120">
+  <defs>
+    <linearGradient id="mm-steel" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#f1f5f9"/>
-      <stop offset="50%" stop-color="#94a3b8"/>
+      <stop offset="48%" stop-color="#94a3b8"/>
       <stop offset="100%" stop-color="#334155"/>
     </linearGradient>
-  </defs>
-  <polygon points="80,8 144,44 144,116 80,152 16,116 16,44" fill="url(#ac-rim)" stroke="#070a09" stroke-width="5"/>
-  <polygon points="80,24 130,52 130,108 80,136 30,108 30,52" fill="#0d1311" stroke="#4ade80" stroke-width="3"/>
-  <polygon points="80,40 112,80 80,120 48,80" fill="#16a34a" stroke="#dcfce7" stroke-width="2.5"/>
-  <circle cx="80" cy="80" r="10" fill="#f8fafc"/>
-</svg>`,
-	},
-	{
-		id: "doom-crown",
-		name: "Iron Crown",
-		category: "masks",
-		aspectRatio: 1.6,
-		defaultScale: 0.34,
-		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150">
-  <defs>
-    <linearGradient id="dc-metal" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e2e8f0"/>
-      <stop offset="55%" stop-color="#94a3b8"/>
-      <stop offset="100%" stop-color="#1e293b"/>
-    </linearGradient>
-  </defs>
-  <path d="M24 128 L12 42 L68 78 L120 14 L172 78 L228 42 L216 128 Z" fill="url(#dc-metal)" stroke="#070a09" stroke-width="6" stroke-linejoin="round"/>
-  <rect x="24" y="114" width="192" height="22" rx="4" fill="#111715" stroke="#cbd5e1" stroke-width="3"/>
-  <polygon points="120,46 134,76 120,98 106,76" fill="#22c55e" stroke="#dcfce7" stroke-width="2"/>
-  <circle cx="64" cy="125" r="5" fill="#4ade80"/>
-  <circle cx="120" cy="125" r="6" fill="#4ade80"/>
-  <circle cx="176" cy="125" r="5" fill="#4ade80"/>
-</svg>`,
-	},
-
-	// ── ARCANE & ENERGY (5) ───────────────────────────────────────────
-	{
-		id: "runic-circle",
-		name: "Runic Seal",
-		category: "arcane",
-		aspectRatio: 1,
-		defaultScale: 0.36,
-		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-  <circle cx="100" cy="100" r="90" fill="none" stroke="#22c55e" stroke-width="4"/>
-  <circle cx="100" cy="100" r="78" fill="none" stroke="#4ade80" stroke-width="2" stroke-dasharray="10 6"/>
-  <circle cx="100" cy="100" r="54" fill="none" stroke="#22c55e" stroke-width="2.5"/>
-  <polygon points="100,22 168,140 32,140" fill="none" stroke="#4ade80" stroke-width="3"/>
-  <polygon points="100,178 168,60 32,60" fill="none" stroke="#4ade80" stroke-width="3"/>
-  <polygon points="100,46 154,100 100,154 46,100" fill="rgba(22,163,74,0.18)" stroke="#bbf7d0" stroke-width="2"/>
-  <circle cx="100" cy="100" r="14" fill="#4ade80"/>
-  <circle cx="100" cy="100" r="6" fill="#f8fafc"/>
-</svg>`,
-	},
-	{
-		id: "emerald-spark",
-		name: "Jade Lightning",
-		category: "arcane",
-		aspectRatio: 0.72,
-		defaultScale: 0.24,
-		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 200">
-  <polygon points="92,6 22,108 72,108 48,194 126,84 78,84" fill="#16a34a" stroke="#4ade80" stroke-width="6" stroke-linejoin="round"/>
-  <polygon points="86,26 38,100 78,100 60,170 112,92 74,92" fill="#dcfce7"/>
-</svg>`,
-	},
-	{
-		id: "portal-rift",
-		name: "Incursion Rift",
-		category: "arcane",
-		aspectRatio: 0.75,
-		defaultScale: 0.34,
-		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 200">
-  <defs>
-    <linearGradient id="pr-core" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#4ade80"/>
-      <stop offset="50%" stop-color="#052e16"/>
+    <linearGradient id="mm-eye" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="50%" stop-color="#bbf7d0"/>
       <stop offset="100%" stop-color="#22c55e"/>
     </linearGradient>
   </defs>
-  <polygon points="82,4 114,54 96,94 134,132 76,196 34,142 54,104 20,62" fill="#22c55e" opacity="0.35"/>
-  <polygon points="80,14 102,58 84,96 116,134 74,186 48,140 66,102 38,64" fill="url(#pr-core)" stroke="#bbf7d0" stroke-width="3.5" stroke-linejoin="round"/>
-  <polyline points="78,24 68,74 90,108 66,144 74,176" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+  <path d="M50 6L84 20l6 44-16 38-24 12-24-12-16-38 6-44z" fill="url(#mm-steel)" stroke="#0f172a" stroke-width="3"/>
+  <path d="M50 8v104" stroke="#1e293b" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M22 44l22 6-4 9-18-5zM78 44l-22 6 4 9 18-5z" fill="#070a09"/>
+  <path d="M25 46l16 4-2 5-14-4zM75 46l-16 4 2 5 14-4z" fill="url(#mm-eye)"/>
+  <rect x="33" y="76" width="34" height="17" rx="3" fill="#0f172a"/>
+  <path d="M40 76v17M47 76v17M53 76v17M60 76v17" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="24" cy="28" r="2.2" fill="#0f172a"/><circle cx="76" cy="28" r="2.2" fill="#0f172a"/>
+  <circle cx="20" cy="64" r="2.2" fill="#0f172a"/><circle cx="80" cy="64" r="2.2" fill="#0f172a"/>
 </svg>`,
 	},
 	{
-		id: "energy-orb",
-		name: "Arcane Orb",
-		category: "arcane",
-		aspectRatio: 1,
-		defaultScale: 0.28,
-		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+		id: "cosmic-gauntlet",
+		name: "Cosmic Gauntlet",
+		category: "masks",
+		aspectRatio: 0.78,
+		defaultScale: 0.24,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 120">
   <defs>
-    <radialGradient id="eo-core" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="32%" stop-color="#4ade80"/>
-      <stop offset="72%" stop-color="#16a34a" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#16a34a" stop-opacity="0"/>
+    <linearGradient id="cg-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+  </defs>
+  <path d="M26 24c0-6 8-6 8 0v18h4V18c0-6 8-6 8 0v22h4V16c0-6 8-6 8 0v24h4V22c0-6 8-6 8 0v38l-6 20 4 28H24l4-28-10-16V44c0-5 8-5 8 0v8z" fill="url(#cg-gold)" stroke="#451a03" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="30" cy="52" r="4.2" fill="#a855f7" stroke="#fef08a" stroke-width="1.2"/>
+  <circle cx="42" cy="50" r="4.2" fill="#3b82f6" stroke="#fef08a" stroke-width="1.2"/>
+  <circle cx="54" cy="50" r="4.2" fill="#ef4444" stroke="#fef08a" stroke-width="1.2"/>
+  <circle cx="66" cy="52" r="4.2" fill="#f97316" stroke="#fef08a" stroke-width="1.2"/>
+  <circle cx="48" cy="68" r="6" fill="#facc15" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="22" cy="64" r="3.8" fill="#22c55e" stroke="#fef08a" stroke-width="1.2"/>
+</svg>`,
+	},
+	{
+		id: "time-amulet",
+		name: "Time Amulet",
+		category: "masks",
+		aspectRatio: 1.15,
+		defaultScale: 0.25,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 120">
+  <defs>
+    <linearGradient id="ta-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <radialGradient id="ta-gem" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#dcfce7"/>
+      <stop offset="45%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#14532d"/>
     </radialGradient>
   </defs>
-  <circle cx="90" cy="90" r="76" fill="url(#eo-core)"/>
-  <ellipse cx="90" cy="90" rx="74" ry="26" transform="rotate(-24 90 90)" fill="none" stroke="#cbd5e1" stroke-width="3"/>
-  <ellipse cx="90" cy="90" rx="74" ry="26" transform="rotate(34 90 90)" fill="none" stroke="#bbf7d0" stroke-width="2.5"/>
-  <circle cx="90" cy="90" r="24" fill="#dcfce7"/>
+  <ellipse cx="69" cy="60" rx="58" ry="44" fill="url(#ta-gold)" stroke="#451a03" stroke-width="3"/>
+  <path d="M22 60Q69 16 116 60Q69 104 22 60Z" fill="#071910" stroke="#fde047" stroke-width="2.5"/>
+  <circle cx="69" cy="60" r="24" fill="url(#ta-gem)" stroke="#86efac" stroke-width="2"/>
+  <polygon points="69,41 80,60 69,79 58,60" fill="#bbf7d0" fill-opacity="0.7"/>
+  <circle cx="69" cy="60" r="6" fill="#ffffff"/>
 </svg>`,
 	},
 	{
-		id: "shatter-shards",
-		name: "Reality Shards",
-		category: "arcane",
-		aspectRatio: 1.35,
+		id: "vibranium-claws",
+		name: "Vibranium Claws",
+		category: "masks",
+		aspectRatio: 1.1,
+		defaultScale: 0.28,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 120">
+  <defs>
+    <linearGradient id="vc-slash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 18C42 36 74 66 102 104C82 78 54 52 26 30Z" fill="url(#vc-slash)" stroke="#0f172a" stroke-width="2"/>
+  <path d="M40 12C64 32 94 64 118 98C98 72 72 46 48 24Z" fill="url(#vc-slash)" stroke="#0f172a" stroke-width="2"/>
+  <path d="M12 40C36 58 64 82 86 112C68 90 42 68 18 50Z" fill="url(#vc-slash)" stroke="#0f172a" stroke-width="2"/>
+</svg>`,
+	},
+	{
+		id: "web-emblem",
+		name: "Web Emblem",
+		category: "masks",
+		aspectRatio: 0.85,
+		defaultScale: 0.24,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 120">
+  <defs>
+    <radialGradient id="we-red" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </radialGradient>
+  </defs>
+  <path d="M51 8C78 8 92 30 90 62C88 88 70 112 51 112C32 112 14 88 12 62C10 30 24 8 51 8Z" fill="url(#we-red)" stroke="#0f172a" stroke-width="3"/>
+  <path d="M51 8v104M12 62h78M22 24l58 72M80 24L22 96" stroke="#0f172a" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M18 46Q34 38 45 58Q32 72 18 60Z" fill="#ffffff" stroke="#0f172a" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M84 46Q68 38 57 58Q70 72 84 60Z" fill="#ffffff" stroke="#0f172a" stroke-width="4.5" stroke-linejoin="round"/>
+</svg>`,
+	},
+	{
+		id: "emerald-hood",
+		name: "Emerald Hood",
+		category: "masks",
+		aspectRatio: 1.05,
 		defaultScale: 0.34,
-		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 160">
-  <polygon points="18,92 66,22 104,76 58,128" fill="#111715" stroke="#4ade80" stroke-width="3.5"/>
-  <polygon points="98,28 164,12 146,84 106,68" fill="#1b2421" stroke="#cbd5e1" stroke-width="3"/>
-  <polygon points="122,94 202,64 184,144 134,136" fill="#070a09" stroke="#22c55e" stroke-width="3.5"/>
-  <polygon points="72,118 112,102 106,150" fill="#4ade80"/>
-  <polygon points="172,22 204,18 192,46" fill="#cbd5e1"/>
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 120">
+  <defs>
+    <linearGradient id="eh-cloth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="52%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#052e16"/>
+    </linearGradient>
+  </defs>
+  <path d="M63 8C30 8 12 40 10 92l22 18 12-18C42 64 48 34 63 34s21 30 19 58l12 18 22-18C114 40 96 8 63 8Z" fill="url(#eh-cloth)" stroke="#052e16" stroke-width="3"/>
+  <circle cx="34" cy="96" r="7" fill="#facc15" stroke="#78350f" stroke-width="2"/>
+  <circle cx="92" cy="96" r="7" fill="#facc15" stroke="#78350f" stroke-width="2"/>
+  <path d="M41 96h44" stroke="#fde047" stroke-width="2.5" stroke-dasharray="5 3"/>
 </svg>`,
 	},
 
-	// ── HYPE STAMPS (6) ───────────────────────────────────────────────
+	/* ======================================================================== */
+	/* ARCANE FX (6)                                                            */
+	/* ======================================================================== */
 	{
-		id: "stamp-doom-is-coming",
-		name: "DOOM IS COMING",
-		category: "stamps",
-		aspectRatio: 3.1,
-		defaultScale: 0.56,
-		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 100">
-  <rect x="6" y="10" width="298" height="80" rx="10" fill="#070a09" stroke="#cbd5e1" stroke-width="4"/>
-  <rect x="14" y="18" width="282" height="64" rx="6" fill="none" stroke="#16a34a" stroke-width="2"/>
-  <text x="155" y="57" text-anchor="middle" fill="#f8fafc" font-family="'Arial Black', Impact, sans-serif" font-size="25" font-weight="900" letter-spacing="2">DOOM IS COMING</text>
-  <rect x="70" y="68" width="170" height="4" fill="#22c55e"/>
-</svg>`,
-	},
-	{
-		id: "stamp-variant-detected",
-		name: "VARIANT DETECTED",
-		category: "stamps",
-		aspectRatio: 3.2,
-		defaultScale: 0.54,
-		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100">
-  <rect x="6" y="12" width="308" height="76" rx="8" fill="#0b100e" stroke="#ef4444" stroke-width="3.5"/>
-  <circle cx="34" cy="50" r="8" fill="#ef4444"/>
-  <text x="54" y="45" fill="#f8fafc" font-family="ui-monospace, Consolas, monospace" font-size="22" font-weight="700" letter-spacing="1.5">VARIANT DETECTED</text>
-  <text x="54" y="69" fill="#4ade80" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="2">ALERT // TIMELINE BREACH</text>
-</svg>`,
-	},
-	{
-		id: "stamp-opening-weekend",
-		name: "OPENING WEEKEND",
-		category: "stamps",
-		aspectRatio: 2.8,
-		defaultScale: 0.5,
-		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 100">
-  <path d="M18 12 H262 V36 A14 14 0 0 0 262 64 V88 H18 V64 A14 14 0 0 0 18 36 Z" fill="#0d2818" stroke="#4ade80" stroke-width="3.5"/>
-  <line x1="60" y1="18" x2="60" y2="82" stroke="#4ade80" stroke-width="2" stroke-dasharray="6 5"/>
-  <text x="38" y="56" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700" transform="rotate(-90 38 50)">DEC</text>
-  <text x="166" y="47" text-anchor="middle" fill="#f8fafc" font-family="'Arial Black', Impact, sans-serif" font-size="19" font-weight="900" letter-spacing="1">OPENING WEEKEND</text>
-  <text x="166" y="70" text-anchor="middle" fill="#4ade80" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="2.5">ADMIT ONE · 2026</text>
-</svg>`,
-	},
-	{
-		id: "stamp-earth-616",
-		name: "EARTH-616",
-		category: "stamps",
-		aspectRatio: 2.9,
-		defaultScale: 0.42,
-		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 100">
-  <rect x="8" y="16" width="274" height="68" rx="34" fill="#070a09" stroke="#22c55e" stroke-width="4"/>
-  <circle cx="44" cy="50" r="8" fill="#4ade80"/>
-  <text x="158" y="58" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, Consolas, monospace" font-size="28" font-weight="700" letter-spacing="3">EARTH-616</text>
-</svg>`,
-	},
-	{
-		id: "stamp-comic-burst",
-		name: "DOOM! Burst",
-		category: "stamps",
-		aspectRatio: 1.35,
+		id: "sling-portal",
+		name: "Sling Portal",
+		category: "arcane",
+		aspectRatio: 1,
 		defaultScale: 0.34,
-		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 160">
-  <polygon points="108,6 132,42 178,20 166,64 210,80 166,102 184,144 134,124 108,154 82,124 32,144 50,102 6,80 50,64 38,20 84,42" fill="#16a34a" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round"/>
-  <polygon points="108,24 126,52 162,38 152,70 184,82 152,96 162,126 126,112 108,136 90,112 54,126 64,96 32,82 64,70 54,38 90,52" fill="#070a09"/>
-  <text x="108" y="92" text-anchor="middle" fill="#4ade80" font-family="'Arial Black', Impact, sans-serif" font-size="30" font-weight="900" letter-spacing="1.5">DOOM!</text>
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="sp-ring" cx="50%" cy="50%" r="50%">
+      <stop offset="68%" stop-color="#f97316" stop-opacity="0"/>
+      <stop offset="84%" stop-color="#fbbf24"/>
+      <stop offset="94%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#7c2d12" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" fill="url(#sp-ring)"/>
+  <circle cx="60" cy="60" r="42" fill="none" stroke="#fef08a" stroke-width="2.5" stroke-dasharray="10 5 4 6"/>
+  <path d="M98 30l12-8M104 54l12-2M96 86l12 8M24 90l-12 8M16 62l-12 2M26 30l-12-8" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
 </svg>`,
 	},
 	{
-		id: "stamp-dec-2026",
-		name: "DEC 2026",
+		id: "emerald-runes",
+		name: "Emerald Runes",
+		category: "arcane",
+		aspectRatio: 1,
+		defaultScale: 0.32,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="50" fill="none" stroke="#4ade80" stroke-width="2.5"/>
+  <circle cx="60" cy="60" r="40" fill="none" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <polygon points="60,12 102,84 18,84" fill="none" stroke="#86efac" stroke-width="2"/>
+  <polygon points="60,108 18,36 102,36" fill="none" stroke="#22c55e" stroke-width="2"/>
+  <circle cx="60" cy="60" r="14" fill="#16a34a" fill-opacity="0.3" stroke="#bbf7d0" stroke-width="2"/>
+</svg>`,
+	},
+	{
+		id: "crimson-hex",
+		name: "Crimson Hex",
+		category: "arcane",
+		aspectRatio: 1,
+		defaultScale: 0.28,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="ch-orb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fecaca"/>
+      <stop offset="40%" stop-color="#ef4444"/>
+      <stop offset="78%" stop-color="#991b1b" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#450a0a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="48" fill="url(#ch-orb)"/>
+  <polygon points="60,16 98,38 98,82 60,104 22,82 22,38" fill="none" stroke="#fca5a5" stroke-width="2.5"/>
+  <circle cx="60" cy="60" r="16" fill="#ffffff" fill-opacity="0.85"/>
+</svg>`,
+	},
+	{
+		id: "thunder-bolt",
+		name: "Thunder Bolt",
+		category: "arcane",
+		aspectRatio: 0.72,
+		defaultScale: 0.22,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 120">
+  <defs>
+    <linearGradient id="tb-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <polygon points="52,6 14,62 42,62 30,114 74,52 46,52" fill="url(#tb-grad)" stroke="#082f49" stroke-width="3" stroke-linejoin="round"/>
+</svg>`,
+	},
+	{
+		id: "kirby-krackle",
+		name: "Kirby Krackle",
+		category: "arcane",
+		aspectRatio: 1.1,
+		defaultScale: 0.3,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 120">
+  <circle cx="66" cy="60" r="32" fill="#22c55e" fill-opacity="0.35"/>
+  <circle cx="66" cy="60" r="18" fill="#090b0a" stroke="#4ade80" stroke-width="3"/>
+  <circle cx="34" cy="38" r="10" fill="#090b0a" stroke="#4ade80" stroke-width="2.5"/>
+  <circle cx="98" cy="34" r="8" fill="#090b0a" stroke="#4ade80" stroke-width="2"/>
+  <circle cx="104" cy="78" r="11" fill="#090b0a" stroke="#4ade80" stroke-width="2.5"/>
+  <circle cx="30" cy="84" r="7" fill="#090b0a" stroke="#4ade80" stroke-width="2"/>
+  <circle cx="66" cy="18" r="5" fill="#86efac"/>
+  <circle cx="66" cy="102" r="5" fill="#86efac"/>
+</svg>`,
+	},
+	{
+		id: "arcane-gaze",
+		name: "Arcane Gaze",
+		category: "arcane",
+		aspectRatio: 2.4,
+		defaultScale: 0.34,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 80">
+  <defs>
+    <radialGradient id="ag-flare" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#16a34a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="52" cy="40" rx="44" ry="18" fill="url(#ag-flare)"/>
+  <ellipse cx="140" cy="40" rx="44" ry="18" fill="url(#ag-flare)"/>
+  <path d="M24 34l50 8-8 9-42-8zM168 34l-50 8 8 9 42-8z" fill="#ecfdf5"/>
+</svg>`,
+	},
+
+	/* ======================================================================== */
+	/* COMIC & MOVIE STAMPS (9)                                                 */
+	/* ======================================================================== */
+	{
+		id: "comic-doom",
+		name: "DOOM!",
 		category: "stamps",
-		aspectRatio: 2.5,
+		aspectRatio: 1.45,
+		defaultScale: 0.34,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 120">
+  <polygon points="87,6 105,30 144,14 134,46 168,60 134,76 146,108 106,92 87,114 68,92 28,108 40,76 6,60 40,46 30,14 69,30" fill="#16a34a" stroke="#090b0a" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="87,18 101,38 130,26 122,50 148,60 122,72 130,96 101,84 87,102 73,84 44,96 52,72 26,60 52,50 44,26 73,38" fill="#090b0a"/>
+  <text x="87" y="69" text-anchor="middle" fill="#f8fafc" stroke="#22c55e" stroke-width="1.2" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="34" letter-spacing="2" transform="rotate(-5 87 60)">DOOM!</text>
+</svg>`,
+	},
+	{
+		id: "comic-assemble",
+		name: "ASSEMBLE!",
+		category: "stamps",
+		aspectRatio: 1.65,
+		defaultScale: 0.38,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 120">
+  <polygon points="99,8 122,26 168,14 156,46 192,62 154,78 166,108 120,94 99,112 78,94 32,108 44,78 6,62 42,46 30,14 76,26" fill="#dc2626" stroke="#090b0a" stroke-width="5" stroke-linejoin="round"/>
+  <text x="99" y="69" text-anchor="middle" fill="#facc15" stroke="#090b0a" stroke-width="2" paint-order="stroke" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="27" letter-spacing="1.5" transform="rotate(-4 99 60)">ASSEMBLE!</text>
+</svg>`,
+	},
+	{
+		id: "comic-snap",
+		name: "SNAP!",
+		category: "stamps",
+		aspectRatio: 1.45,
+		defaultScale: 0.32,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 120">
+  <polygon points="87,8 108,32 148,18 136,50 168,66 130,82 140,110 100,92 80,114 64,88 24,104 38,72 8,54 44,42 36,14 74,30" fill="#7c3aed" stroke="#090b0a" stroke-width="5" stroke-linejoin="round"/>
+  <text x="87" y="71" text-anchor="middle" fill="#fde047" stroke="#090b0a" stroke-width="2.5" paint-order="stroke" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="36" letter-spacing="2" transform="rotate(5 87 60)">SNAP!</text>
+</svg>`,
+	},
+	{
+		id: "comic-krakoom",
+		name: "KRAKOOM!",
+		category: "stamps",
+		aspectRatio: 1.7,
+		defaultScale: 0.38,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 120">
+  <polygon points="102,6 126,28 176,12 162,48 198,64 160,80 174,110 124,94 102,114 80,94 30,110 44,80 6,64 42,48 28,12 78,28" fill="#facc15" stroke="#090b0a" stroke-width="5" stroke-linejoin="round"/>
+  <text x="102" y="70" text-anchor="middle" fill="#dc2626" stroke="#090b0a" stroke-width="2.2" paint-order="stroke" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="28" letter-spacing="1.5" transform="rotate(-3 102 60)">KRAKOOM!</text>
+</svg>`,
+	},
+	{
+		id: "comic-meanwhile",
+		name: "MEANWHILE...",
+		category: "stamps",
+		aspectRatio: 2.6,
+		defaultScale: 0.44,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100">
+  <g transform="rotate(-2.5 130 50)">
+    <rect x="14" y="20" width="236" height="64" fill="#090b0a"/>
+    <rect x="8" y="14" width="236" height="64" fill="#facc15" stroke="#090b0a" stroke-width="4"/>
+    <text x="126" y="54" text-anchor="middle" fill="#090b0a" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="27" font-style="italic" letter-spacing="1.5">MEANWHILE...</text>
+  </g>
+</svg>`,
+	},
+	{
+		id: "comic-issue-616",
+		name: "ISSUE #616",
+		category: "stamps",
+		aspectRatio: 0.9,
+		defaultScale: 0.24,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 120">
+  <rect x="8" y="8" width="94" height="106" fill="#090b0a"/>
+  <rect x="4" y="4" width="94" height="106" fill="#f8fafc" stroke="#090b0a" stroke-width="4"/>
+  <rect x="4" y="4" width="94" height="30" fill="#dc2626" stroke="#090b0a" stroke-width="3"/>
+  <text x="51" y="25" text-anchor="middle" fill="#ffffff" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="16" letter-spacing="1">DEC 2026</text>
+  <text x="51" y="64" text-anchor="middle" fill="#090b0a" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="28">#616</text>
+  <rect x="4" y="80" width="94" height="30" fill="#facc15" stroke="#090b0a" stroke-width="3"/>
+  <text x="51" y="101" text-anchor="middle" fill="#090b0a" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="16" letter-spacing="1">12¢ · EARTH</text>
+</svg>`,
+	},
+	{
+		id: "stamp-variant",
+		name: "VARIANT",
+		category: "stamps",
+		aspectRatio: 2.4,
 		defaultScale: 0.4,
-		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100">
-  <rect x="6" y="10" width="238" height="80" rx="6" fill="rgba(7,10,9,0.9)" stroke="#cbd5e1" stroke-width="3"/>
-  <line x1="24" y1="26" x2="226" y2="26" stroke="#22c55e" stroke-width="2.5"/>
-  <text x="125" y="61" text-anchor="middle" fill="#f8fafc" font-family="'Arial Black', Impact, sans-serif" font-size="34" font-weight="900" letter-spacing="4">DEC 2026</text>
-  <line x1="24" y1="74" x2="226" y2="74" stroke="#22c55e" stroke-width="2.5"/>
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
+  <g transform="rotate(-6 120 50)">
+    <rect x="10" y="16" width="220" height="68" rx="8" fill="#450a0a" fill-opacity="0.88" stroke="#ef4444" stroke-width="4.5"/>
+    <rect x="18" y="24" width="204" height="52" rx="4" fill="none" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="8 4"/>
+    <text x="120" y="61" text-anchor="middle" fill="#fecaca" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="34" letter-spacing="5">VARIANT</text>
+  </g>
+</svg>`,
+	},
+	{
+		id: "stamp-admit-one",
+		name: "ADMIT ONE",
+		category: "stamps",
+		aspectRatio: 2.3,
+		defaultScale: 0.42,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 100">
+  <defs>
+    <linearGradient id="ao-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 14h206v22a14 14 0 0 0 0 28v22H12V64a14 14 0 0 0 0-28Z" fill="#090d0b" stroke="url(#ao-gold)" stroke-width="4"/>
+  <path d="M46 18v64M184 18v64" stroke="#d97706" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="115" y="48" text-anchor="middle" fill="#fef08a" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="22" letter-spacing="2">ADMIT ONE</text>
+  <text x="115" y="70" text-anchor="middle" fill="#4ade80" font-family="monospace" font-weight="700" font-size="12" letter-spacing="1.5">IMAX · DEC 2026</text>
+</svg>`,
+	},
+	{
+		id: "stamp-doomsday-seal",
+		name: "DOOMSDAY 2026",
+		category: "stamps",
+		aspectRatio: 1,
+		defaultScale: 0.25,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="ds-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" fill="#070a09" stroke="url(#ds-rim)" stroke-width="4"/>
+  <circle cx="60" cy="60" r="45" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="60" y="54" text-anchor="middle" fill="#f8fafc" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="16" letter-spacing="1.5">DOOMSDAY</text>
+  <line x1="28" y1="62" x2="92" y2="62" stroke="#22c55e" stroke-width="2"/>
+  <text x="60" y="80" text-anchor="middle" fill="#4ade80" font-family="monospace" font-weight="700" font-size="14" letter-spacing="2">DEC 2026</text>
 </svg>`,
 	},
 ];

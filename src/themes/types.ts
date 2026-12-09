@@ -79,6 +79,7 @@ export interface FrameDrawContext {
 	readonly stampText: string;
 	readonly watermark: string;
 	readonly palette: ThemePalette;
+	readonly backdropImage?: HTMLImageElement | null;
 }
 
 export interface FrameDefinition {
@@ -87,6 +88,10 @@ export interface FrameDefinition {
 	readonly description: string;
 	readonly accentHex: string;
 	readonly previewBg: string;
+	/** Optional same-origin artwork image composited behind photo slots. */
+	readonly backdropSrc?: string;
+	/** Optional slot corner radius override (e.g. `0` for sharp comic-book panels). */
+	readonly slotRadiusOverride?: number;
 	readonly supportedLayouts?: readonly LayoutId[];
 	readonly drawBackground: (context: FrameDrawContext) => void;
 	readonly drawOverlay: (context: FrameDrawContext) => void;

@@ -53,6 +53,20 @@ async function waitForFonts(): Promise<void> {
 	}
 }
 
+const backdropImageCache = new Map<string, Promise<HTMLImageElement | null>>();
+
+function loadBackdropImage(src: string): Promise<HTMLImageElement | null> {
+	const existing = backdropImageCache.get(src);
+	if (existing) return existing;
+
+	const promise = loadPhotoImage(src).catch(() => {
+		backdropImageCache.delete(src);
+		return null;
+	});
+	backdropImageCache.set(src, promise);
+	return promise;
+}
+
 function loadPhotoImage(src: string): Promise<HTMLImageElement> {
 	return new Promise<HTMLImageElement>((resolve, reject) => {
 		const img = new Image();
@@ -154,8 +168,11 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 	const filter = findFilterById(filterId, theme.filters);
 	const effectiveStamp = showStamp ? stampText.trim() : "";
 
-	// Start font readiness, photo decoding, and sticker SVG loading in parallel.
+	// Start font readiness, backdrop image, photo decoding, and sticker SVG loading in parallel.
 	const fontsPromise = waitForFonts();
+	const backdropPromise = frame.backdropSrc
+		? loadBackdropImage(frame.backdropSrc)
+		: Promise.resolve(null);
 
 	const photoPromises = layout.slots.map((_, index) => {
 		const photo = slots[index];
@@ -171,8 +188,9 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 			})
 		: [];
 
-	const [, loadedPhotos, loadedStickers] = await Promise.all([
+	const [, loadedBackdrop, loadedPhotos, loadedStickers] = await Promise.all([
 		fontsPromise,
+		backdropPromise,
 		Promise.all(photoPromises),
 		Promise.all(stickerImagePromises),
 	]);
@@ -204,6 +222,7 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 		stampText: effectiveStamp,
 		watermark: theme.watermark,
 		palette: theme.palette,
+		backdropImage: loadedBackdrop,
 	};
 
 	// 1. Frame background
@@ -215,7 +234,11 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 			throw new DOMException("Canvas render aborted", "AbortError");
 		}
 
-		const slotRect = layout.slots[i];
+		const baseSlotRect = layout.slots[i];
+		const slotRect =
+			frame.slotRadiusOverride !== undefined
+				? { ...baseSlotRect, radius: frame.slotRadiusOverride }
+				: baseSlotRect;
 		const img = loadedPhotos[i];
 
 		ctx.save();
