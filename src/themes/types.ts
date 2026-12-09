@@ -117,11 +117,13 @@ export interface StickerDefinition {
 	readonly id: string;
 	readonly name: string;
 	readonly category: StickerCategory;
-	/** Intrinsic width / height ratio matching the SVG viewBox. */
+	/** Intrinsic width / height ratio matching the sticker artwork. */
 	readonly aspectRatio: number;
 	/** Default width relative to logical canvas width. */
 	readonly defaultScale: number;
-	/** Self-contained SVG markup (`xmlns` + `viewBox`). */
+	/** Optional same-origin transparent die-cut raster artwork (e.g. `/images/stickers/*.webp`). */
+	readonly imageSrc?: string;
+	/** Self-contained SVG markup (`xmlns` + `viewBox`), used directly or as fallback when `imageSrc` is absent. */
 	readonly svg: string;
 }
 

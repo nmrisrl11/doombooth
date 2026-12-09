@@ -55,6 +55,7 @@ async function waitForFonts(): Promise<void> {
 }
 
 const backdropImageCache = new Map<string, Promise<HTMLImageElement | null>>();
+const stickerImageCache = new Map<string, Promise<HTMLImageElement | null>>();
 
 function loadBackdropImage(src: string): Promise<HTMLImageElement | null> {
 	const existing = backdropImageCache.get(src);
@@ -66,6 +67,26 @@ function loadBackdropImage(src: string): Promise<HTMLImageElement | null> {
 	});
 	backdropImageCache.set(src, promise);
 	return promise;
+}
+
+function loadStickerRasterImage(src: string): Promise<HTMLImageElement | null> {
+	const existing = stickerImageCache.get(src);
+	if (existing) return existing;
+
+	const promise = loadDecodedImage(src, "Failed to load sticker image.").catch(() => {
+		stickerImageCache.delete(src);
+		return null;
+	});
+	stickerImageCache.set(src, promise);
+	return promise;
+}
+
+async function loadStickerAsset(def: StickerDefinition): Promise<HTMLImageElement | null> {
+	if (def.imageSrc) {
+		const raster = await loadStickerRasterImage(def.imageSrc);
+		if (raster) return raster;
+	}
+	return loadSvgImage(def.id, def.svg).catch(() => null);
 }
 
 function drawEmptySlotPlaceholder(
@@ -146,7 +167,7 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 		? stickers.map((placed) => {
 				const def = stickerMap.get(placed.stickerId);
 				if (!def) return Promise.resolve(null);
-				return loadSvgImage(def.id, def.svg).catch(() => null);
+				return loadStickerAsset(def);
 			})
 		: [];
 

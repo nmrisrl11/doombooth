@@ -32,7 +32,7 @@ export const StickersPanel = memo(function StickersPanel({
 			.filter((sticker) => sticker.category === stickerCategory)
 			.map((sticker) => ({
 				sticker,
-				dataUrl: svgToDataUrl(sticker.svg),
+				src: sticker.imageSrc ?? svgToDataUrl(sticker.svg),
 			}));
 	}, [stickers, stickerCategory]);
 
@@ -84,7 +84,7 @@ export const StickersPanel = memo(function StickersPanel({
 			</div>
 
 			<div className="grid grid-cols-3 gap-2">
-				{stickerCards.map(({ sticker, dataUrl }) => (
+				{stickerCards.map(({ sticker, src }) => (
 					<button
 						key={sticker.id}
 						type="button"
@@ -99,7 +99,7 @@ export const StickersPanel = memo(function StickersPanel({
 						/>
 						<span className="relative z-10 flex w-full flex-1 items-center justify-center">
 							<img
-								src={dataUrl}
+								src={src}
 								alt=""
 								aria-hidden="true"
 								draggable={false}

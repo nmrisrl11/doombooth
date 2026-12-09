@@ -350,7 +350,7 @@ export const StickerOverlay = memo(function StickerOverlay({
 	const defMap = useMemo(() => {
 		const map = new Map<string, { def: StickerDefinition; dataUrl: string }>();
 		for (const def of definitions) {
-			map.set(def.id, { def, dataUrl: svgToDataUrl(def.svg) });
+			map.set(def.id, { def, dataUrl: def.imageSrc ?? svgToDataUrl(def.svg) });
 		}
 		return map;
 	}, [definitions]);
