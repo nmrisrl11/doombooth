@@ -23,8 +23,9 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
   - `src/hooks/use-capture-sequence.ts` (countdown timer, cancellation, Escape key, shutter flash, Manual/Auto multi-slot sequencing).
   - `src/lib/image-upload.ts` (client-side file decoder with Object URL cleanup on decode error).
   - `src/hooks/use-share.ts` (1-tap full-res PNG download + native `navigator.share({ files })` fallback).
-- **Typography, `shadcn/ui` Primitives & Base Styles:**
+- **Typography, `shadcn/ui` Primitives, Custom Icons & Base Styles:**
   - `Oswald Variable` (`@fontsource-variable/oswald`) display font across `src/main.tsx`, `src/styles/tokens.css`, `src/themes/doomsday/frames.ts`, and `BrandLogo`.
+  - Dedicated Lucide-compatible custom icon system in `src/components/icons/` (`icon-base.tsx`, `brand-icons.tsx`, `booth-icons.tsx`, `index.ts`) providing 18 bespoke brand & booth outline icons (`BoothCameraIcon`, `BoothCameraOffIcon`, `StudioFramesIcon`, `StudioFiltersIcon`, `StudioRelicsIcon`, `StudioStampIcon`, `FormatsStripIcon`, `VaultShieldIcon`, `UploadTrayIcon`, `PrintProofIcon`, `ApertureSpinnerIcon`, `ExportPrintIcon`, `BoothShareIcon`, `ShutterTimerIcon`, `SwitchLensIcon`, `MirrorFlipIcon`, `LocalLensLockIcon`, `CanvasCoreIcon`) alongside Lucide micro-utility icons.
   - Installed & configured `shadcn/ui` (`radix-nova`): `alert`, `badge`, `button` (with `icon-sm`), `card`, `dialog`, `input`, `label`, `scroll-area`, `separator`, `switch`, `tabs` (dark-only specificity cleaned up), `toggle`, `toggle-group`, `tooltip` (with `<TooltipProvider>` in `src/App.tsx`). _(Unused `sheet.tsx` removed.)_
   - Mobile-native CSS baseline + `scroll-behavior: smooth` + emerald `::selection` in `src/styles/base.css` and `src/styles/booth.css`.
 - **Redesigned Landing Page, Navbar & Footer (Approved & Verified):**

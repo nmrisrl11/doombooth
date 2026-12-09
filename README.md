@@ -8,17 +8,17 @@ _DOOMBOOTH_ (`/ˈduːm.buːθ/`) pairs opening-weekend **Doomsday** hype with th
 
 ## Features
 
-| Feature                | What you can do                                                                                                                                                                  |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Four export formats    | Switch between **4-Cut Strip** (`600×1800`), **Story / TikTok** (`1080×1920`), **IG Poster** (`1080×1350`), and **2×2 Grid** (`1080×1080`) with exact cover crops.               |
-| Live camera & upload   | Capture via WebRTC (`getUserMedia`) with front/rear switching, mirror parity, `Off / 3s / 5s` timer, and **Manual** or **Auto** multi-shot pacing—or upload images.              |
-| Film Roll management   | Tap any slot in the Film Roll to set the retake target, replace individual slots from your gallery, or clear slots cleanly without losing the rest of your strip.                |
-| 16 cinematic frames    | Apply 16 original theatrical, character-power, and comic-splash artwork frames with adaptive dark legibility scrims so footer typography reads cleanly on any art.               |
-| 10 color-grade filters | Preview 10 deterministic Canvas 2D filters live on your own captured photo, including _Latverian Emerald_, _Incursion Glitch_, _IMAX Noir_, and _Halftone Ink_.                  |
-| 46 original stickers   | Place lightweight die-cut WebP & SVG stickers across **Relics** (16), **Arcane FX** (12), and **Stamps** (18 — callouts, quotes & hashtags), then drag, scale, rotate, and flip. |
+| Feature                | What you can do                                                                                                                                                                                          |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Four export formats    | Switch between **4-Cut Strip** (`600×1800`), **Story / TikTok** (`1080×1920`), **IG Poster** (`1080×1350`), and **2×2 Grid** (`1080×1080`) with exact cover crops.                                       |
+| Live camera & upload   | Capture via WebRTC (`getUserMedia`) with front/rear switching, mirror parity, `Off / 3s / 5s` timer, and **Manual** or **Auto** multi-shot pacing—or upload images.                                      |
+| Film Roll management   | Tap any slot in the Film Roll to set the retake target, replace individual slots from your gallery, or clear slots cleanly without losing the rest of your strip.                                        |
+| 16 cinematic frames    | Apply 16 original theatrical, character-power, and comic-splash artwork frames with adaptive dark legibility scrims so footer typography reads cleanly on any art.                                       |
+| 10 color-grade filters | Preview 10 deterministic Canvas 2D filters live on your own captured photo, including _Latverian Emerald_, _Incursion Glitch_, _IMAX Noir_, and _Halftone Ink_.                                          |
+| 46 original stickers   | Place lightweight die-cut WebP & SVG stickers across **Relics** (16), **Arcane FX** (12), and **Stamps** (18 — callouts, quotes & hashtags), then drag, scale, rotate, and flip.                         |
 | Bottom-plate stamp     | Toggle and customize the print **Main Title** (`DOOMSDAY` default, up to 28 chars) and **Sub-Stamp** (16 movie/multiverse presets or custom text up to 48 chars), plus a subtle bottom-edge site credit. |
-| Final Print Preview    | Inspect the exact flattened full-resolution PNG at **Fit** or **100%** zoom (with file-size and pixel readout) before saving or sharing.                                         |
-| Deterministic PNG      | Export pixel-accurate PNGs rendered directly via the HTML5 `<canvas>` 2D API with bundled `@fontsource` fonts awaited via `document.fonts.ready` and Web Share API.              |
+| Final Print Preview    | Inspect the exact flattened full-resolution PNG at **Fit** or **100%** zoom (with file-size and pixel readout) before saving or sharing.                                                                 |
+| Deterministic PNG      | Export pixel-accurate PNGs rendered directly via the HTML5 `<canvas>` 2D API with bundled `@fontsource` fonts awaited via `document.fonts.ready` and Web Share API.                                      |
 
 ## Use DOOMBOOTH
 
@@ -69,7 +69,7 @@ Open [localhost:5173](http://localhost:5173) or the address printed by Vite. No 
 | Layer                 | Technology                                                                                                                                                           |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Application and build | React 19, TypeScript 7, Vite 8                                                                                                                                       |
-| UI and styling        | Tailwind CSS v4, shadcn/ui (`radix-nova`), Radix UI, Lucide icons, self-hosted Fontsource variable fonts (`Oswald`, `Cinzel`, `Plus Jakarta Sans`, `JetBrains Mono`) |
+| UI and styling        | Tailwind CSS v4, shadcn/ui (`radix-nova`), Radix UI, custom DOOMBOOTH SVG icons + Lucide utility icons, self-hosted Fontsource variable fonts (`Oswald`, `Cinzel`, `Plus Jakarta Sans`, `JetBrains Mono`) |
 | State management      | Zustand (with automatic Object URL lifecycle cleanup)                                                                                                                |
 | Rendering and export  | HTML5 Canvas 2D API (`src/lib/renderer.ts`), WebRTC `getUserMedia`, Web Share API                                                                                    |
 | Quality and testing   | Oxlint, Oxfmt, `tailwind-lint`, Vitest                                                                                                                               |
