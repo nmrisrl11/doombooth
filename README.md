@@ -16,7 +16,7 @@ _DOOMBOOTH_ (`/ˈduːm.buːθ/`) pairs opening-weekend **Doomsday** hype with th
 | 16 cinematic frames    | Apply 16 original theatrical, character-power, and comic-splash artwork frames with adaptive dark legibility scrims so footer typography reads cleanly on any art.               |
 | 10 color-grade filters | Preview 10 deterministic Canvas 2D filters live on your own captured photo, including _Latverian Emerald_, _Incursion Glitch_, _IMAX Noir_, and _Halftone Ink_.                  |
 | 46 original stickers   | Place lightweight die-cut WebP & SVG stickers across **Relics** (16), **Arcane FX** (12), and **Stamps** (18 — callouts, quotes & hashtags), then drag, scale, rotate, and flip. |
-| Bottom-plate stamp     | Toggle and customize the bottom-plate inscription (`DEC 2026 · EARTH-616`, quick presets, or custom text up to 48 characters).                                                   |
+| Bottom-plate stamp     | Toggle and customize the print **Main Title** (`DOOMSDAY` default, up to 28 chars) and **Sub-Stamp** (16 movie/multiverse presets or custom text up to 48 chars), plus a subtle bottom-edge site credit. |
 | Final Print Preview    | Inspect the exact flattened full-resolution PNG at **Fit** or **100%** zoom (with file-size and pixel readout) before saving or sharing.                                         |
 | Deterministic PNG      | Export pixel-accurate PNGs rendered directly via the HTML5 `<canvas>` 2D API with bundled `@fontsource` fonts awaited via `document.fonts.ready` and Web Share API.              |
 
