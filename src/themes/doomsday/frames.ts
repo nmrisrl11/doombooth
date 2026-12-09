@@ -260,7 +260,7 @@ function drawComicSplashOverlay(context: FrameDrawContext): void {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 15 Curated Avengers: Doomsday Theatrical, Comic & Character Power Frames   */
+/* 16 Curated Avengers: Doomsday Theatrical, Comic & Character Power Frames   */
 /* -------------------------------------------------------------------------- */
 
 export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
@@ -513,5 +513,23 @@ export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
 		titleFont: FONT_DISPLAY,
 		stampColor: "#fde68a",
 		fallbackStamp: "CLASSIFIED · DEC 2026",
+	}),
+	createCinematicFrame({
+		id: "star-spangled-steel",
+		name: "Star-Spangled Steel",
+		description: "Brushed vibranium-steel armor plates lit with crimson, cobalt, and hot embers.",
+		materialTag: "Vibranium · Steel",
+		accentHex: "#60a5fa",
+		backdropSrc: "/images/frames/star-steel-backdrop.webp",
+		thumbnailPosition: "bottom",
+		fallbackColors: ["#140a0e", "#070a0f", "#0a1526"],
+		dimAlpha: 0.1,
+		topTagline: "FIRST AVENGER  ·  VIBRANIUM EDITION",
+		footerKicker: "I CAN DO THIS ALL DAY",
+		slotBorderColor: "rgba(147, 197, 253, 0.5)",
+		titleFont: FONT_DISPLAY,
+		titleColor: "#f8fafc",
+		stampColor: "#bfdbfe",
+		fallbackStamp: "SHIELD PROTOCOL · DEC 2026",
 	}),
 ];
