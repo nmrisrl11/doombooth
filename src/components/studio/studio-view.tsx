@@ -4,10 +4,12 @@ import { BoothShareIcon, PrintProofIcon } from "@/components/icons";
 import { ExportPreviewDialog } from "@/components/studio/export-preview-dialog";
 import { StickerOverlay } from "@/components/studio/sticker-overlay";
 import { StudioToolDock } from "@/components/studio/studio-tool-dock";
+import { SuitUpInspector } from "@/components/studio/suit-up-inspector";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { useFaceDrag } from "@/hooks/use-face-drag";
 import { useShare } from "@/hooks/use-share";
 import { getLayoutPreset } from "@/lib/layouts";
 import { renderBoothCanvas } from "@/lib/renderer";
@@ -24,6 +26,7 @@ export function StudioView() {
 	const titleText = useBoothStore((state) => state.titleText);
 	const stampText = useBoothStore((state) => state.stampText);
 	const showStamp = useBoothStore((state) => state.showStamp);
+	const photoTransform = useBoothStore((state) => state.photoTransform);
 	const stickers = useBoothStore((state) => state.stickers);
 	const selectedStickerId = useBoothStore((state) => state.selectedStickerId);
 
@@ -33,6 +36,8 @@ export function StudioView() {
 	const setTitleText = useBoothStore((state) => state.setTitleText);
 	const setStampText = useBoothStore((state) => state.setStampText);
 	const setShowStamp = useBoothStore((state) => state.setShowStamp);
+	const setPhotoTransform = useBoothStore((state) => state.setPhotoTransform);
+	const resetPhotoTransform = useBoothStore((state) => state.resetPhotoTransform);
 	const addSticker = useBoothStore((state) => state.addSticker);
 	const updateSticker = useBoothStore((state) => state.updateSticker);
 	const toggleStickerFlipX = useBoothStore((state) => state.toggleStickerFlipX);
@@ -43,9 +48,17 @@ export function StudioView() {
 	const resetSession = useBoothStore((state) => state.resetSession);
 
 	const layout = getLayoutPreset(layoutId);
+	const isSuitMode = layoutId === "suit-4-5";
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
 	const share = useShare();
 	const [previewOpen, setPreviewOpen] = useState(false);
+
+	const faceDragHandlers = useFaceDrag({
+		enabled: isSuitMode,
+		offsetX: photoTransform.offsetX,
+		offsetY: photoTransform.offsetY,
+		onUpdate: setPhotoTransform,
+	});
 
 	const previewPhotoSrc = useMemo(() => slots.find(Boolean)?.src ?? null, [slots]);
 
@@ -69,6 +82,7 @@ export function StudioView() {
 			titleText,
 			stampText,
 			showStamp,
+			photoTransform: isSuitMode ? photoTransform : undefined,
 			includeStickers: false,
 			targetCanvas: canvas,
 			signal: controller.signal,
@@ -79,7 +93,17 @@ export function StudioView() {
 		return () => {
 			controller.abort();
 		};
-	}, [layoutId, slots, frameId, filterId, titleText, stampText, showStamp]);
+	}, [
+		layoutId,
+		isSuitMode,
+		slots,
+		frameId,
+		filterId,
+		titleText,
+		stampText,
+		showStamp,
+		photoTransform,
+	]);
 
 	const handleAddSticker = useCallback(
 		(sticker: StickerDefinition) => {
@@ -98,9 +122,21 @@ export function StudioView() {
 			titleText,
 			stampText,
 			showStamp,
+			photoTransform: isSuitMode ? photoTransform : undefined,
 			stickers,
 		}),
-		[layoutId, slots, frameId, filterId, titleText, stampText, showStamp, stickers],
+		[
+			layoutId,
+			isSuitMode,
+			slots,
+			frameId,
+			filterId,
+			titleText,
+			stampText,
+			showStamp,
+			photoTransform,
+			stickers,
+		],
 	);
 
 	const handleOpenPreview = useCallback(() => {
@@ -219,7 +255,8 @@ export function StudioView() {
 					<div className="relative flex min-h-88 flex-1 flex-col items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-[#050807] px-4 py-6 sm:px-6 sm:py-7">
 						<div
 							style={{ aspectRatio: `${layout.width} / ${layout.height}` }}
-							className="relative max-h-[58dvh] w-auto max-w-full overflow-hidden bg-[#070a09] ring-1 ring-white/10 lg:max-h-[64dvh]"
+							{...faceDragHandlers}
+							className={`relative max-h-[58dvh] w-auto max-w-full overflow-hidden bg-[#070a09] ring-1 ring-white/10 lg:max-h-[64dvh] ${isSuitMode ? "cursor-grab touch-none active:cursor-grabbing" : ""}`}
 						>
 							<canvas
 								ref={canvasRef}
@@ -228,54 +265,68 @@ export function StudioView() {
 								aria-label={`Live ${layout.name} photobooth proof`}
 								className="block size-full"
 							/>
-							<StickerOverlay
-								stickers={stickers}
-								definitions={DOOMSDAY_THEME.stickers}
-								selectedStickerId={selectedStickerId}
-								onSelect={selectSticker}
-								onBringToFront={bringStickerToFront}
-								onUpdate={updateSticker}
-								onToggleFlipX={toggleStickerFlipX}
-								onRemove={removeSticker}
-							/>
+							{!isSuitMode ? (
+								<StickerOverlay
+									stickers={stickers}
+									definitions={DOOMSDAY_THEME.stickers}
+									selectedStickerId={selectedStickerId}
+									onSelect={selectSticker}
+									onBringToFront={bringStickerToFront}
+									onUpdate={updateSticker}
+									onToggleFlipX={toggleStickerFlipX}
+									onRemove={removeSticker}
+								/>
+							) : null}
 						</div>
 					</div>
 
-					{/* Minimal Proof Footer Bar */}
+					{/* Minimal Proof Footer Bar (keeps Left Stage purely preview-focused) */}
 					<div className="flex h-10 items-center justify-between gap-2 px-1.5 pt-2 text-xs text-muted-foreground">
 						<span className="truncate">
-							{stickers.length > 0
-								? "Drag stickers to move · Corner handle to scale & rotate"
-								: "Exact print proof — exports at full resolution"}
+							{isSuitMode
+								? "Drag face directly on the proof to align inside the hood"
+								: stickers.length > 0
+									? "Drag stickers to move · Corner handle to scale & rotate"
+									: "Exact print proof — exports at full resolution"}
 						</span>
 						<span className="shrink-0 font-mono text-[11px] text-accent-silver/80">
-							{stickers.length > 0
+							{!isSuitMode && stickers.length > 0
 								? `${stickers.length} sticker${stickers.length > 1 ? "s" : ""}`
 								: "PNG · 100% LOCAL"}
 						</span>
 					</div>
 				</Card>
 
-				{/* Right: Equal-Height Studio Tool Dock Card with Anchored Export Footer */}
+				{/* Right: Equal-Height Studio Tool Dock (or Focused Suit Up Inspector in Suit Up mode) */}
 				<div className="flex flex-col lg:col-span-5">
-					<StudioToolDock
-						theme={DOOMSDAY_THEME}
-						frameId={frameId}
-						filterId={filterId}
-						titleText={titleText}
-						stampText={stampText}
-						showStamp={showStamp}
-						stickerCount={stickers.length}
-						previewPhotoSrc={previewPhotoSrc}
-						onSelectFrame={setFrameId}
-						onSelectFilter={setFilterId}
-						onAddSticker={handleAddSticker}
-						onClearStickers={clearStickers}
-						onChangeTitleText={setTitleText}
-						onChangeStampText={setStampText}
-						onToggleShowStamp={setShowStamp}
-						footer={exportFooter}
-					/>
+					{isSuitMode ? (
+						<SuitUpInspector
+							suitTemplate={DOOMSDAY_THEME.suitTemplate}
+							photoTransform={photoTransform}
+							onUpdateTransform={setPhotoTransform}
+							onResetTransform={resetPhotoTransform}
+							footer={exportFooter}
+						/>
+					) : (
+						<StudioToolDock
+							theme={DOOMSDAY_THEME}
+							frameId={frameId}
+							filterId={filterId}
+							titleText={titleText}
+							stampText={stampText}
+							showStamp={showStamp}
+							stickerCount={stickers.length}
+							previewPhotoSrc={previewPhotoSrc}
+							onSelectFrame={setFrameId}
+							onSelectFilter={setFilterId}
+							onAddSticker={handleAddSticker}
+							onClearStickers={clearStickers}
+							onChangeTitleText={setTitleText}
+							onChangeStampText={setStampText}
+							onToggleShowStamp={setShowStamp}
+							footer={exportFooter}
+						/>
+					)}
 				</div>
 			</div>
 

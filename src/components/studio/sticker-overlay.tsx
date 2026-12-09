@@ -254,6 +254,7 @@ const StickerNode = memo(function StickerNode({
 	return (
 		<div
 			ref={nodeRef}
+			data-sticker-node="true"
 			role="button"
 			tabIndex={0}
 			aria-label={`${definition.name} sticker. Drag to move, or use arrow keys to nudge, brackets to rotate, Delete to remove.`}
