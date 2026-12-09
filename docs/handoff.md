@@ -1,6 +1,6 @@
 # DOOMBOOTH — Session Handoff
 
-> Context snapshot for starting a fresh conversation focused on **Step 2 Studio Review/Polish**, **Optional History API Routing**, and **Wave 1 Vercel Deploy**.
+> Context snapshot for starting a fresh conversation focused on **Optional Multi-Suit Switcher**, **Borderless Sticker Consistency Pass**, **Optional History API Routing**, and **Wave 1 Vercel Deploy**.
 >
 > **Updated:** 2026-12-09  
 > **Repository:** `https://github.com/nmrisrl11/doombooth` (`main`)  
@@ -10,7 +10,7 @@
 
 ## 1. Completed & Verified (Phases 0–5 + Landing, Capture & Studio Redesigns)
 
-All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cmd run lint:all`, `npm.cmd run format:check`, `npm.cmd run test` — `22/22` tests, `npm.cmd run build`):
+All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cmd run lint:all`, `npm.cmd run format:check`, `npm.cmd run test` — `23/23` tests, `npm.cmd run build`):
 
 - **Core Engine & `ThemePack` (`src/lib/`, `src/store/`, `src/themes/`):**
   - `src/themes/types.ts` + `src/lib/layouts.ts` (`strip-4` `600×1800`, `story-9-16` `1080×1920`, `poster-4-5` `1080×1350`, `grid-2-2` `1080×1080`, `suit-4-5` **Suit Up** `1080×1350` face-in-hole standee, `computeCoverCrop`, normalized `0..1` sticker geometry, and `PhotoTransform` face-fit clamping).
@@ -62,17 +62,12 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 
 ## 3. Immediate Next Steps (Start Here in New Conversation)
 
-1. **Image-Gen Quota Follow-Up — High-Res Suit Up Artwork, Dedicated Suit Up Flow & Remaining Die-Cut WebP Stickers:**
-   - **Suit Up Mode — Next-Pass Spec (Pending High-Res Suit Assets):**
-     - **Streamlined Suit Up Studio (Implemented):** When `suit-4-5` (**Suit Up**) is selected, `src/lib/renderer.ts` renders watermark-only (`DOOMBOOTH · doombooth.vercel.app`, skipping frames, filters, stickers, and stamps), and `src/components/studio/studio-view.tsx` shows a focused Suit Up Face Fit inspector instead of the 4-tab tool dock.
-     - **High-Quality Suit & Matching Backdrop Assets (Pending Image-Gen Quota):** Replace the temporary vector placeholder in `src/themes/doomsday/suit.ts` once image generation resets (or final cinema-grade suit assets are prepared with proper licensing/disclaimer). Each Suit Up option should include a high-resolution, realistic armored suit cutout **and** a matching cinematic backdrop (`public/images/suits/*.webp`), rather than a simplified vector silhouette.
-     - **Asset Replacement Checklist:** Once final suit assets are ready, set `imageSrc` on `DOOMSDAY_SUIT_TEMPLATE` in `src/themes/doomsday/suit.ts` (hybrid loader is already wired in `src/lib/renderer.ts` and `src/components/landing/formats-section.tsx`) and add a suit/backdrop selector inside the Suit Up inspector if multiple outfits are added.
-   - **Frame Backdrops (16/16 complete):** **Star-Spangled Steel** (`public/images/frames/star-steel-backdrop.webp`) is now generated, WebP-optimized, wired into `src/themes/doomsday/frames.ts`, and verified in `tests/theme-pack.test.ts`.
-   - **Hybrid Sticker Engine (complete):** `imageSrc?: string` is wired into `StickerDefinition` (`src/themes/types.ts`), cached in `src/lib/renderer.ts` with SVG fallback, and rendered in `stickers-panel.tsx` and `sticker-overlay.tsx`.
-   - **Relics Completed (8/16 live in `public/images/stickers/*.webp`):** `star-shield`, `storm-hammer`, `stormbreaker-axe`, `monarch-mask`, `emerald-hood`, `time-amulet`, `ten-rings-relic`, `kinetic-ace`.
-   - **Remaining Relics to generate (8 — currently using crisp SVG fallback):** `adamantium-claws` (Wolverine Adamantium Claws), `twin-katanas` (Deadpool Twin Katanas), `arc-core` (Arc Reactor), `cosmic-gauntlet` (Cosmic Gauntlet), `vibranium-claws` (Black Panther Claws), `web-emblem` (Spider-Man Mask), `fantastic-four-badge` (Fantastic 4 Crest), `psychic-helm` (Magneto Helm).
-   - **Remaining Arcane FX to generate (10 — currently using crisp SVG fallback):** `optic-beam` (Cyclops Ruby-Quartz Laser), `sling-portal` (Doctor Strange Spark Portal), `emerald-runes` (Latverian Arcane Sigil), `crimson-hex` (Chaos Magic Orb), `thunder-bolt` (Asgardian Lightning), `kinetic-burst` (Gambit Magenta Explosion), `spider-sense` (Electric Tingle Arcs), `bifrost-flare` (Prismatic Starlight), `supernova-flame` (Human Torch Flame), `incursion-rift` (Dimensional Fracture).
-   - _(Typographic **Stamps** (18) remain crisp inline SVGs. Optional before deploy: generate `public/og-image.jpg` `1200×630` social share card.)_
+1. **Optional Post-MVP Artwork & Polish:**
+   - **Suit Up Signature Standee (1/1 complete):** Cinema-grade transparent WebP cutout (`public/images/suits/monarch-suit.webp`, `1080×1350`, `186.6 KB`, chroma-keyed face opening + feathered inner-hood shadow) is live and wired in `src/themes/doomsday/suit.ts`, `src/lib/layouts.ts`, `src/lib/renderer.ts`, `src/components/studio/suit-up-inspector.tsx`, and `src/components/landing/formats-section.tsx`. _(Optional: add extra Suit Up outfits + a suit switcher in `SuitUpInspector`.)_
+   - **Frame Backdrops (16/16 complete):** All 16 theatrical/comic frames backed by optimized WebP artwork in `public/images/frames/`.
+   - **Relic Stickers (16/16 complete) & Arcane FX Stickers (10/10 complete):** All 26 raster stickers are live as transparent WebPs in `public/images/stickers/*.webp` (Typographic **Stamps** (18) remain crisp inline SVGs).
+   - **Optional Borderless Consistency Pass (Pending Image-Gen Quota Reset):** Regenerate 2 borderless `2×2` sheets to replace the 8 stickers currently using white vinyl borders (`adamantium-claws`, `twin-katanas`, `arc-core`, `cosmic-gauntlet`, `thunder-bolt`, `kinetic-burst`, `spider-sense`, `bifrost-flare`) so all 26 match the borderless cutout style natively.
+   - _(Optional before deploy: generate `public/og-image.jpg` `1200×630` social share card.)_
 2. **Optional Lightweight History API Routing:**
    - Sync `step` with `window.history.pushState` / `popstate` (`/`, `/capture`, `/studio`) using the existing SPA rewrites in `vercel.json` so browser Back/Forward buttons navigate cleanly between views.
 3. **Wave 1 Final Verification & Vercel Deploy:**
@@ -83,4 +78,4 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 
 ## 4. Suggested First Prompt for the New Conversation
 
-> `/load-project-context` and read `docs/handoff.md`. Landing and Capture are polished and pushed — let's review and polish **Step 2 (Studio)** next, optionally wire lightweight History API routing, and prep Wave 1 deploy.
+> `/load-project-context` and read `docs/handoff.md`. All 16 frames, 16 Relics, 10 Arcane FX, custom icon set, and signature Suit Up standee (`monarch-suit.webp`) are live and pushed — let's expand Suit Up with additional suits + suit switcher, optionally regenerate the 8 white-bordered stickers borderless, wire lightweight History API routing, and prep Wave 1 Vercel deploy.
