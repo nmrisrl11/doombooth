@@ -31,11 +31,11 @@
 ## Phase 2 — Doomsday Theme Pack (Frames, Filters & Custom SVGs)
 
 - [x] Implement 10 canvas-compatible cinematic & comic filters in `src/lib/filters.ts` (_Natural_, _Latverian Emerald_, _Brushed Chrome_, _Incursion Glitch_, _IMAX Noir_, _Halftone Ink_, _Quantum Realm_, _Asgard Gold_, _Crimson Hex_, _Silver Age '64_).
-- [x] Build 13 themed artwork frames in `src/themes/doomsday/frames.ts` (backed by optimized WebP artwork in `public/images/frames/` with adaptive footer legibility scrims: _IMAX Theatrical_, _Latverian Citadel_, _Multiverse Incursion_, _Comic Splash #616_, _Avengers Gold_, _Vibranium Night_, _Sanctum Portal_, _Quantum Cosmos_, _Sentinel Ash_, _Fantastic Horizon_, _Optic Visor_, _Mjolnir Storm_, _Thunderbolts Noir_).
-- [x] Craft 24 crisp original SVG stickers in `src/themes/doomsday/stickers.ts` across 3 categories:
-  - **Relics** (9 iconic hero/villain items: Star Shield, Storm Hammer, Arc Core, Monarch Mask, Cosmic Gauntlet, Time Amulet, Vibranium Claws, Web Emblem, Emerald Hood)
-  - **Arcane FX** (6 comic/cosmic energy effects: Sling Portal, Emerald Runes, Crimson Hex, Thunder Bolt, Kirby Krackle, Arcane Gaze)
-  - **Comic & Movie Stamps** (9 bold comic bursts & theatrical badges: `DOOM!`, `ASSEMBLE!`, `SNAP!`, `KRAKOOM!`, `MEANWHILE...`, `ISSUE #616`, `VARIANT`, `ADMIT ONE`, `DOOMSDAY 2026`)
+- [x] Build 15 themed artwork frames in `src/themes/doomsday/frames.ts` (backed by optimized WebP artwork in `public/images/frames/` with adaptive footer legibility scrims: _IMAX Theatrical_, _Doom Sovereign_, _Latverian Citadel_, _Multiverse Incursion_, _Comic Splash #616_, _Avengers Gold_, _Vibranium Night_, _Sanctum Portal_, _Quantum Cosmos_, _Sentinel Ash_, _Fantastic Horizon_, _Optic Visor_, _Mjolnir Storm_, _Ten Rings Aura_, _Thunderbolts Noir_).
+- [x] Craft 46 crisp original SVG stickers in `src/themes/doomsday/stickers.ts` across 3 categories:
+  - **Relics** (16 iconic hero/villain items: Star Shield, Storm Hammer, Arc Core, Monarch Mask, Cosmic Gauntlet, Time Amulet, Vibranium Claws, Web Emblem, Emerald Hood, Kinetic Ace, Ten Rings, Adamantium Claws, Twin Katanas, Stormbreaker, Fantastic 4, Psychic Helm)
+  - **Arcane FX** (12 comic/cosmic energy effects: Sling Portal, Emerald Runes, Crimson Hex, Thunder Bolt, Kirby Krackle, Arcane Gaze, Optic Beam, Spider-Sense, Kinetic Burst, Bifrost Flare, Cosmic Flame, Incursion Rift)
+  - **Stamps** (18 comic bursts, iconic quotes, SFX & hashtags: `DOOM!`, `ASSEMBLE!`, `SNAP!`, `KRAKOOM!`, `MEANWHILE...`, `ISSUE #616`, `VARIANT`, `ADMIT ONE`, `DOOMSDAY 2026`, `TO ME, MY X-MEN!`, `I CAN DO THIS ALL DAY`, `ON YOUR LEFT`, `FLAME ON!`, `WAKANDA FOREVER`, `SNIKT!`, `#DOOMSDAY`, `#TEAMDOOM`, `#EARTH616`)
 - [x] Build `src/lib/svg-loader.ts` and `src/lib/renderer.ts` (deterministic offscreen canvas compositor).
 
 ---

@@ -16,7 +16,7 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
   - `src/themes/types.ts` + `src/lib/layouts.ts` (`strip-4` `600×1800`, `story-9-16` `1080×1920`, `poster-4-5` `1080×1350`, `grid-2-2` `1080×1080`, `computeCoverCrop`, normalized `0..1` sticker geometry).
   - `src/store/booth-store.ts` (Zustand store with automatic `URL.revokeObjectURL` cleanup and sticker clamping/z-order).
   - `src/lib/filters.ts` (10 canvas filters: _Natural_, _Latverian Emerald_, _Brushed Chrome_, _Incursion Glitch_, _IMAX Noir_, _Halftone Ink_, _Quantum Realm_, _Asgard Gold_, _Crimson Hex_, _Silver Age '64_).
-  - `src/themes/doomsday/` (13 full-artwork Canvas 2D frames backed by optimized WebP artwork in `public/images/frames/` with adaptive footer legibility scrims + 24 original custom SVG stickers across `Relics`, `Arcane FX`, and `Stamps`).
+  - `src/themes/doomsday/` (15 full-artwork Canvas 2D frames backed by optimized WebP artwork in `public/images/frames/` with adaptive footer legibility scrims + 46 original custom SVG stickers across `Relics`, `Arcane FX`, and `Stamps`).
   - `src/lib/svg-loader.ts` (cached UTF-8 data-URL SVG loader) + `src/lib/renderer.ts` (deterministic HTML5 `<canvas>` 2D compositor & PNG exporter with cached backdrop loader, `slotRadiusOverride`, `document.fonts.ready`, `AbortSignal`, and `scheduler.yield()` fallback).
 - **Capture, Upload & Export Hooks (`src/hooks/`, `src/lib/`):**
   - `src/hooks/use-camera.ts` (`getUserMedia`, facingMode, mirror parity on capture, request-ID race protection, strict track cleanup).
@@ -37,7 +37,7 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
   - `src/components/capture/slot-strip.tsx`: Spacious `grid-cols-2` Film Roll inside a structured `Card` with single top-left slot indices, zero-CLS `Clear all` in the header, and compact `Tooltip`-wrapped overlay Replace/Clear actions.
 - **Redesigned Step 2 Studio (Approved & Verified):**
   - `src/components/studio/studio-view.tsx`: Equal-height 2-card darkroom layout matching Capture (`lg:items-stretch`), recessed `Retake | New Booth` header well, mono format readout, matte obsidian concentric proof well with crisp `ring-1 ring-white/10` sharp print edges (zero drop shadow, zero corner clipping), and anchored `Share` + `Preview & Save` footer.
-  - `src/components/studio/studio-tool-dock.tsx`: Concentric `TabsList` (`16 → 10 → 6px`), `ScrollArea` body, 2-column edge-to-edge artwork Frame cards (13 frames with focal crops), 2-column live photo contact-sheet Filters (10 grades), concentric `Relics | Arcane FX | Stamps` Sticker grid (24 original SVGs) with zero-CLS `Clear all`, and structured Stamp panel with char counter, inline clear, and 2-column presets.
+  - `src/components/studio/studio-tool-dock.tsx`: Concentric `TabsList` (`16 → 10 → 6px`), `ScrollArea` body, 2-column edge-to-edge artwork Frame cards (15 frames with focal crops), 2-column live photo contact-sheet Filters (10 grades), concentric `Relics | Arcane FX | Stamps` Sticker grid (46 original SVGs with faded radial dot-pattern card backgrounds) with zero-CLS `Clear all`, and structured Stamp panel with char counter, inline clear, and 2-column presets.
   - `src/components/studio/export-preview-dialog.tsx`: Pre-download **Final Print Preview** modal showing the flattened full-res PNG with conditional `Fit` (zero scrollbar) vs `Inspect 100%` (2D `ScrollArea`) toggle, recessed `Back to Edit | Inspect 100%` left well, and instant `Share` / `Download PNG` reusing the rendered Blob.
   - `src/components/studio/sticker-overlay.tsx`: Direct-DOM 1:1 Pointer Events drag/scale/rotate with normalized `0..1` coordinates.
 
@@ -59,12 +59,15 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 
 ## 3. Immediate Next Steps (Start Here in New Conversation)
 
-1. **Step 2 (Studio) — Generate 3 Deferred _Avengers: Doomsday_ Frame Backdrops (Quota Follow-Up):**
-   - The following 3 character/faction backdrops hit the image-generator `429 RESOURCE_EXHAUSTED` quota and were deferred (13/16 frames are already live in `public/images/frames/`):
-     - **Doom Sovereign** (`public/images/frames/doom-sovereign-backdrop.webp`) — crackling Latverian emerald arcane lightning & dark forged-titanium smoke.
-     - **Ten Rings Aura** (`public/images/frames/ten-rings-backdrop.webp`) — Shang-Chi molten-gold & azure-cyan mystic energy rings orbiting nocturnal smoke.
-     - **Star-Spangled Steel** (`public/images/frames/star-steel-backdrop.webp`) — Steve Rogers brushed vibranium-steel sheen with subtle crimson, cobalt & silver rim light + embers.
-   - Once quota resets, generate & convert all 3 to WebP, wire them into `src/themes/doomsday/frames.ts` (already has `createCinematicFrame` helper + `FRAME_MATERIAL_TAGS` / `FRAME_THUMBNAIL_POSITION` entries in `studio-tool-dock.tsx`), and bump `tests/theme-pack.test.ts` to `16` frames.
+1. **Image-Gen Quota Follow-Up — Final Frame Backdrop + Realistic Die-Cut Sticker Upgrade:**
+   - **Remaining Frame Backdrop (15/16 live; 1 deferred):**
+     - **Star-Spangled Steel** (`public/images/frames/star-steel-backdrop.webp`) — Steve Rogers brushed vibranium-steel sheen with subtle crimson, cobalt & silver rim light + embers. _(Note: **Doom Sovereign** and **Ten Rings Aura** are already generated, WebP-optimized, and wired in.)_
+     - Once generated & optimized via `ffmpeg` (`libwebp -compression_level 6 -q:v 82 -preset picture`), wire into `src/themes/doomsday/frames.ts` and bump `tests/theme-pack.test.ts` to `16` frames.
+   - **Realistic High-Quality Die-Cut Stickers (`public/images/stickers/*.webp`):**
+     - Upgrade key **Relics** and **Arcane FX** from vector SVGs to realistic, lightweight transparent die-cut WebP stickers (keeping SVGs as crisp vector fallback or for typographic **Stamps**):
+       - **Engine prep needed:** Add optional `imageSrc?: string` to `StickerDefinition` (`src/themes/types.ts`), load `imageSrc` with cached `HTMLImageElement` in `src/lib/renderer.ts`, and render `sticker.imageSrc ?? svgToDataUrl(sticker.svg)` in `studio-tool-dock.tsx` and `sticker-overlay.tsx`.
+       - **Priority Relics to generate (transparent/isolated die-cut, WebP ~15–35 KB each at `512×512`):** `star-shield` (Vibranium Shield), `storm-hammer` (Mjolnir), `stormbreaker-axe` (Stormbreaker), `monarch-mask` (Doom Iron Mask), `emerald-hood` (Latverian Hood), `time-amulet` (Eye of Agamotto), `ten-rings-relic` (Shang-Chi Ten Rings), `kinetic-ace` (Gambit Charged Ace of Spades), `adamantium-claws` (Wolverine Adamantium Claws), `twin-katanas` (Deadpool Twin Katanas), `arc-core` (Arc Reactor), `cosmic-gauntlet` (Cosmic Gauntlet), `vibranium-claws` (Black Panther Claws), `web-emblem` (Spider-Man Mask), `fantastic-four-badge` (Fantastic 4 Crest), `psychic-helm` (Magneto Helm).
+       - **Priority Arcane FX to generate:** `optic-beam` (Cyclops Ruby-Quartz Laser), `sling-portal` (Doctor Strange Spark Portal), `emerald-runes` (Latverian Arcane Sigil), `crimson-hex` (Chaos Magic Orb), `thunder-bolt` (Asgardian Lightning), `kinetic-burst` (Gambit Magenta Explosion), `spider-sense` (Electric Tingle Arcs), `bifrost-flare` (Prismatic Starlight), `supernova-flame` (Human Torch Flame), `incursion-rift` (Dimensional Fracture).
 2. **Optional Lightweight History API Routing:**
    - Sync `step` with `window.history.pushState` / `popstate` (`/`, `/capture`, `/studio`) using the existing SPA rewrites in `vercel.json` so browser Back/Forward buttons navigate cleanly between views.
 3. **Wave 1 Final Verification & Vercel Deploy:**
