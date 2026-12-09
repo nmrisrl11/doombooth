@@ -1,14 +1,6 @@
-import {
-	AlertCircleIcon,
-	ArrowLeftIcon,
-	CheckIcon,
-	DownloadIcon,
-	LoaderCircleIcon,
-	Share2Icon,
-	ZoomInIcon,
-	ZoomOutIcon,
-} from "lucide-react";
+import { AlertCircleIcon, ArrowLeftIcon, CheckIcon, ZoomInIcon, ZoomOutIcon } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import { ApertureSpinnerIcon, BoothShareIcon, ExportPrintIcon } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -144,7 +136,7 @@ export function ExportPreviewDialog({
 						</div>
 					) : isRendering || !previewUrl ? (
 						<div className="flex min-h-72 flex-col items-center justify-center gap-3 text-center">
-							<LoaderCircleIcon
+							<ApertureSpinnerIcon
 								aria-hidden="true"
 								className="size-7 animate-spin text-accent-glow"
 							/>
@@ -242,7 +234,7 @@ export function ExportPreviewDialog({
 								</>
 							) : (
 								<>
-									<Share2Icon data-icon="inline-start" aria-hidden="true" />
+									<BoothShareIcon data-icon="inline-start" aria-hidden="true" />
 									Share
 								</>
 							)}
@@ -265,7 +257,7 @@ export function ExportPreviewDialog({
 								</>
 							) : (
 								<>
-									<DownloadIcon data-icon="inline-start" aria-hidden="true" />
+									<ExportPrintIcon data-icon="inline-start" aria-hidden="true" />
 									Download PNG
 								</>
 							)}

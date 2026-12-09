@@ -1,12 +1,12 @@
-import {
-	CameraIcon,
-	ChevronDownIcon,
-	LayoutGridIcon,
-	ShieldCheckIcon,
-	SparklesIcon,
-} from "lucide-react";
+import { ChevronDownIcon } from "lucide-react";
 import { Fragment, memo, useCallback, useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
+import {
+	BoothCameraIcon,
+	FormatsStripIcon,
+	StudioRelicsIcon,
+	VaultShieldIcon,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { cn, scrollToSection, scrollToTop } from "@/lib/utils";
 import type { BoothStep } from "@/themes/types";
@@ -36,10 +36,10 @@ const LANDING_SECTION_LINKS: readonly {
 	readonly id: LandingSectionId;
 	readonly label: string;
 	readonly href: `#${LandingSectionId}`;
-	readonly icon: typeof LayoutGridIcon;
+	readonly icon: typeof FormatsStripIcon;
 }[] = [
-	{ id: "formats", label: "Formats", href: "#formats", icon: LayoutGridIcon },
-	{ id: "stickers", label: "Stickers", href: "#stickers", icon: SparklesIcon },
+	{ id: "formats", label: "Formats", href: "#formats", icon: FormatsStripIcon },
+	{ id: "stickers", label: "Stickers", href: "#stickers", icon: StudioRelicsIcon },
 ];
 
 const FLOAT_SCROLL_THRESHOLD = 180;
@@ -150,7 +150,7 @@ const MobileNavDropdown = memo(function MobileNavDropdown({
 				}}
 				className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium text-accent-silver transition-colors hover:bg-surface-elevated hover:text-foreground"
 			>
-				<ShieldCheckIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
+				<VaultShieldIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
 				Privacy
 			</button>
 		</div>
@@ -345,7 +345,7 @@ export const BoothHeader = memo(function BoothHeader({
 							onClick={onOpenCamera}
 							className="booth-tactile rounded-full px-3.5 text-xs font-semibold"
 						>
-							<CameraIcon data-icon="inline-start" aria-hidden="true" />
+							<BoothCameraIcon data-icon="inline-start" aria-hidden="true" />
 							<span>Open Booth</span>
 						</Button>
 
@@ -449,7 +449,7 @@ export const BoothHeader = memo(function BoothHeader({
 						onClick={onOpenCamera}
 						className="booth-tactile h-7 rounded-full px-3 text-xs font-semibold"
 					>
-						<CameraIcon data-icon="inline-start" aria-hidden="true" />
+						<BoothCameraIcon data-icon="inline-start" aria-hidden="true" />
 						<span className="hidden sm:inline">Open Booth</span>
 						<span className="sm:hidden">Booth</span>
 					</Button>

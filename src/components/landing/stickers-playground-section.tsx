@@ -1,5 +1,6 @@
-import { CameraIcon, RotateCcwIcon } from "lucide-react";
+import { RotateCcwIcon } from "lucide-react";
 import { memo, useCallback, useMemo, useRef, useState } from "react";
+import { BoothCameraIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { clamp } from "@/lib/layouts";
 import { svgToDataUrl } from "@/lib/svg-loader";
@@ -477,7 +478,7 @@ export const StickersPlaygroundSection = memo(function StickersPlaygroundSection
 							onClick={onOpenCamera}
 							className="booth-tactile h-9 w-full rounded-full px-4 text-xs font-semibold sm:h-8 sm:w-auto"
 						>
-							<CameraIcon data-icon="inline-start" aria-hidden="true" />
+							<BoothCameraIcon data-icon="inline-start" aria-hidden="true" />
 							Try With Your Photo
 						</Button>
 					</div>

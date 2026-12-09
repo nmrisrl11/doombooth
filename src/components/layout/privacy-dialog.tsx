@@ -1,5 +1,5 @@
-import { CpuIcon, LockIcon, ShieldCheckIcon } from "lucide-react";
 import { memo } from "react";
+import { CanvasCoreIcon, LocalLensLockIcon, VaultShieldIcon } from "@/components/icons";
 import {
 	Dialog,
 	DialogContent,
@@ -17,17 +17,17 @@ interface PrivacyDialogProps {
 
 const PRIVACY_PILLARS = [
 	{
-		icon: ShieldCheckIcon,
+		icon: VaultShieldIcon,
 		title: "Zero Server Uploads",
 		body: "DOOMBOOTH has no backend, database, or cloud gallery. Your photos never leave your device.",
 	},
 	{
-		icon: LockIcon,
+		icon: LocalLensLockIcon,
 		title: "Browser-Only Camera",
 		body: "Camera access is used strictly for the live viewfinder and stops immediately when you leave Capture.",
 	},
 	{
-		icon: CpuIcon,
+		icon: CanvasCoreIcon,
 		title: "On-Device Canvas Export",
 		body: "Frames, filters, stickers, and full-resolution PNGs are rendered locally using the HTML5 Canvas API.",
 	},

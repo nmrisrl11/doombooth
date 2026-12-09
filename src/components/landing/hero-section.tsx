@@ -1,5 +1,6 @@
-import { CameraIcon, ChevronDownIcon } from "lucide-react";
+import { ChevronDownIcon } from "lucide-react";
 import { memo, useCallback, useEffect, useState } from "react";
+import { BoothCameraIcon } from "@/components/icons";
 import { SampleStripPreview } from "@/components/landing/sample-strip-preview";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -82,7 +83,7 @@ export const HeroSection = memo(function HeroSection({
 								onClick={onOpenCamera}
 								className="booth-tactile h-11 rounded-full px-6 text-sm font-semibold shadow-[0_0_28px_rgba(22,163,74,0.35)] sm:h-12 sm:px-7 sm:text-base"
 							>
-								<CameraIcon data-icon="inline-start" aria-hidden="true" />
+								<BoothCameraIcon data-icon="inline-start" aria-hidden="true" />
 								Open Booth
 							</Button>
 							<Button

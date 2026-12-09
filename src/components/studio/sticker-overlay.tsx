@@ -1,5 +1,6 @@
-import { FlipHorizontal2Icon, RotateCwIcon, Trash2Icon } from "lucide-react";
+import { RotateCwIcon, Trash2Icon } from "lucide-react";
 import { memo, useCallback, useMemo, useRef } from "react";
+import { MirrorFlipIcon } from "@/components/icons";
 import { STICKER_BOUNDS } from "@/config/app";
 import { clamp } from "@/lib/layouts";
 import { svgToDataUrl } from "@/lib/svg-loader";
@@ -312,7 +313,7 @@ const StickerNode = memo(function StickerNode({
 						}}
 						className="booth-tactile absolute -top-3.5 -right-3.5 flex size-7 items-center justify-center rounded-full border border-accent-silver/40 bg-surface text-foreground shadow-md before:absolute before:-inset-2 before:content-['']"
 					>
-						<FlipHorizontal2Icon aria-hidden="true" className="size-3.5" />
+						<MirrorFlipIcon aria-hidden="true" className="size-3.5" />
 					</button>
 
 					{/* Bottom-right Scale & Rotate drag handle */}

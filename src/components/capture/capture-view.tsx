@@ -1,9 +1,10 @@
-import { ArrowRightIcon, CameraIcon, Trash2Icon, UploadIcon } from "lucide-react";
+import { ArrowRightIcon, Trash2Icon } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { CameraStage } from "@/components/capture/camera-stage";
 import { LayoutSelector } from "@/components/capture/layout-selector";
 import { SlotStrip } from "@/components/capture/slot-strip";
 import { UploadDropzone } from "@/components/capture/upload-dropzone";
+import { BoothCameraIcon, UploadTrayIcon } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -222,14 +223,14 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 									value="camera"
 									className="booth-tactile h-full rounded-lg border border-transparent px-3.5 text-xs font-medium text-muted-foreground hover:text-foreground data-active:border-white/15 data-active:bg-surface-elevated data-active:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-none [&[data-state=active]_svg]:text-accent-glow"
 								>
-									<CameraIcon aria-hidden="true" />
+									<BoothCameraIcon aria-hidden="true" />
 									<span>Live Camera</span>
 								</TabsTrigger>
 								<TabsTrigger
 									value="upload"
 									className="booth-tactile h-full rounded-lg border border-transparent px-3.5 text-xs font-medium text-muted-foreground hover:text-foreground data-active:border-white/15 data-active:bg-surface-elevated data-active:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-none [&[data-state=active]_svg]:text-accent-glow"
 								>
-									<UploadIcon aria-hidden="true" />
+									<UploadTrayIcon aria-hidden="true" />
 									<span>Upload Photo</span>
 								</TabsTrigger>
 							</TabsList>

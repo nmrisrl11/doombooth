@@ -1,12 +1,6 @@
-import {
-	AlertCircleIcon,
-	ArrowLeftIcon,
-	CheckIcon,
-	EyeIcon,
-	RotateCcwIcon,
-	Share2Icon,
-} from "lucide-react";
+import { AlertCircleIcon, ArrowLeftIcon, CheckIcon, RotateCcwIcon } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { BoothShareIcon, PrintProofIcon } from "@/components/icons";
 import { ExportPreviewDialog } from "@/components/studio/export-preview-dialog";
 import { StickerOverlay } from "@/components/studio/sticker-overlay";
 import { StudioToolDock } from "@/components/studio/studio-tool-dock";
@@ -142,7 +136,7 @@ export function StudioView() {
 					</>
 				) : (
 					<>
-						<Share2Icon data-icon="inline-start" aria-hidden="true" />
+						<BoothShareIcon data-icon="inline-start" aria-hidden="true" />
 						Share
 					</>
 				)}
@@ -153,7 +147,7 @@ export function StudioView() {
 				onClick={handleOpenPreview}
 				className="booth-tactile h-11 w-full text-sm font-semibold"
 			>
-				<EyeIcon data-icon="inline-start" aria-hidden="true" />
+				<PrintProofIcon data-icon="inline-start" aria-hidden="true" />
 				Preview & Save
 			</Button>
 		</div>

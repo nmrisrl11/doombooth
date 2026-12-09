@@ -1,5 +1,10 @@
-import { FrameIcon, SlidersHorizontalIcon, SparklesIcon, TypeIcon } from "lucide-react";
 import { memo, type ReactNode, useState } from "react";
+import {
+	StudioFiltersIcon,
+	StudioFramesIcon,
+	StudioRelicsIcon,
+	StudioStampIcon,
+} from "@/components/icons";
 import { FiltersPanel } from "@/components/studio/panels/filters-panel";
 import { FramesPanel } from "@/components/studio/panels/frames-panel";
 import { StampPanel } from "@/components/studio/panels/stamp-panel";
@@ -15,12 +20,12 @@ type StudioTab = "frames" | "filters" | "stickers" | "stamp";
 const STUDIO_TABS: readonly {
 	readonly id: StudioTab;
 	readonly label: string;
-	readonly icon: typeof FrameIcon;
+	readonly icon: typeof StudioFramesIcon;
 }[] = [
-	{ id: "frames", label: "Frames", icon: FrameIcon },
-	{ id: "filters", label: "Filters", icon: SlidersHorizontalIcon },
-	{ id: "stickers", label: "Stickers", icon: SparklesIcon },
-	{ id: "stamp", label: "Stamp", icon: TypeIcon },
+	{ id: "frames", label: "Frames", icon: StudioFramesIcon },
+	{ id: "filters", label: "Filters", icon: StudioFiltersIcon },
+	{ id: "stickers", label: "Stickers", icon: StudioRelicsIcon },
+	{ id: "stamp", label: "Stamp", icon: StudioStampIcon },
 ];
 
 interface StudioToolDockProps {

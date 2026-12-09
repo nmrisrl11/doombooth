@@ -1,5 +1,6 @@
-import { AlertCircleIcon, ShieldCheckIcon, UploadIcon } from "lucide-react";
+import { AlertCircleIcon } from "lucide-react";
 import { memo, useCallback, useId, useRef, useState } from "react";
+import { UploadTrayIcon, VaultShieldIcon } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -57,7 +58,7 @@ export const UploadDropzone = memo(function UploadDropzone({
 
 				<div className="relative z-10 flex flex-col items-center">
 					<div className="mb-4 flex size-13 items-center justify-center rounded-2xl border border-white/12 bg-surface-elevated text-accent-glow">
-						<UploadIcon aria-hidden="true" className="size-5" />
+						<UploadTrayIcon aria-hidden="true" className="size-5" />
 					</div>
 
 					<h2 className="font-display text-2xl font-bold tracking-wide text-foreground uppercase">
@@ -90,7 +91,7 @@ export const UploadDropzone = memo(function UploadDropzone({
 						onClick={() => bulkFileInputRef.current?.click()}
 						className="booth-tactile mt-6 rounded-full px-6"
 					>
-						<UploadIcon data-icon="inline-start" aria-hidden="true" />
+						<UploadTrayIcon data-icon="inline-start" aria-hidden="true" />
 						Choose {slotCount > 1 ? "Photos" : "Photo"}
 					</Button>
 
@@ -106,7 +107,7 @@ export const UploadDropzone = memo(function UploadDropzone({
 			{/* Matching bottom footer strip so Camera & Upload modes share identical geometry */}
 			<div className="flex h-15 items-center justify-between gap-2 px-2 pt-2.5 pb-1 text-xs text-muted-foreground">
 				<span className="inline-flex items-center gap-1.5">
-					<ShieldCheckIcon aria-hidden="true" className="size-3.5 text-accent-silver" />
+					<VaultShieldIcon aria-hidden="true" className="size-3.5 text-accent-silver" />
 					<span>Processed 100% locally in your browser</span>
 				</span>
 				<span className="hidden font-mono text-[11px] text-accent-silver/80 sm:inline">

@@ -1,5 +1,6 @@
-import { CameraIcon, ImagePlusIcon, RotateCcwIcon, Trash2Icon } from "lucide-react";
+import { ImagePlusIcon, RotateCcwIcon, Trash2Icon } from "lucide-react";
 import { memo } from "react";
+import { BoothCameraIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
@@ -72,7 +73,7 @@ export const SlotStrip = memo(function SlotStrip({
 									)}
 								>
 									{isTarget ? (
-										<CameraIcon aria-hidden="true" className="size-4 text-accent-glow" />
+										<BoothCameraIcon aria-hidden="true" className="size-4 text-accent-glow" />
 									) : (
 										<ImagePlusIcon aria-hidden="true" className="size-4 text-muted-foreground/75" />
 									)}
