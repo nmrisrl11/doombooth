@@ -1,9 +1,9 @@
-import { CameraIcon, ChevronDownIcon, UploadIcon } from "lucide-react";
+import { CameraIcon, ChevronDownIcon } from "lucide-react";
 import { memo, useCallback, useEffect, useState } from "react";
 import { SampleStripPreview } from "@/components/landing/sample-strip-preview";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { cn } from "@/lib/utils";
+import { cn, scrollToSection } from "@/lib/utils";
 
 interface HeroSectionProps {
 	readonly onOpenCamera: () => void;
@@ -26,13 +26,9 @@ export const HeroSection = memo(function HeroSection({
 	}, []);
 
 	const handleScrollCue = useCallback((event: React.MouseEvent<HTMLAnchorElement>) => {
-		const target = document.getElementById("formats");
-		if (!target) return;
-		event.preventDefault();
-		const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-			? "auto"
-			: "smooth";
-		target.scrollIntoView({ behavior, block: "start" });
+		if (scrollToSection("formats")) {
+			event.preventDefault();
+		}
 	}, []);
 
 	return (
@@ -87,7 +83,7 @@ export const HeroSection = memo(function HeroSection({
 								className="booth-tactile h-11 rounded-full px-6 text-sm font-semibold shadow-[0_0_28px_rgba(22,163,74,0.35)] sm:h-12 sm:px-7 sm:text-base"
 							>
 								<CameraIcon data-icon="inline-start" aria-hidden="true" />
-								Open Camera
+								Open Booth
 							</Button>
 							<Button
 								size="lg"
@@ -95,7 +91,6 @@ export const HeroSection = memo(function HeroSection({
 								onClick={onOpenUpload}
 								className="booth-tactile h-11 rounded-full px-4 text-sm text-accent-silver hover:bg-surface/70 hover:text-foreground sm:h-12"
 							>
-								<UploadIcon data-icon="inline-start" aria-hidden="true" />
 								Upload Photo
 							</Button>
 						</div>

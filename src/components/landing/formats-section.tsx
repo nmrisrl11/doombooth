@@ -192,7 +192,7 @@ export const FormatsSection = memo(function FormatsSection({
 							className="booth-format-card group text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98]"
 						>
 							{/* Concentric radius: outer rounded-2xl (16px) with p-2 (8px) -> inner rounded-xl (12px) */}
-							<Card className="flex h-full flex-col gap-0 rounded-2xl border border-white/16 bg-[#1a221f] p-2 ring-0 transition-[border-color] duration-200 group-hover:border-white/28">
+							<Card className="flex h-full flex-col gap-0 rounded-2xl border border-white/16 bg-[#1a221f] p-2 shadow-[0_14px_34px_rgba(0,0,0,0.55),4px_4px_0_rgba(0,0,0,0.45)] ring-0 transition-[border-color,box-shadow] duration-200 group-hover:border-white/28 group-hover:shadow-[0_20px_44px_rgba(0,0,0,0.75)]">
 								{/* Flush concentric visual mockup stage */}
 								<div className="relative flex h-64 items-center justify-center overflow-hidden rounded-xl border border-white/8 bg-background/90 p-4">
 									<div
