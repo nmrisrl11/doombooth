@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createUniqueId } from "@/lib/utils";
 import type { CapturedPhoto } from "@/themes/types";
 
 export type CameraFacingMode = "user" | "environment";
@@ -28,13 +29,6 @@ function stopMediaStream(stream: MediaStream | null): void {
 	for (const track of stream.getTracks()) {
 		track.stop();
 	}
-}
-
-function createPhotoId(): string {
-	if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-		return crypto.randomUUID();
-	}
-	return `cap-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
 function mapCameraError(error: unknown): { status: CameraStatus; message: string } {
@@ -229,7 +223,7 @@ export function useCamera(options: UseCameraOptions): UseCameraResult {
 
 		if (blob) {
 			return {
-				id: createPhotoId(),
+				id: createUniqueId("cap"),
 				src: URL.createObjectURL(blob),
 				width,
 				height,
@@ -240,7 +234,7 @@ export function useCamera(options: UseCameraOptions): UseCameraResult {
 		}
 
 		return {
-			id: createPhotoId(),
+			id: createUniqueId("cap"),
 			src: canvas.toDataURL("image/jpeg", 0.92),
 			width,
 			height,

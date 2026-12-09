@@ -1,6 +1,7 @@
 import { create } from "zustand";
-import { APP_CONFIG, DEFAULT_ENTRY_STEP } from "@/config/app";
+import { APP_CONFIG, DEFAULT_ENTRY_STEP, STICKER_BOUNDS } from "@/config/app";
 import { clamp, DEFAULT_LAYOUT_ID, getLayoutPreset } from "@/lib/layouts";
+import { createUniqueId } from "@/lib/utils";
 import { DOOMSDAY_THEME } from "@/themes/doomsday";
 import type {
 	BoothStep,
@@ -10,10 +11,6 @@ import type {
 	StickerDefinition,
 	ThemePack,
 } from "@/themes/types";
-
-const MAX_STAMP_LENGTH = 48;
-const MIN_STICKER_SCALE = 0.06;
-const MAX_STICKER_SCALE = 0.9;
 
 function revokePhotoIfObjectUrl(photo: CapturedPhoto | null | undefined): void {
 	if (
@@ -28,13 +25,6 @@ function revokePhotoIfObjectUrl(photo: CapturedPhoto | null | undefined): void {
 function createEmptySlots(layoutId: LayoutId): (CapturedPhoto | null)[] {
 	const count = getLayoutPreset(layoutId).slotCount;
 	return Array.from({ length: count }, () => null);
-}
-
-function createStickerInstanceId(): string {
-	if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-		return crypto.randomUUID();
-	}
-	return `stk-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
 function normalizeRotation(degrees: number): number {
@@ -154,7 +144,7 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 
 		setFilterId: (filterId) => set({ filterId }),
 
-		setStampText: (text) => set({ stampText: text.slice(0, MAX_STAMP_LENGTH) }),
+		setStampText: (text) => set({ stampText: text.slice(0, APP_CONFIG.maxStampLength) }),
 
 		setShowStamp: (showStamp) => set({ showStamp }),
 
@@ -174,13 +164,13 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 			const staggerX = (offsetIndex - 2) * 0.03;
 			const staggerY = (offsetIndex - 2) * 0.025;
 
-			const id = createStickerInstanceId();
+			const id = createUniqueId("stk");
 			const placed: PlacedSticker = {
 				id,
 				stickerId: stickerDef.id,
 				x: clamp(0.5 + staggerX, 0.15, 0.85),
 				y: clamp(centerY + staggerY, 0.15, 0.82),
-				scale: clamp(stickerDef.defaultScale, MIN_STICKER_SCALE, MAX_STICKER_SCALE),
+				scale: clamp(stickerDef.defaultScale, STICKER_BOUNDS.minScale, STICKER_BOUNDS.maxScale),
 				rotation: 0,
 				flipX: false,
 			};
@@ -200,11 +190,17 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 					changed = true;
 					return {
 						...item,
-						x: patch.x !== undefined ? clamp(patch.x, 0.02, 0.98) : item.x,
-						y: patch.y !== undefined ? clamp(patch.y, 0.02, 0.98) : item.y,
+						x:
+							patch.x !== undefined
+								? clamp(patch.x, STICKER_BOUNDS.minPos, STICKER_BOUNDS.maxPos)
+								: item.x,
+						y:
+							patch.y !== undefined
+								? clamp(patch.y, STICKER_BOUNDS.minPos, STICKER_BOUNDS.maxPos)
+								: item.y,
 						scale:
 							patch.scale !== undefined
-								? clamp(patch.scale, MIN_STICKER_SCALE, MAX_STICKER_SCALE)
+								? clamp(patch.scale, STICKER_BOUNDS.minScale, STICKER_BOUNDS.maxScale)
 								: item.scale,
 						rotation:
 							patch.rotation !== undefined ? normalizeRotation(patch.rotation) : item.rotation,

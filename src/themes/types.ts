@@ -86,13 +86,15 @@ export interface FrameDefinition {
 	readonly id: string;
 	readonly name: string;
 	readonly description: string;
+	/** Short metadata label displayed on the frame selector card. */
+	readonly materialTag?: string;
 	readonly accentHex: string;
-	readonly previewBg: string;
 	/** Optional same-origin artwork image composited behind photo slots. */
 	readonly backdropSrc?: string;
+	/** Focal crop alignment for the frame selector thumbnail. */
+	readonly thumbnailPosition?: "top" | "center" | "bottom";
 	/** Optional slot corner radius override (e.g. `0` for sharp comic-book panels). */
 	readonly slotRadiusOverride?: number;
-	readonly supportedLayouts?: readonly LayoutId[];
 	readonly drawBackground: (context: FrameDrawContext) => void;
 	readonly drawOverlay: (context: FrameDrawContext) => void;
 }
@@ -105,6 +107,8 @@ export interface FilterDefinition {
 	readonly cssFilter: string;
 	/** CSS gradient swatch for filter selector UI. */
 	readonly swatchGradient: string;
+	/** Optional CSS overlay utility classes for fast live-thumbnail preview. */
+	readonly previewOverlayClass?: string;
 	/** Optional deterministic Canvas 2D post-processing pass applied per photo slot. */
 	readonly applyToSlot?: (ctx: CanvasRenderingContext2D, rect: Rect) => void;
 }

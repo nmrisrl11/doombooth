@@ -63,68 +63,6 @@ export function useShare(): UseShareResult {
 		timersRef.current.add(timerId);
 	}, []);
 
-	const downloadPng = useCallback(
-		async (params: ExportRenderParams) => {
-			setStatus("exporting");
-			setErrorMessage(null);
-			try {
-				const blob = await exportBoothPngBlob(params);
-				const filename = formatExportFilename("doombooth");
-				triggerBlobDownload(blob, filename, timersRef.current);
-				setStatus("saved");
-				scheduleResetStatus();
-			} catch (error: unknown) {
-				setStatus("error");
-				setErrorMessage(
-					error instanceof Error ? error.message : "Failed to export PNG. Please try again.",
-				);
-			}
-		},
-		[scheduleResetStatus],
-	);
-
-	const sharePng = useCallback(
-		async (params: ExportRenderParams) => {
-			setStatus("exporting");
-			setErrorMessage(null);
-			try {
-				const blob = await exportBoothPngBlob(params);
-				const filename = formatExportFilename("doombooth");
-				const file = new File([blob], filename, { type: "image/png" });
-
-				if (canWebShare && navigator.canShare({ files: [file] })) {
-					try {
-						await navigator.share({
-							title: APP_CONFIG.name,
-							text: APP_CONFIG.tagline,
-							files: [file],
-						});
-						setStatus("shared");
-						scheduleResetStatus();
-						return;
-					} catch (shareError: unknown) {
-						// User cancelling the native share sheet is not an error.
-						if (shareError instanceof DOMException && shareError.name === "AbortError") {
-							setStatus("idle");
-							return;
-						}
-						// Fall through to direct download on unsupported share failure.
-					}
-				}
-
-				triggerBlobDownload(blob, filename, timersRef.current);
-				setStatus("saved");
-				scheduleResetStatus();
-			} catch (error: unknown) {
-				setStatus("error");
-				setErrorMessage(
-					error instanceof Error ? error.message : "Failed to share image. Please try again.",
-				);
-			}
-		},
-		[canWebShare, scheduleResetStatus],
-	);
-
 	const downloadBlob = useCallback(
 		(blob: Blob) => {
 			setErrorMessage(null);
@@ -136,35 +74,62 @@ export function useShare(): UseShareResult {
 		[scheduleResetStatus],
 	);
 
-	const shareBlob = useCallback(
+	const shareOrDownloadBlob = useCallback(
 		async (blob: Blob) => {
+			const filename = formatExportFilename("doombooth");
+			const file = new File([blob], filename, { type: "image/png" });
+
+			if (canWebShare && navigator.canShare({ files: [file] })) {
+				try {
+					await navigator.share({
+						title: APP_CONFIG.name,
+						text: APP_CONFIG.tagline,
+						files: [file],
+					});
+					setStatus("shared");
+					scheduleResetStatus();
+					return;
+				} catch (shareError: unknown) {
+					// User cancelling the native share sheet is not an error.
+					if (shareError instanceof DOMException && shareError.name === "AbortError") {
+						setStatus("idle");
+						return;
+					}
+					// Fall through to direct download on unsupported share failure.
+				}
+			}
+
+			triggerBlobDownload(blob, filename, timersRef.current);
+			setStatus("saved");
+			scheduleResetStatus();
+		},
+		[canWebShare, scheduleResetStatus],
+	);
+
+	const downloadPng = useCallback(
+		async (params: ExportRenderParams) => {
 			setStatus("exporting");
 			setErrorMessage(null);
 			try {
-				const filename = formatExportFilename("doombooth");
-				const file = new File([blob], filename, { type: "image/png" });
+				const blob = await exportBoothPngBlob(params);
+				downloadBlob(blob);
+			} catch (error: unknown) {
+				setStatus("error");
+				setErrorMessage(
+					error instanceof Error ? error.message : "Failed to export PNG. Please try again.",
+				);
+			}
+		},
+		[downloadBlob],
+	);
 
-				if (canWebShare && navigator.canShare({ files: [file] })) {
-					try {
-						await navigator.share({
-							title: APP_CONFIG.name,
-							text: APP_CONFIG.tagline,
-							files: [file],
-						});
-						setStatus("shared");
-						scheduleResetStatus();
-						return;
-					} catch (shareError: unknown) {
-						if (shareError instanceof DOMException && shareError.name === "AbortError") {
-							setStatus("idle");
-							return;
-						}
-					}
-				}
-
-				triggerBlobDownload(blob, filename, timersRef.current);
-				setStatus("saved");
-				scheduleResetStatus();
+	const sharePng = useCallback(
+		async (params: ExportRenderParams) => {
+			setStatus("exporting");
+			setErrorMessage(null);
+			try {
+				const blob = await exportBoothPngBlob(params);
+				await shareOrDownloadBlob(blob);
 			} catch (error: unknown) {
 				setStatus("error");
 				setErrorMessage(
@@ -172,7 +137,23 @@ export function useShare(): UseShareResult {
 				);
 			}
 		},
-		[canWebShare, scheduleResetStatus],
+		[shareOrDownloadBlob],
+	);
+
+	const shareBlob = useCallback(
+		async (blob: Blob) => {
+			setStatus("exporting");
+			setErrorMessage(null);
+			try {
+				await shareOrDownloadBlob(blob);
+			} catch (error: unknown) {
+				setStatus("error");
+				setErrorMessage(
+					error instanceof Error ? error.message : "Failed to share image. Please try again.",
+				);
+			}
+		},
+		[shareOrDownloadBlob],
 	);
 
 	return {

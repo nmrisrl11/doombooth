@@ -8,11 +8,18 @@ export const DEFAULT_ENTRY_STEP: EntryStep = "hero";
 export const APP_CONFIG = {
 	name: "DOOMBOOTH",
 	tagline: "Step into the Incursion.",
-	subtitle: "Suit up. Snap. Share the Doom.",
 	privacyNote: "100% local in your browser · Photos never leave your device.",
 	disclaimer:
 		"Unofficial fan-made photobooth inspired by Doomsday. Not affiliated with or endorsed by Marvel Studios or Disney.",
 	maxStickers: 24,
+	maxStampLength: 48,
+} as const;
+
+export const STICKER_BOUNDS = {
+	minPos: 0.02,
+	maxPos: 0.98,
+	minScale: 0.06,
+	maxScale: 0.9,
 } as const;
 
 export function formatExportFilename(prefix = "doombooth", date = new Date()): string {

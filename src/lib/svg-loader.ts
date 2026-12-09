@@ -1,3 +1,4 @@
+import { loadDecodedImage } from "@/lib/canvas-utils";
 import type { StickerDefinition } from "@/themes/types";
 
 const svgImageCache = new Map<string, Promise<HTMLImageElement>>();
@@ -18,29 +19,12 @@ export function loadSvgImage(cacheKey: string, svg: string): Promise<HTMLImageEl
 	const existing = svgImageCache.get(cacheKey);
 	if (existing) return existing;
 
-	const promise = new Promise<HTMLImageElement>((resolve, reject) => {
-		const img = new Image();
-		img.decoding = "async";
-
-		const handleLoad = () => {
-			if (typeof img.decode === "function") {
-				img
-					.decode()
-					.then(() => resolve(img))
-					.catch(() => resolve(img));
-				return;
-			}
-			resolve(img);
-		};
-
-		const handleError = () => {
-			svgImageCache.delete(cacheKey);
-			reject(new Error(`Failed to load SVG asset: ${cacheKey}`));
-		};
-
-		img.onload = handleLoad;
-		img.onerror = handleError;
-		img.src = svgToDataUrl(svg);
+	const promise = loadDecodedImage(
+		svgToDataUrl(svg),
+		`Failed to load SVG asset: ${cacheKey}`,
+	).catch((error: unknown) => {
+		svgImageCache.delete(cacheKey);
+		throw error;
 	});
 
 	svgImageCache.set(cacheKey, promise);
@@ -54,8 +38,4 @@ export async function preloadSvgStickers(
 	stickers: readonly Pick<StickerDefinition, "id" | "svg">[],
 ): Promise<void> {
 	await Promise.all(stickers.map((sticker) => loadSvgImage(sticker.id, sticker.svg)));
-}
-
-export function clearSvgCache(): void {
-	svgImageCache.clear();
 }

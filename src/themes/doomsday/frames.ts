@@ -1,38 +1,10 @@
+import { traceRoundedRect } from "@/lib/canvas-utils";
 import { computeCoverCrop } from "@/lib/layouts";
-import type { FrameDefinition, FrameDrawContext, Rect } from "@/themes/types";
+import type { FrameDefinition, FrameDrawContext } from "@/themes/types";
 
 const FONT_DISPLAY = '"Oswald Variable", "Oswald", sans-serif';
 const FONT_REGAL = '"Cinzel Variable", "Cinzel", serif';
 const FONT_MONO = '"JetBrains Mono Variable", "JetBrains Mono", monospace';
-
-function traceRoundedRect(
-	ctx: CanvasRenderingContext2D,
-	rect: Rect,
-	radiusOverride?: number,
-): void {
-	const rawR = radiusOverride !== undefined ? radiusOverride : (rect.radius ?? 0);
-	const r = Math.min(rawR, rect.width / 2, rect.height / 2);
-	ctx.beginPath();
-	if (r <= 0) {
-		ctx.rect(rect.x, rect.y, rect.width, rect.height);
-		return;
-	}
-	ctx.moveTo(rect.x + r, rect.y);
-	ctx.lineTo(rect.x + rect.width - r, rect.y);
-	ctx.quadraticCurveTo(rect.x + rect.width, rect.y, rect.x + rect.width, rect.y + r);
-	ctx.lineTo(rect.x + rect.width, rect.y + rect.height - r);
-	ctx.quadraticCurveTo(
-		rect.x + rect.width,
-		rect.y + rect.height,
-		rect.x + rect.width - r,
-		rect.y + rect.height,
-	);
-	ctx.lineTo(rect.x + r, rect.y + rect.height);
-	ctx.quadraticCurveTo(rect.x, rect.y + rect.height, rect.x, rect.y + rect.height - r);
-	ctx.lineTo(rect.x, rect.y + r);
-	ctx.quadraticCurveTo(rect.x, rect.y, rect.x + r, rect.y);
-	ctx.closePath();
-}
 
 function drawCoverBackdrop(
 	context: FrameDrawContext,
@@ -179,9 +151,10 @@ function createCinematicFrame(config: {
 	readonly id: string;
 	readonly name: string;
 	readonly description: string;
+	readonly materialTag: string;
 	readonly accentHex: string;
-	readonly previewBg: string;
 	readonly backdropSrc: string;
+	readonly thumbnailPosition: "top" | "center" | "bottom";
 	readonly fallbackColors: readonly [string, string, string];
 	readonly dimAlpha?: number;
 	readonly topTagline: string;
@@ -196,9 +169,10 @@ function createCinematicFrame(config: {
 		id: config.id,
 		name: config.name,
 		description: config.description,
+		materialTag: config.materialTag,
 		accentHex: config.accentHex,
-		previewBg: config.previewBg,
 		backdropSrc: config.backdropSrc,
+		thumbnailPosition: config.thumbnailPosition,
 		drawBackground: (context) =>
 			drawCoverBackdrop(context, config.fallbackColors, config.dimAlpha ?? 0.14),
 		drawOverlay: (context) =>
@@ -286,7 +260,7 @@ function drawComicSplashOverlay(context: FrameDrawContext): void {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 16 Curated Avengers: Doomsday Theatrical, Comic & Character Power Frames   */
+/* 15 Curated Avengers: Doomsday Theatrical, Comic & Character Power Frames   */
 /* -------------------------------------------------------------------------- */
 
 export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
@@ -294,9 +268,10 @@ export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
 		id: "imax-poster",
 		name: "IMAX Theatrical",
 		description: "Blockbuster key-art smoke backdrop with clean theatrical billing block.",
+		materialTag: "Key Art · Billing",
 		accentHex: "#4ade80",
-		previewBg: "linear-gradient(180deg, #050807 0%, #0f291a 55%, #040706 100%)",
 		backdropSrc: "/images/frames/imax-backdrop.webp",
+		thumbnailPosition: "bottom",
 		fallbackColors: ["#050706", "#0d1f16", "#040605"],
 		dimAlpha: 0.12,
 		topTagline: "FILMED FOR IMAX  ·  MULTIVERSE EVENT",
@@ -309,9 +284,10 @@ export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
 		id: "doom-sovereign",
 		name: "Doom Sovereign",
 		description: "Forged titanium armor bevels woven with crackling emerald arcane lightning.",
+		materialTag: "Arcane · Lightning",
 		accentHex: "#22c55e",
-		previewBg: "linear-gradient(160deg, #052e16 0%, #070a09 55%, #15803d 100%)",
 		backdropSrc: "/images/frames/doom-sovereign-backdrop.webp",
+		thumbnailPosition: "top",
 		fallbackColors: ["#07170e", "#060908", "#0a2214"],
 		dimAlpha: 0.14,
 		topTagline: "LATVERIAN SOVEREIGN  ·  ARCANE ARMOR",
@@ -326,9 +302,10 @@ export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
 		id: "latverian-citadel",
 		name: "Latverian Citadel",
 		description: "Emerald fortress atmosphere with single jade slot hairline and serif lockup.",
+		materialTag: "Citadel Art · Jade",
 		accentHex: "#22c55e",
-		previewBg: "linear-gradient(160deg, #0b3b1e 0%, #060e0a 100%)",
 		backdropSrc: "/images/frames/citadel-backdrop.webp",
+		thumbnailPosition: "top",
 		fallbackColors: ["#0b2417", "#06110c", "#092114"],
 		dimAlpha: 0.16,
 		topTagline: "LATVERIA  ·  SOVEREIGN EDITION",
@@ -342,9 +319,10 @@ export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
 		id: "multiverse-incursion",
 		name: "Multiverse Incursion",
 		description: "Cosmic fractured portal backdrop with crisp dimensional framing.",
+		materialTag: "Cosmic Rift · 616",
 		accentHex: "#a855f7",
-		previewBg: "linear-gradient(135deg, #16a34a 0%, #070a09 48%, #7e22ce 100%)",
 		backdropSrc: "/images/frames/incursion-backdrop.webp",
+		thumbnailPosition: "bottom",
 		fallbackColors: ["#0b1a14", "#070a09", "#180c24"],
 		dimAlpha: 0.16,
 		topTagline: "INCURSION EVENT  ·  EARTH-616",
@@ -357,9 +335,10 @@ export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
 		id: "comic-splash-616",
 		name: "Comic Splash #616",
 		description: "Illustrated comic-book splash art with sharp ink panels and yellow caption.",
+		materialTag: "Comic Art · Ink",
 		accentHex: "#facc15",
-		previewBg: "linear-gradient(160deg, #1e293b 0%, #dc2626 55%, #facc15 100%)",
 		backdropSrc: "/images/frames/comic-splash-backdrop.webp",
+		thumbnailPosition: "top",
 		slotRadiusOverride: 0,
 		drawBackground: drawComicSplashBackground,
 		drawOverlay: drawComicSplashOverlay,
@@ -368,9 +347,10 @@ export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
 		id: "avengers-gold",
 		name: "Avengers Gold",
 		description: "Crimson and burnished-gold theatrical poster backdrop with amber accents.",
+		materialTag: "Crimson · Gold",
 		accentHex: "#f59e0b",
-		previewBg: "linear-gradient(160deg, #450a0a 0%, #1c1006 55%, #78350f 100%)",
 		backdropSrc: "/images/frames/avengers-gold-backdrop.webp",
+		thumbnailPosition: "bottom",
 		fallbackColors: ["#1c0808", "#0b0908", "#221406"],
 		dimAlpha: 0.12,
 		topTagline: "EARTH'S MIGHTIEST  ·  SPECIAL EDITION",
@@ -385,9 +365,10 @@ export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
 		id: "vibranium-night",
 		name: "Vibranium Night",
 		description: "Nocturnal obsidian and royal-violet kinetic backdrop with silver hairlines.",
+		materialTag: "Wakanda · Violet",
 		accentHex: "#c084fc",
-		previewBg: "linear-gradient(160deg, #1e1b4b 0%, #07080d 55%, #4c1d95 100%)",
 		backdropSrc: "/images/frames/vibranium-night-backdrop.webp",
+		thumbnailPosition: "top",
 		fallbackColors: ["#0c0914", "#06070a", "#170b26"],
 		dimAlpha: 0.12,
 		topTagline: "WAKANDA  ·  VIBRANIUM EDITION",
@@ -401,9 +382,10 @@ export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
 		id: "sanctum-portal",
 		name: "Sanctum Portal",
 		description: "Molten-gold sling-ring spark arcs and mystic geometric twilight backdrop.",
+		materialTag: "Mystic · Sparks",
 		accentHex: "#f97316",
-		previewBg: "linear-gradient(160deg, #431407 0%, #0c0705 55%, #c2410c 100%)",
 		backdropSrc: "/images/frames/sanctum-portal-backdrop.webp",
+		thumbnailPosition: "top",
 		fallbackColors: ["#1a0e05", "#090706", "#241104"],
 		dimAlpha: 0.12,
 		topTagline: "SANCTUM SANCTORUM  ·  MYSTIC ARTS",
@@ -418,9 +400,10 @@ export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
 		id: "quantum-cosmos",
 		name: "Quantum Cosmos",
 		description: "Luminous cyan and magenta cosmic nebula with subatomic energy rings.",
+		materialTag: "Nebula · Cyan",
 		accentHex: "#22d3ee",
-		previewBg: "linear-gradient(160deg, #083344 0%, #070612 55%, #701a75 100%)",
 		backdropSrc: "/images/frames/quantum-cosmos-backdrop.webp",
+		thumbnailPosition: "bottom",
 		fallbackColors: ["#06141f", "#070612", "#1c0824"],
 		dimAlpha: 0.12,
 		topTagline: "QUANTUM REALM  ·  DEEP COSMOS",
@@ -435,9 +418,10 @@ export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
 		id: "sentinel-ash",
 		name: "Sentinel Ash",
 		description: "Looming Sentinel silhouettes in heavy smoke with magenta scanner beams.",
+		materialTag: "X-Men · Sentinels",
 		accentHex: "#e879f9",
-		previewBg: "linear-gradient(160deg, #1f1024 0%, #09080b 55%, #581c87 100%)",
 		backdropSrc: "/images/frames/sentinel-ash-backdrop.webp",
+		thumbnailPosition: "top",
 		fallbackColors: ["#140c18", "#070709", "#210c26"],
 		topTagline: "X-MEN  ·  SENTINEL PROTOCOL",
 		footerKicker: "MUTANT THREAT DETECTED",
@@ -450,9 +434,10 @@ export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
 		id: "fantastic-horizon",
 		name: "Fantastic Horizon",
 		description: "Retro-futuristic cobalt-blue and silver cosmic plasma key-art atmosphere.",
+		materialTag: "Fantastic · Cobalt",
 		accentHex: "#38bdf8",
-		previewBg: "linear-gradient(160deg, #0c2340 0%, #07101f 55%, #0284c7 100%)",
 		backdropSrc: "/images/frames/fantastic-horizon-backdrop.webp",
+		thumbnailPosition: "top",
 		fallbackColors: ["#071830", "#050b16", "#0b2442"],
 		topTagline: "FIRST FAMILY  ·  COSMIC HORIZON",
 		footerKicker: "TOWARD THE UNKNOWN",
@@ -466,9 +451,10 @@ export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
 		id: "optic-visor",
 		name: "Optic Visor",
 		description: "Ruby-quartz crimson laser beams and heat sparks slashing nocturnal smoke.",
+		materialTag: "Cyclops · Ruby",
 		accentHex: "#ef4444",
-		previewBg: "linear-gradient(160deg, #450a0a 0%, #0a080c 55%, #b91c1c 100%)",
 		backdropSrc: "/images/frames/optic-visor-backdrop.webp",
+		thumbnailPosition: "top",
 		fallbackColors: ["#1c080b", "#08070a", "#2b090c"],
 		topTagline: "CYCLOPS  ·  RUBY-QUARTZ BEAM",
 		footerKicker: "TO ME, MY X-MEN",
@@ -481,9 +467,10 @@ export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
 		id: "mjolnir-storm",
 		name: "Mjolnir Storm",
 		description: "Asgardian thunderclouds with crackling electric-cyan and white lightning.",
+		materialTag: "Thor · Thunder",
 		accentHex: "#38bdf8",
-		previewBg: "linear-gradient(160deg, #082f49 0%, #070b12 55%, #0ea5e9 100%)",
 		backdropSrc: "/images/frames/mjolnir-storm-backdrop.webp",
+		thumbnailPosition: "top",
 		fallbackColors: ["#071626", "#06090f", "#0b2238"],
 		topTagline: "ASGARD  ·  GOD OF THUNDER",
 		footerKicker: "BRING ME DOOM",
@@ -497,9 +484,10 @@ export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
 		id: "ten-rings-aura",
 		name: "Ten Rings Aura",
 		description: "Orbiting mystic rings with molten-gold and azure-cyan energy trails.",
+		materialTag: "Shang-Chi · Rings",
 		accentHex: "#f59e0b",
-		previewBg: "linear-gradient(160deg, #451a03 0%, #070a14 55%, #0284c7 100%)",
 		backdropSrc: "/images/frames/ten-rings-backdrop.webp",
+		thumbnailPosition: "bottom",
 		fallbackColors: ["#171006", "#060912", "#071a2b"],
 		dimAlpha: 0.12,
 		topTagline: "TA LO  ·  LEGEND OF THE TEN RINGS",
@@ -514,9 +502,10 @@ export const DOOMSDAY_FRAMES: readonly FrameDefinition[] = [
 		id: "thunderbolts-noir",
 		name: "Thunderbolts Noir",
 		description: "Tactical gunmetal smoke with stark tungsten-amber and silver spotlights.",
+		materialTag: "Thunderbolts · Noir",
 		accentHex: "#fbbf24",
-		previewBg: "linear-gradient(160deg, #27272a 0%, #09090b 55%, #78350f 100%)",
 		backdropSrc: "/images/frames/thunderbolts-noir-backdrop.webp",
+		thumbnailPosition: "top",
 		fallbackColors: ["#141416", "#070709", "#1c150a"],
 		topTagline: "NEW AVENGERS  ·  COVERT OPS",
 		footerKicker: "CAREFUL WHO YOU ASSEMBLE",

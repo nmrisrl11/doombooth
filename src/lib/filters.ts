@@ -17,35 +17,57 @@ function drawRadialVignette(
 	ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
 }
 
-function applyLatverianEmerald(ctx: CanvasRenderingContext2D, rect: Rect): void {
-	ctx.save();
-	ctx.globalCompositeOperation = "soft-light";
-	const wash = ctx.createLinearGradient(rect.x, rect.y, rect.x, rect.y + rect.height);
-	wash.addColorStop(0, "rgba(34, 197, 94, 0.24)");
-	wash.addColorStop(0.55, "rgba(22, 163, 74, 0.14)");
-	wash.addColorStop(1, "rgba(7, 26, 16, 0.42)");
-	ctx.fillStyle = wash;
-	ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
-
-	ctx.globalCompositeOperation = "source-over";
-	drawRadialVignette(ctx, rect, 0.42, 0.42, "4, 14, 9");
-	ctx.restore();
+interface GradientVignetteConfig {
+	readonly blendMode: GlobalCompositeOperation;
+	readonly diagonal?: boolean;
+	readonly stops: readonly (readonly [number, string])[];
+	readonly vignette: readonly [innerStop: number, outerAlpha: number, tint: string];
 }
 
-function applyBrushedChrome(ctx: CanvasRenderingContext2D, rect: Rect): void {
-	ctx.save();
-	ctx.globalCompositeOperation = "soft-light";
-	const sheen = ctx.createLinearGradient(rect.x, rect.y, rect.x + rect.width, rect.y + rect.height);
-	sheen.addColorStop(0, "rgba(203, 213, 225, 0.22)");
-	sheen.addColorStop(0.5, "rgba(148, 163, 184, 0.08)");
-	sheen.addColorStop(1, "rgba(22, 163, 74, 0.14)");
-	ctx.fillStyle = sheen;
-	ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
+function createGradientVignetteFilter(
+	config: GradientVignetteConfig,
+): (ctx: CanvasRenderingContext2D, rect: Rect) => void {
+	return (ctx, rect) => {
+		ctx.save();
+		ctx.globalCompositeOperation = config.blendMode;
+		const gradient = ctx.createLinearGradient(
+			rect.x,
+			rect.y,
+			config.diagonal ? rect.x + rect.width : rect.x,
+			rect.y + rect.height,
+		);
+		for (const [offset, color] of config.stops) {
+			gradient.addColorStop(offset, color);
+		}
+		ctx.fillStyle = gradient;
+		ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
 
-	ctx.globalCompositeOperation = "source-over";
-	drawRadialVignette(ctx, rect, 0.48, 0.34, "7, 10, 9");
-	ctx.restore();
+		ctx.globalCompositeOperation = "source-over";
+		drawRadialVignette(ctx, rect, config.vignette[0], config.vignette[1], config.vignette[2]);
+		ctx.restore();
+	};
 }
+
+const applyLatverianEmerald = createGradientVignetteFilter({
+	blendMode: "soft-light",
+	stops: [
+		[0, "rgba(34, 197, 94, 0.24)"],
+		[0.55, "rgba(22, 163, 74, 0.14)"],
+		[1, "rgba(7, 26, 16, 0.42)"],
+	],
+	vignette: [0.42, 0.42, "4, 14, 9"],
+});
+
+const applyBrushedChrome = createGradientVignetteFilter({
+	blendMode: "soft-light",
+	diagonal: true,
+	stops: [
+		[0, "rgba(203, 213, 225, 0.22)"],
+		[0.5, "rgba(148, 163, 184, 0.08)"],
+		[1, "rgba(22, 163, 74, 0.14)"],
+	],
+	vignette: [0.48, 0.34, "7, 10, 9"],
+});
 
 function applyIncursionGlitch(ctx: CanvasRenderingContext2D, rect: Rect): void {
 	const x = Math.max(0, Math.floor(rect.x));
@@ -86,19 +108,14 @@ function applyIncursionGlitch(ctx: CanvasRenderingContext2D, rect: Rect): void {
 	ctx.restore();
 }
 
-function applyImaxNoir(ctx: CanvasRenderingContext2D, rect: Rect): void {
-	ctx.save();
-	ctx.globalCompositeOperation = "multiply";
-	const grade = ctx.createLinearGradient(rect.x, rect.y, rect.x, rect.y + rect.height);
-	grade.addColorStop(0, "rgba(240, 244, 248, 0.96)");
-	grade.addColorStop(1, "rgba(205, 214, 210, 0.88)");
-	ctx.fillStyle = grade;
-	ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
-
-	ctx.globalCompositeOperation = "source-over";
-	drawRadialVignette(ctx, rect, 0.36, 0.52, "5, 7, 6");
-	ctx.restore();
-}
+const applyImaxNoir = createGradientVignetteFilter({
+	blendMode: "multiply",
+	stops: [
+		[0, "rgba(240, 244, 248, 0.96)"],
+		[1, "rgba(205, 214, 210, 0.88)"],
+	],
+	vignette: [0.36, 0.52, "5, 7, 6"],
+});
 
 function applyHalftoneInk(ctx: CanvasRenderingContext2D, rect: Rect): void {
 	ctx.save();
@@ -118,55 +135,37 @@ function applyHalftoneInk(ctx: CanvasRenderingContext2D, rect: Rect): void {
 	ctx.restore();
 }
 
-function applyQuantumRealm(ctx: CanvasRenderingContext2D, rect: Rect): void {
-	ctx.save();
-	ctx.globalCompositeOperation = "soft-light";
-	const cosmic = ctx.createLinearGradient(
-		rect.x,
-		rect.y,
-		rect.x + rect.width,
-		rect.y + rect.height,
-	);
-	cosmic.addColorStop(0, "rgba(34, 211, 238, 0.28)");
-	cosmic.addColorStop(0.5, "rgba(99, 102, 241, 0.16)");
-	cosmic.addColorStop(1, "rgba(217, 70, 239, 0.32)");
-	ctx.fillStyle = cosmic;
-	ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
+const applyQuantumRealm = createGradientVignetteFilter({
+	blendMode: "soft-light",
+	diagonal: true,
+	stops: [
+		[0, "rgba(34, 211, 238, 0.28)"],
+		[0.5, "rgba(99, 102, 241, 0.16)"],
+		[1, "rgba(217, 70, 239, 0.32)"],
+	],
+	vignette: [0.38, 0.44, "14, 6, 26"],
+});
 
-	ctx.globalCompositeOperation = "source-over";
-	drawRadialVignette(ctx, rect, 0.38, 0.44, "14, 6, 26");
-	ctx.restore();
-}
+const applyAsgardGold = createGradientVignetteFilter({
+	blendMode: "soft-light",
+	stops: [
+		[0, "rgba(251, 191, 36, 0.28)"],
+		[0.55, "rgba(217, 119, 6, 0.14)"],
+		[1, "rgba(69, 26, 3, 0.38)"],
+	],
+	vignette: [0.42, 0.4, "24, 14, 4"],
+});
 
-function applyAsgardGold(ctx: CanvasRenderingContext2D, rect: Rect): void {
-	ctx.save();
-	ctx.globalCompositeOperation = "soft-light";
-	const warm = ctx.createLinearGradient(rect.x, rect.y, rect.x, rect.y + rect.height);
-	warm.addColorStop(0, "rgba(251, 191, 36, 0.28)");
-	warm.addColorStop(0.55, "rgba(217, 119, 6, 0.14)");
-	warm.addColorStop(1, "rgba(69, 26, 3, 0.38)");
-	ctx.fillStyle = warm;
-	ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
-
-	ctx.globalCompositeOperation = "source-over";
-	drawRadialVignette(ctx, rect, 0.42, 0.4, "24, 14, 4");
-	ctx.restore();
-}
-
-function applyCrimsonHex(ctx: CanvasRenderingContext2D, rect: Rect): void {
-	ctx.save();
-	ctx.globalCompositeOperation = "soft-light";
-	const hex = ctx.createLinearGradient(rect.x, rect.y, rect.x + rect.width, rect.y + rect.height);
-	hex.addColorStop(0, "rgba(239, 68, 68, 0.30)");
-	hex.addColorStop(0.55, "rgba(153, 27, 27, 0.18)");
-	hex.addColorStop(1, "rgba(46, 16, 101, 0.38)");
-	ctx.fillStyle = hex;
-	ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
-
-	ctx.globalCompositeOperation = "source-over";
-	drawRadialVignette(ctx, rect, 0.36, 0.48, "24, 5, 10");
-	ctx.restore();
-}
+const applyCrimsonHex = createGradientVignetteFilter({
+	blendMode: "soft-light",
+	diagonal: true,
+	stops: [
+		[0, "rgba(239, 68, 68, 0.30)"],
+		[0.55, "rgba(153, 27, 27, 0.18)"],
+		[1, "rgba(46, 16, 101, 0.38)"],
+	],
+	vignette: [0.36, 0.48, "24, 5, 10"],
+});
 
 function applySilverAge64(ctx: CanvasRenderingContext2D, rect: Rect): void {
 	ctx.save();
@@ -193,6 +192,8 @@ export const CORE_FILTERS: readonly FilterDefinition[] = [
 		shortLabel: "Emerald",
 		cssFilter: "contrast(1.12) saturate(0.84) brightness(0.96)",
 		swatchGradient: "linear-gradient(135deg, #052e16 0%, #16a34a 60%, #4ade80 100%)",
+		previewOverlayClass:
+			"bg-linear-to-b from-emerald-400/20 via-emerald-600/10 to-emerald-950/45 mix-blend-soft-light",
 		applyToSlot: applyLatverianEmerald,
 	},
 	{
@@ -201,6 +202,8 @@ export const CORE_FILTERS: readonly FilterDefinition[] = [
 		shortLabel: "Chrome",
 		cssFilter: "saturate(0.32) contrast(1.22) brightness(1.03)",
 		swatchGradient: "linear-gradient(135deg, #1e293b 0%, #64748b 50%, #e2e8f0 100%)",
+		previewOverlayClass:
+			"bg-linear-to-br from-slate-200/20 via-slate-400/10 to-emerald-700/15 mix-blend-soft-light",
 		applyToSlot: applyBrushedChrome,
 	},
 	{
@@ -209,6 +212,8 @@ export const CORE_FILTERS: readonly FilterDefinition[] = [
 		shortLabel: "Glitch",
 		cssFilter: "contrast(1.18) saturate(1.18)",
 		swatchGradient: "linear-gradient(135deg, #ef4444 0%, #070a09 48%, #22c55e 100%)",
+		previewOverlayClass:
+			"bg-[repeating-linear-gradient(0deg,rgba(74,222,128,0.12)_0px,rgba(74,222,128,0.12)_1px,transparent_1px,transparent_4px)]",
 		applyToSlot: applyIncursionGlitch,
 	},
 	{
@@ -217,6 +222,8 @@ export const CORE_FILTERS: readonly FilterDefinition[] = [
 		shortLabel: "Noir",
 		cssFilter: "grayscale(1) contrast(1.32) brightness(0.94)",
 		swatchGradient: "linear-gradient(135deg, #090d0c 0%, #1e293b 55%, #64748b 100%)",
+		previewOverlayClass:
+			"bg-[radial-gradient(circle_at_center,transparent_42%,rgba(5,7,6,0.58)_100%)]",
 		applyToSlot: applyImaxNoir,
 	},
 	{
@@ -225,6 +232,8 @@ export const CORE_FILTERS: readonly FilterDefinition[] = [
 		shortLabel: "Comic",
 		cssFilter: "contrast(1.36) saturate(1.28) brightness(1.02)",
 		swatchGradient: "linear-gradient(135deg, #0f172a 0%, #eab308 55%, #ef4444 100%)",
+		previewOverlayClass:
+			"bg-[radial-gradient(rgba(7,10,9,0.28)_1px,transparent_1px)] bg-size-[6px_6px]",
 		applyToSlot: applyHalftoneInk,
 	},
 	{
@@ -233,6 +242,8 @@ export const CORE_FILTERS: readonly FilterDefinition[] = [
 		shortLabel: "Quantum",
 		cssFilter: "contrast(1.16) saturate(1.22) hue-rotate(-10deg)",
 		swatchGradient: "linear-gradient(135deg, #0891b2 0%, #4f46e5 52%, #c026d3 100%)",
+		previewOverlayClass:
+			"bg-linear-to-br from-cyan-400/25 via-indigo-500/15 to-fuchsia-500/30 mix-blend-soft-light",
 		applyToSlot: applyQuantumRealm,
 	},
 	{
@@ -241,6 +252,8 @@ export const CORE_FILTERS: readonly FilterDefinition[] = [
 		shortLabel: "Asgard",
 		cssFilter: "contrast(1.14) saturate(1.12) sepia(0.24) brightness(1.02)",
 		swatchGradient: "linear-gradient(135deg, #451a03 0%, #d97706 55%, #fde68a 100%)",
+		previewOverlayClass:
+			"bg-linear-to-b from-amber-300/25 via-amber-600/15 to-amber-950/35 mix-blend-soft-light",
 		applyToSlot: applyAsgardGold,
 	},
 	{
@@ -249,6 +262,8 @@ export const CORE_FILTERS: readonly FilterDefinition[] = [
 		shortLabel: "Hex",
 		cssFilter: "contrast(1.22) saturate(1.15) brightness(0.94)",
 		swatchGradient: "linear-gradient(135deg, #450a0a 0%, #dc2626 52%, #581c87 100%)",
+		previewOverlayClass:
+			"bg-linear-to-br from-red-500/30 via-red-800/15 to-purple-950/40 mix-blend-soft-light",
 		applyToSlot: applyCrimsonHex,
 	},
 	{
@@ -257,6 +272,7 @@ export const CORE_FILTERS: readonly FilterDefinition[] = [
 		shortLabel: "Silver '64",
 		cssFilter: "sepia(0.38) contrast(1.08) saturate(0.76) brightness(1.03)",
 		swatchGradient: "linear-gradient(135deg, #292524 0%, #a8a29e 55%, #fef3c7 100%)",
+		previewOverlayClass: "bg-amber-100/15 mix-blend-multiply",
 		applyToSlot: applySilverAge64,
 	},
 ];

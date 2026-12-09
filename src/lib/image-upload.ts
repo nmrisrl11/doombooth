@@ -1,11 +1,5 @@
+import { createUniqueId } from "@/lib/utils";
 import type { CapturedPhoto } from "@/themes/types";
-
-function createUploadId(): string {
-	if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-		return crypto.randomUUID();
-	}
-	return `upl-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-}
 
 function decodeImageFile(file: File): Promise<CapturedPhoto | null> {
 	return new Promise((resolve) => {
@@ -15,7 +9,7 @@ function decodeImageFile(file: File): Promise<CapturedPhoto | null> {
 
 		img.onload = () => {
 			resolve({
-				id: createUploadId(),
+				id: createUniqueId("upl"),
 				src: objectUrl,
 				width: img.naturalWidth || 1080,
 				height: img.naturalHeight || 1080,
