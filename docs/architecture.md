@@ -60,16 +60,19 @@ doombooth/
 │   ├── components/
 │   │   ├── ui/                 # shadcn/ui primitives (Button, Tabs, Slider, Dialog, etc.)
 │   │   ├── landing/            # Theatrical Hero, adaptive strip preview, full-dvh Formats section
-│   │   ├── capture/            # Live camera viewfinder, countdown, flash, slot strip, upload picker
-│   │   ├── studio/             # Interactive canvas stage, sticker overlay, frame/filter/sticker drawers
+│   │   ├── capture/            # CaptureView orchestrator, CameraStage, UploadDropzone, LayoutSelector, SlotStrip
+│   │   ├── studio/             # StudioView, StickerOverlay, StudioToolDock + panels/, ExportPreviewDialog
 │   │   └── layout/             # Minimal top bar, step indicator, privacy/fan-made footer
 │   ├── config/
 │   │   └── app.ts              # App flags (DEFAULT_ENTRY_STEP), export filenames, limits
 │   ├── hooks/
-│   │   ├── use-camera.ts       # getUserMedia lifecycle, facingMode, mirror, frame snapshot
-│   │   └── use-share.ts        # PNG download + mobile navigator.share fallback
+│   │   ├── use-camera.ts           # getUserMedia lifecycle, facingMode, mirror, frame snapshot
+│   │   ├── use-capture-sequence.ts # Countdown timer, shutter flash, Manual/Auto slot sequencing
+│   │   └── use-share.ts            # PNG download + mobile navigator.share fallback
 │   ├── lib/
-│   │   ├── utils.ts            # cn() helper
+│   │   ├── utils.ts            # cn() and createUniqueId() helpers
+│   │   ├── canvas-utils.ts     # Shared traceRoundedRect() and loadDecodedImage() Canvas 2D helpers
+│   │   ├── image-upload.ts     # Client-side File -> CapturedPhoto decoder with Object URL cleanup
 │   │   ├── layouts.ts          # Pixel geometry for 4-Cut, 9:16, 4:5, 2×2 (slot rects + safe zones)
 │   │   ├── filters.ts          # CSS preview filter strings + Canvas 2D pixel/filter pipelines
 │   │   ├── renderer.ts         # Deterministic high-res HTML5 <canvas> compositor (photos + frame + stickers + stamp)
