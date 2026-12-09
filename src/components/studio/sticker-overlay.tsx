@@ -1,5 +1,6 @@
 import { FlipHorizontal2Icon, RotateCwIcon, Trash2Icon } from "lucide-react";
 import { memo, useCallback, useMemo, useRef } from "react";
+import { STICKER_BOUNDS } from "@/config/app";
 import { clamp } from "@/lib/layouts";
 import { svgToDataUrl } from "@/lib/svg-loader";
 import { cn } from "@/lib/utils";
@@ -109,8 +110,8 @@ const StickerNode = memo(function StickerNode({
 		// Write directly to DOM style during track phase for 1:1 60/120fps tracking.
 		const dx = (event.clientX - session.startClientX) / session.stageWidth;
 		const dy = (event.clientY - session.startClientY) / session.stageHeight;
-		const nextX = clamp(session.startX + dx, 0.02, 0.98);
-		const nextY = clamp(session.startY + dy, 0.02, 0.98);
+		const nextX = clamp(session.startX + dx, STICKER_BOUNDS.minPos, STICKER_BOUNDS.maxPos);
+		const nextY = clamp(session.startY + dy, STICKER_BOUNDS.minPos, STICKER_BOUNDS.maxPos);
 
 		session.latestX = nextX;
 		session.latestY = nextY;
@@ -171,7 +172,11 @@ const StickerNode = memo(function StickerNode({
 		const distance = Math.max(12, Math.hypot(dx, dy));
 		const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
 
-		const nextScale = clamp(session.startScale * (distance / session.startDistance), 0.06, 0.9);
+		const nextScale = clamp(
+			session.startScale * (distance / session.startDistance),
+			STICKER_BOUNDS.minScale,
+			STICKER_BOUNDS.maxScale,
+		);
 		const nextRotation = session.startRotation + (angleDeg - session.startAngleDeg);
 
 		session.latestScale = nextScale;
