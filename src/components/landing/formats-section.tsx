@@ -3,6 +3,7 @@ import { memo } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { LAYOUT_PRESETS } from "@/lib/layouts";
+import { svgToDataUrl } from "@/lib/svg-loader";
 import { DOOMSDAY_THEME } from "@/themes/doomsday";
 import type { LayoutId } from "@/themes/types";
 
@@ -15,7 +16,15 @@ const USE_CASE_LABEL: Readonly<Record<LayoutId, string>> = {
 	"story-9-16": "IG Stories · TikTok · Reels",
 	"poster-4-5": "Instagram Feed Poster",
 	"grid-2-2": "Square Collage · X",
+	"suit-4-5": "Armored Cloak Standee",
 };
+
+const SUIT_MOCKUP_URL = DOOMSDAY_THEME.suitTemplate
+	? (DOOMSDAY_THEME.suitTemplate.imageSrc ?? svgToDataUrl(DOOMSDAY_THEME.suitTemplate.svg))
+	: null;
+
+const STANDARD_FORMATS = LAYOUT_PRESETS.filter((preset) => preset.id !== "suit-4-5");
+const SUIT_UP_FORMAT = LAYOUT_PRESETS.find((preset) => preset.id === "suit-4-5");
 
 interface MockupTileSpec {
 	readonly positionClass: string;
@@ -107,6 +116,36 @@ function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 		);
 	}
 
+	if (layoutId === "suit-4-5") {
+		return (
+			<div className="relative flex h-50 w-40 flex-col overflow-hidden rounded-lg border border-primary/45 bg-[#050807] shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1.5 group-hover:rotate-1">
+				<div className="relative size-full overflow-hidden">
+					<img
+						src="/images/sample-portrait.webp"
+						alt=""
+						draggable={false}
+						loading="lazy"
+						className="pointer-events-none absolute top-[9%] left-1/2 h-[44%] w-[52%] -translate-x-1/2 object-cover object-top select-none"
+					/>
+					{SUIT_MOCKUP_URL ? (
+						<img
+							src={SUIT_MOCKUP_URL}
+							alt=""
+							draggable={false}
+							loading="lazy"
+							className="pointer-events-none absolute inset-0 size-full object-cover select-none"
+						/>
+					) : null}
+					<div className="pointer-events-none absolute inset-x-0 bottom-2 text-center">
+						<p className="font-mono text-[6px] tracking-wider text-accent-silver/60">
+							DOOMBOOTH · doombooth.vercel.app
+						</p>
+					</div>
+				</div>
+			</div>
+		);
+	}
+
 	return (
 		<div className="flex h-44 w-44 flex-col overflow-hidden rounded-lg border border-accent-silver/35 bg-[#070a09] p-2 shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1.5 group-hover:rotate-1">
 			<div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-1">
@@ -183,51 +222,117 @@ export const FormatsSection = memo(function FormatsSection({
 					</span>
 				</div>
 
-				<div className="booth-formats-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-					{LAYOUT_PRESETS.map((preset) => (
+				<div className="booth-formats-grid flex flex-col gap-5">
+					<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+						{STANDARD_FORMATS.map((preset) => (
+							<button
+								key={preset.id}
+								type="button"
+								onClick={() => onSelectFormat(preset.id)}
+								className="booth-format-card group text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98]"
+							>
+								{/* Concentric radius: outer rounded-2xl (16px) with p-2 (8px) -> inner rounded-xl (12px) */}
+								<Card className="flex h-full flex-col gap-0 rounded-2xl border border-white/16 bg-[#1a221f] p-2 shadow-[0_14px_34px_rgba(0,0,0,0.55),4px_4px_0_rgba(0,0,0,0.45)] ring-0 transition-[border-color,box-shadow] duration-200 group-hover:border-white/28 group-hover:shadow-[0_20px_44px_rgba(0,0,0,0.75)]">
+									{/* Flush concentric visual mockup stage */}
+									<div className="relative flex h-64 items-center justify-center overflow-hidden rounded-xl border border-white/8 bg-background/90 p-4">
+										<div
+											aria-hidden="true"
+											className="booth-comic-halftone pointer-events-none absolute inset-0 opacity-45"
+										/>
+										<div className="relative z-10">
+											<FormatVisualMockup layoutId={preset.id} />
+										</div>
+									</div>
+
+									{/* Clean card metadata footer */}
+									<div className="flex flex-1 flex-col gap-1.5 px-2.5 pt-3.5 pb-2">
+										<div className="flex items-center justify-between gap-2">
+											<Badge variant="secondary" className="font-mono text-[10px]">
+												{preset.slotCount === 1 ? "1 SHOT" : `${preset.slotCount} SHOTS`}
+											</Badge>
+											<ArrowUpRightIcon
+												aria-hidden="true"
+												className="size-4 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-glow"
+											/>
+										</div>
+										<h3 className="mt-1 font-display text-2xl font-bold tracking-wide text-foreground uppercase">
+											{preset.name}
+										</h3>
+										<div className="flex items-center justify-between text-xs text-muted-foreground">
+											<span>{USE_CASE_LABEL[preset.id]}</span>
+											<span className="font-mono text-[11px] text-accent-silver">
+												{preset.width}×{preset.height}
+											</span>
+										</div>
+									</div>
+								</Card>
+							</button>
+						))}
+					</div>
+
+					{/* Full-width featured Suit Up spotlight card */}
+					{SUIT_UP_FORMAT ? (
 						<button
-							key={preset.id}
 							type="button"
-							onClick={() => onSelectFormat(preset.id)}
-							className="booth-format-card group text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98]"
+							onClick={() => onSelectFormat(SUIT_UP_FORMAT.id)}
+							className="booth-format-card group w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98]"
 						>
-							{/* Concentric radius: outer rounded-2xl (16px) with p-2 (8px) -> inner rounded-xl (12px) */}
-							<Card className="flex h-full flex-col gap-0 rounded-2xl border border-white/16 bg-[#1a221f] p-2 shadow-[0_14px_34px_rgba(0,0,0,0.55),4px_4px_0_rgba(0,0,0,0.45)] ring-0 transition-[border-color,box-shadow] duration-200 group-hover:border-white/28 group-hover:shadow-[0_20px_44px_rgba(0,0,0,0.75)]">
-								{/* Flush concentric visual mockup stage */}
-								<div className="relative flex h-64 items-center justify-center overflow-hidden rounded-xl border border-white/8 bg-background/90 p-4">
+							<Card className="flex flex-col gap-0 rounded-2xl border border-white/16 bg-[#1a221f] p-2 shadow-[0_14px_34px_rgba(0,0,0,0.55),4px_4px_0_rgba(0,0,0,0.45)] ring-0 transition-[border-color,box-shadow] duration-200 group-hover:border-white/28 group-hover:shadow-[0_20px_44px_rgba(0,0,0,0.75)] sm:flex-row sm:items-stretch">
+								<div className="relative flex h-56 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/8 bg-background/90 p-4 sm:h-auto sm:w-64 lg:w-72">
 									<div
 										aria-hidden="true"
 										className="booth-comic-halftone pointer-events-none absolute inset-0 opacity-45"
 									/>
+									<div
+										aria-hidden="true"
+										className="pointer-events-none absolute inset-0 bg-radial from-primary/14 via-transparent to-transparent"
+									/>
 									<div className="relative z-10">
-										<FormatVisualMockup layoutId={preset.id} />
+										<FormatVisualMockup layoutId={SUIT_UP_FORMAT.id} />
 									</div>
 								</div>
 
-								{/* Clean card metadata footer */}
-								<div className="flex flex-1 flex-col gap-1.5 px-2.5 pt-3.5 pb-2">
-									<div className="flex items-center justify-between gap-2">
-										<Badge variant="secondary" className="font-mono text-[10px]">
-											{preset.slotCount === 1 ? "1 SHOT" : `${preset.slotCount} SHOTS`}
-										</Badge>
-										<ArrowUpRightIcon
-											aria-hidden="true"
-											className="size-4 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-glow"
-										/>
+								<div className="flex flex-1 flex-col justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5">
+									<div className="flex flex-col gap-2">
+										<div className="flex flex-wrap items-center justify-between gap-2">
+											<div className="flex items-center gap-2">
+												<Badge variant="secondary" className="font-mono text-[10px]">
+													1 SHOT
+												</Badge>
+												<span className="font-mono text-[11px] tracking-wider text-accent-glow uppercase">
+													Special Mode
+												</span>
+											</div>
+											<span className="font-mono text-xs text-accent-silver">
+												{SUIT_UP_FORMAT.width}×{SUIT_UP_FORMAT.height} px · 4:5
+											</span>
+										</div>
+
+										<h3 className="mt-1 font-display text-3xl font-bold tracking-wide text-foreground uppercase sm:text-4xl">
+											{SUIT_UP_FORMAT.name}
+										</h3>
+										<p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+											Step directly into the armored cloak — snap or upload your photo, align your
+											face inside the hood, and export a full-resolution portrait instantly.
+										</p>
 									</div>
-									<h3 className="mt-1 font-display text-2xl font-bold tracking-wide text-foreground uppercase">
-										{preset.name}
-									</h3>
-									<div className="flex items-center justify-between text-xs text-muted-foreground">
-										<span>{USE_CASE_LABEL[preset.id]}</span>
-										<span className="font-mono text-[11px] text-accent-silver">
-											{preset.width}×{preset.height}
+
+									<div className="flex items-center justify-between border-t border-white/8 pt-3.5 text-xs">
+										<span className="font-mono text-muted-foreground">
+											{USE_CASE_LABEL[SUIT_UP_FORMAT.id]}
+										</span>
+										<span className="inline-flex items-center gap-1.5 font-medium text-foreground transition-colors group-hover:text-accent-glow">
+											Try Suit Up
+											<ArrowUpRightIcon
+												aria-hidden="true"
+												className="size-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+											/>
 										</span>
 									</div>
 								</div>
 							</Card>
 						</button>
-					))}
+					) : null}
 				</div>
 			</div>
 		</section>

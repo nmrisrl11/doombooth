@@ -46,6 +46,18 @@ function FormatGlyph({ layoutId }: { readonly layoutId: LayoutId }) {
 		);
 	}
 
+	if (layoutId === "suit-4-5") {
+		return (
+			<span
+				aria-hidden="true"
+				className="relative flex h-4.5 w-3.5 shrink-0 flex-col items-center justify-end overflow-hidden rounded-[2px] border border-current p-[1.5px]"
+			>
+				<span className="mb-[1.5px] h-1.5 w-1.5 rounded-full border border-current" />
+				<span className="h-1.5 w-full rounded-t-[2px] bg-current/45" />
+			</span>
+		);
+	}
+
 	return (
 		<span
 			aria-hidden="true"
@@ -76,7 +88,7 @@ export const LayoutSelector = memo(function LayoutSelector({
 					onChange(nextValue as LayoutId);
 				}
 			}}
-			className="grid w-full grid-cols-4 sm:w-fit"
+			className="grid w-full grid-cols-3 sm:w-fit sm:grid-cols-5"
 		>
 			{LAYOUT_PRESETS.map((preset) => (
 				<ToggleGroupItem

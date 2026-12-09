@@ -307,6 +307,7 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 					{/* Concentric inner viewport: flex-1 stretches smoothly to match Film Roll height */}
 					{mode === "camera" ? (
 						<CameraStage
+							layoutId={layoutId}
 							camera={camera}
 							slotCount={preset.slotCount}
 							filledCount={filledCount}
