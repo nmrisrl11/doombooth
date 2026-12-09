@@ -22,7 +22,7 @@ _DOOMBOOTH_ (`/ˈduːm.buːθ/`) pairs opening-weekend **Doomsday** hype with th
 
 ## Use DOOMBOOTH
 
-1. **Choose your entry mode:** Start from the landing showcase and select **Open Camera**, **Upload Photo**, or pick any format card directly.
+1. **Choose your entry mode:** Start from the landing showcase and select **Open Booth**, **Upload Photo**, or pick any format card directly.
 2. **Capture or upload photos:** Pick your layout (`4-Cut`, `9:16`, `4:5`, or `2×2`). In **Live Camera** mode, set your timer (`Off`, `3s`, `5s`), toggle mirror or camera lens, and choose **Manual** (single-shot auto-advance) or **Auto** (sequential multi-slot capture). In **Upload Photo** mode, drop or browse 1–4 images from your device.
 3. **Customize in Studio:** Open **Continue to Studio** once all slots are filled.
    - **Frames:** Choose from 16 theatrical and comic-splash artwork frames.

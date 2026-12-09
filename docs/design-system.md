@@ -59,9 +59,9 @@ All exports render at high resolution on an offscreen HTML5 `<canvas>` (device-i
 
 ### UI Motifs
 
-- **Corner HUD Ticks:** Subtle `8px` silver/emerald L-brackets around the live camera viewfinder.
-- **Stage Glow:** Soft emerald radial gradient (`rgba(34, 197, 94, 0.14)`) behind the active canvas stage.
+- **Stage Glow:** Soft emerald radial gradient (`rgba(34, 197, 94, 0.14)`) behind active showcase stages.
 - **Tactile Shutter:** Outer Forged Silver ring (`3px`) + inner Latverian Emerald core with clean press feedback.
+- **Dot-Matrix & Halftone Surfaces:** Subtle radial dot-matrix texture inside sticker cards, upload dropzone, and interactive playgrounds.
 
 ### Built-In Color Filters (Canvas-Rendered)
 
@@ -70,6 +70,11 @@ All exports render at high resolution on an offscreen HTML5 `<canvas>` (device-i
 3. **Brushed Chrome** — High-contrast monochrome with subtle cool steel/emerald split-tone.
 4. **Incursion Glitch** — Subtle RGB chromatic aberration + scanline/grain texture.
 5. **IMAX Noir** — Punchy cinematic contrast, warm-dark shadows, subtle vignette.
+6. **Halftone Ink** — Crisp comic-book contrast with Ben-Day halftone texture.
+7. **Quantum Realm** — Luminous cyan/magenta cosmic tint and elevated highlights.
+8. **Asgard Gold** — Warm burnished-gold theatrical grade.
+9. **Crimson Hex** — Deep scarlet-violet chaos-magic color shift.
+10. **Silver Age '64** — Vintage printed comic-paper warmth and subtle grain.
 
 ---
 

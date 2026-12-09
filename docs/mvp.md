@@ -6,7 +6,7 @@
 
 ## 1. Core User Flow
 
-1. **Land & Choose Mode:** User opens DOOMBOOTH and sees the live preview stage with immediate options to **Open Camera** or **Upload Photo** (no login, no onboarding wall).
+1. **Land & Choose Mode:** User opens DOOMBOOTH and sees the live preview stage with immediate options to **Open Booth** or **Upload Photo** (no login, no onboarding wall).
 2. **Pick Format:** Switch between **4-Cut Strip**, **Story / TikTok (`9:16`)**, or **Poster (`4:5`)**.
 3. **Capture or Upload:**
    - **Camera mode:** Front/back camera toggle, mirror flip toggle, selectable countdown timer (`Off`, `3s`, `5s`), and auto-sequence capture for 4-Cut Strips (4 shots with countdown + visual flash).

@@ -55,14 +55,15 @@ doombooth/
 │   └── implementation-plan.md
 ├── public/
 │   ├── favicon.svg
-│   └── og-image.jpg
+│   ├── icons/                  # Multi-size PNG & maskable PWA icons
+│   └── images/                 # Hero backdrop, sample portrait, 16 frame backdrops, die-cut stickers
 ├── src/
 │   ├── components/
-│   │   ├── ui/                 # shadcn/ui primitives (Button, Tabs, Slider, Dialog, etc.)
+│   │   ├── ui/                 # shadcn/ui primitives (Button, Card, Dialog, Tabs, ToggleGroup, Tooltip, etc.)
 │   │   ├── landing/            # Theatrical Hero, interactive 2x2 showcase, comic Formats, draggable Stickers playground
 │   │   ├── capture/            # CaptureView orchestrator, CameraStage, UploadDropzone, LayoutSelector, SlotStrip
 │   │   ├── studio/             # StudioView, StickerOverlay, StudioToolDock + panels/, ExportPreviewDialog
-│   │   └── layout/             # Minimal top bar, step indicator, privacy/fan-made footer
+│   │   └── layout/             # Docked-to-floating header, compact footer, PrivacyDialog, geometry-matched ViewFallback
 │   ├── config/
 │   │   └── app.ts              # App flags (DEFAULT_ENTRY_STEP), export filenames, limits
 │   ├── hooks/
@@ -70,7 +71,7 @@ doombooth/
 │   │   ├── use-capture-sequence.ts # Countdown timer, shutter flash, Manual/Auto slot sequencing
 │   │   └── use-share.ts            # PNG download + mobile navigator.share fallback
 │   ├── lib/
-│   │   ├── utils.ts            # cn() and createUniqueId() helpers
+│   │   ├── utils.ts            # cn(), createUniqueId(), and reduced-motion-aware scroll helpers
 │   │   ├── canvas-utils.ts     # Shared traceRoundedRect() and loadDecodedImage() Canvas 2D helpers
 │   │   ├── image-upload.ts     # Client-side File -> CapturedPhoto decoder with Object URL cleanup
 │   │   ├── layouts.ts          # Pixel geometry for 4-Cut, 9:16, 4:5, 2×2 (slot rects + safe zones)
