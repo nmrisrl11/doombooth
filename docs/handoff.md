@@ -29,8 +29,9 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
   - Mobile-native CSS baseline + `scroll-behavior: smooth` + emerald `::selection` in `src/styles/base.css` and `src/styles/booth.css`.
 - **Redesigned Landing Page, Navbar & Footer (Approved & Verified):**
   - Optimized WebP artwork in `public/images/` (`hero-backdrop.webp`, `sample-portrait.webp`).
-  - `src/components/layout/booth-header.tsx` (synced `Open Camera` CTA across desktop navbar, mobile `Sheet`, Hero, and Footer; responsive slash-separated `01 CAPTURE / 02 STUDIO` stepper that adapts cleanly down to `320px`), `privacy-dialog.tsx`, and `booth-footer.tsx`.
-  - `src/components/landing/` (`landing-page.tsx`, `hero-section.tsx`, adaptive `sample-strip-preview.tsx`, full-`min-h-dvh` `formats-section.tsx`).
+  - `src/components/layout/booth-header.tsx` (docked transparent top bar on Hero morphing smoothly into a centered frosted floating capsule on scroll, inspired by `nmrisrl-v4`/`threadfx`, with compact mobile dropdown and `01 CAPTURE / 02 STUDIO` stepper inside Booth steps), `privacy-dialog.tsx`, and `booth-footer.tsx` (compact 2-row colophon with Back-to-Top button).
+  - `src/components/landing/` (`landing-page.tsx`, full-bleed `hero-section.tsx` with bottom scroll cue, interactive 2×2 Grid `sample-strip-preview.tsx` with manual frame switching, shutter flash & orbiting die-cut Relic stickers, and `formats-section.tsx` with layered comic atmosphere, elevated `#1a221f` cards, and pure-CSS `:has()` sibling hover dimming).
+  - Plain low-opacity dark backdrops (zero `backdrop-blur`) across `dialog.tsx`, `sheet.tsx`, and mobile menu overlays.
   - Instant top-of-page scroll reset + stale hash cleanup on `step` transitions in `src/App.tsx`.
 - **Redesigned Step 1 Capture & Upload (Approved & Verified):**
   - `src/components/capture/layout-selector.tsx`: `ToggleGroup` with proportional wireframe format glyphs (`4-Cut`, `9:16`, `4:5`, `2×2`) inside a unified full-width Format bar with live canvas dimensions.
