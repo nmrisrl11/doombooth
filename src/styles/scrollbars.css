@@ -1,6 +1,6 @@
 @layer base {
 	@media screen and (pointer: fine) and (forced-colors: none) {
-		:where(html, .subtle-scrollbar) {
+		html {
 			--scrollbar-thumb: color-mix(in oklab, var(--muted-foreground) 72%, var(--background));
 			--scrollbar-track: transparent;
 			--scrollbar-size: 0.625rem;
