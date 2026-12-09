@@ -76,6 +76,7 @@ export interface ThemePalette {
 export interface FrameDrawContext {
 	readonly ctx: CanvasRenderingContext2D;
 	readonly layout: LayoutPreset;
+	readonly titleText: string;
 	readonly stampText: string;
 	readonly watermark: string;
 	readonly palette: ThemePalette;
@@ -140,6 +141,7 @@ export interface ThemePack {
 	readonly watermark: string;
 	readonly defaultFrameId: string;
 	readonly defaultFilterId: string;
+	readonly defaultTitleText: string;
 	readonly defaultStampText: string;
 	readonly palette: ThemePalette;
 	readonly frames: readonly FrameDefinition[];

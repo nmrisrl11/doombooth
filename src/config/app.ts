@@ -12,6 +12,7 @@ export const APP_CONFIG = {
 	disclaimer:
 		"Unofficial fan-made photobooth inspired by Doomsday. Not affiliated with or endorsed by Marvel Studios or Disney.",
 	maxStickers: 24,
+	maxTitleLength: 28,
 	maxStampLength: 48,
 } as const;
 

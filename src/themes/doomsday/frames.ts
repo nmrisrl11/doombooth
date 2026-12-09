@@ -4,7 +4,36 @@ import type { FrameDefinition, FrameDrawContext } from "@/themes/types";
 
 const FONT_DISPLAY = '"Oswald Variable", "Oswald", sans-serif';
 const FONT_REGAL = '"Cinzel Variable", "Cinzel", serif';
+const FONT_SANS = '"Plus Jakarta Sans Variable", "Plus Jakarta Sans", sans-serif';
 const FONT_MONO = '"JetBrains Mono Variable", "JetBrains Mono", monospace';
+
+/**
+ * Renders a discreet, smart low-opacity DOOMBOOTH site credit centered
+ * inside the dedicated bottom margin strictly below `layout.footerRect`.
+ */
+function drawBottomWatermark(
+	ctx: CanvasRenderingContext2D,
+	layout: FrameDrawContext["layout"],
+	watermark: string,
+): void {
+	if (!watermark) return;
+	const { footerRect } = layout;
+	const footerBottom = footerRect.y + footerRect.height;
+	const bottomMargin = layout.height - footerBottom;
+	const watermarkY = footerBottom + Math.max(12, bottomMargin * 0.52);
+	const isStrip = layout.id === "strip-4";
+
+	ctx.save();
+	ctx.textAlign = "center";
+	ctx.textBaseline = "middle";
+	ctx.shadowColor = "rgba(0, 0, 0, 0.75)";
+	ctx.shadowBlur = 4;
+	ctx.shadowOffsetY = 1;
+	ctx.fillStyle = "rgba(226, 232, 240, 0.38)";
+	ctx.font = `500 ${isStrip ? 11 : 15}px ${FONT_SANS}`;
+	ctx.fillText(watermark, layout.width / 2, watermarkY, footerRect.width - 16);
+	ctx.restore();
+}
 
 function drawCoverBackdrop(
 	context: FrameDrawContext,
@@ -64,7 +93,7 @@ function drawCinematicPosterOverlay(
 		readonly fallbackStamp: string;
 	},
 ): void {
-	const { ctx, layout, stampText, watermark } = context;
+	const { ctx, layout, titleText, stampText, watermark } = context;
 	const { footerRect } = layout;
 	const cx = layout.width / 2;
 	const isStrip = layout.id === "strip-4";
@@ -109,10 +138,13 @@ function drawCinematicPosterOverlay(
 	ctx.fillStyle = footerScrim;
 	ctx.fillRect(0, scrimTop, layout.width, layout.height - scrimTop);
 
-	// 4. High-contrast footer typography with subtle dark shadow
-	const titleSize = isStrip ? 30 : Math.round(footerRect.height * 0.27);
-	const stampSize = isStrip ? 12 : Math.max(14, Math.round(footerRect.height * 0.12));
-	const effectiveStamp = (stampText || options.fallbackStamp).toUpperCase();
+	// 4. High-contrast editable footer typography + subtle bottom-edge site watermark
+	const titleSize = isStrip ? 28 : Math.round(footerRect.height * 0.25);
+	const stampSize = isStrip ? 11 : Math.max(13, Math.round(footerRect.height * 0.11));
+	const effectiveTitle = titleText.toUpperCase();
+	const effectiveStamp = stampText.toUpperCase();
+	const hasKicker = Boolean(options.footerKicker && footerRect.height >= 150 && effectiveTitle);
+	const maxTextWidth = Math.max(160, footerRect.width - 24);
 
 	ctx.shadowColor = "rgba(0, 0, 0, 0.9)";
 	ctx.shadowBlur = 10;
@@ -120,31 +152,40 @@ function drawCinematicPosterOverlay(
 	ctx.textAlign = "center";
 	ctx.textBaseline = "middle";
 
-	if (options.footerKicker && footerRect.height >= 150) {
-		ctx.fillStyle = "rgba(241, 245, 249, 0.9)";
+	if (hasKicker && options.footerKicker) {
+		ctx.fillStyle = "rgba(241, 245, 249, 0.88)";
 		ctx.font = `600 ${isStrip ? 10 : 12}px ${FONT_MONO}`;
-		ctx.fillText(options.footerKicker, cx, footerRect.y + footerRect.height * 0.16);
+		ctx.fillText(options.footerKicker, cx, footerRect.y + footerRect.height * 0.14, maxTextWidth);
 	}
 
-	ctx.fillStyle = options.titleColor;
-	ctx.font = `800 ${titleSize}px ${options.titleFont}`;
-	const titleY =
-		options.footerKicker && footerRect.height >= 150
-			? footerRect.y + footerRect.height * 0.46
-			: footerRect.y + footerRect.height * 0.38;
-	ctx.fillText(watermark, cx, titleY);
+	if (effectiveTitle) {
+		ctx.fillStyle = options.titleColor;
+		ctx.font = `800 ${titleSize}px ${options.titleFont}`;
+		const titleY = hasKicker
+			? footerRect.y + footerRect.height * 0.4
+			: footerRect.y + footerRect.height * (effectiveStamp ? 0.34 : 0.46);
+		ctx.fillText(effectiveTitle, cx, titleY, maxTextWidth);
+	}
 
-	const barY =
-		options.footerKicker && footerRect.height >= 150
-			? footerRect.y + footerRect.height * 0.65
-			: footerRect.y + footerRect.height * 0.6;
-	ctx.fillStyle = options.accentColor;
-	ctx.fillRect(cx - 34, barY, 68, 2.5);
+	if (effectiveTitle && effectiveStamp) {
+		const barY = hasKicker
+			? footerRect.y + footerRect.height * 0.56
+			: footerRect.y + footerRect.height * 0.52;
+		ctx.fillStyle = options.accentColor;
+		ctx.fillRect(cx - 32, barY, 64, 2.5);
+	}
 
-	ctx.fillStyle = options.stampColor;
-	ctx.font = `600 ${stampSize}px ${FONT_MONO}`;
-	ctx.fillText(effectiveStamp, cx, footerRect.y + footerRect.height * 0.82);
+	if (effectiveStamp) {
+		ctx.fillStyle = options.stampColor;
+		ctx.font = `600 ${stampSize}px ${FONT_MONO}`;
+		const stampY = effectiveTitle
+			? footerRect.y + footerRect.height * 0.78
+			: footerRect.y + footerRect.height * 0.5;
+		ctx.fillText(effectiveStamp, cx, stampY, maxTextWidth);
+	}
+
 	ctx.restore();
+	drawBottomWatermark(ctx, layout, watermark);
 }
 
 function createCinematicFrame(config: {
@@ -208,7 +249,7 @@ function drawComicSplashBackground(context: FrameDrawContext): void {
 }
 
 function drawComicSplashOverlay(context: FrameDrawContext): void {
-	const { ctx, layout, stampText, watermark } = context;
+	const { ctx, layout, titleText, stampText, watermark } = context;
 	const isStrip = layout.id === "strip-4";
 	const { footerRect } = layout;
 	const cx = footerRect.x + footerRect.width / 2;
@@ -220,43 +261,59 @@ function drawComicSplashOverlay(context: FrameDrawContext): void {
 		ctx.strokeRect(slot.x, slot.y, slot.width, slot.height);
 	}
 
-	const barX = footerRect.x;
-	const barY = footerRect.y + 8;
-	const barW = footerRect.width;
-	const barH = footerRect.height - 16;
+	const effectiveTitle = titleText.toUpperCase();
+	const effectiveStamp = stampText.toUpperCase();
 
-	ctx.fillStyle = "#090b0a";
-	ctx.fillRect(barX + 5, barY + 5, barW, barH);
-	ctx.fillStyle = "#0f1412";
-	ctx.fillRect(barX, barY, barW, barH);
-	ctx.strokeStyle = "#090b0a";
-	ctx.lineWidth = 4;
-	ctx.strokeRect(barX, barY, barW, barH);
-
-	ctx.textAlign = "center";
-	ctx.textBaseline = "middle";
-	const titleSize = isStrip ? 30 : Math.round(barH * 0.34);
-	ctx.fillStyle = "#f8fafc";
-	ctx.font = `800 ${titleSize}px ${FONT_DISPLAY}`;
-	ctx.fillText(watermark, cx, stampText ? barY + barH * 0.36 : barY + barH * 0.52);
-
-	if (stampText) {
-		const label = stampText.toUpperCase();
-		const pillW = Math.min(barW - 44, Math.max(200, label.length * (isStrip ? 11 : 13) + 32));
-		const pillH = isStrip ? 26 : 32;
-		const px = cx - pillW / 2;
-		const py = barY + barH * 0.62;
-		ctx.fillStyle = "#facc15";
-		ctx.fillRect(px, py, pillW, pillH);
-		ctx.strokeStyle = "#090b0a";
-		ctx.lineWidth = 2.5;
-		ctx.strokeRect(px, py, pillW, pillH);
+	if (effectiveTitle || effectiveStamp) {
+		const barX = footerRect.x;
+		const barY = footerRect.y + 8;
+		const barW = footerRect.width;
+		const barH = footerRect.height - 16;
 
 		ctx.fillStyle = "#090b0a";
-		ctx.font = `700 ${isStrip ? 12 : 14}px ${FONT_MONO}`;
-		ctx.fillText(label, cx, py + pillH / 2 + 1);
+		ctx.fillRect(barX + 5, barY + 5, barW, barH);
+		ctx.fillStyle = "#0f1412";
+		ctx.fillRect(barX, barY, barW, barH);
+		ctx.strokeStyle = "#090b0a";
+		ctx.lineWidth = 4;
+		ctx.strokeRect(barX, barY, barW, barH);
+
+		ctx.textAlign = "center";
+		ctx.textBaseline = "middle";
+		if (effectiveTitle) {
+			const titleSize = isStrip ? 28 : Math.round(barH * 0.34);
+			ctx.fillStyle = "#f8fafc";
+			ctx.font = `800 ${titleSize}px ${FONT_DISPLAY}`;
+			ctx.fillText(
+				effectiveTitle,
+				cx,
+				effectiveStamp ? barY + barH * 0.34 : barY + barH * 0.5,
+				barW - 28,
+			);
+		}
+
+		if (effectiveStamp) {
+			const pillW = Math.min(
+				barW - 44,
+				Math.max(200, effectiveStamp.length * (isStrip ? 11 : 13) + 32),
+			);
+			const pillH = isStrip ? 24 : 30;
+			const px = cx - pillW / 2;
+			const py = effectiveTitle ? barY + barH * 0.6 : barY + (barH - pillH) / 2;
+			ctx.fillStyle = "#facc15";
+			ctx.fillRect(px, py, pillW, pillH);
+			ctx.strokeStyle = "#090b0a";
+			ctx.lineWidth = 2.5;
+			ctx.strokeRect(px, py, pillW, pillH);
+
+			ctx.fillStyle = "#090b0a";
+			ctx.font = `700 ${isStrip ? 11 : 13}px ${FONT_MONO}`;
+			ctx.fillText(effectiveStamp, cx, py + pillH / 2 + 1, pillW - 16);
+		}
 	}
+
 	ctx.restore();
+	drawBottomWatermark(ctx, layout, watermark);
 }
 
 /* -------------------------------------------------------------------------- */

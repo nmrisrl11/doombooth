@@ -18,6 +18,7 @@ export interface RenderBoothOptions {
 	readonly slots: readonly (CapturedPhoto | null)[];
 	readonly frameId: string;
 	readonly filterId: string;
+	readonly titleText?: string;
 	readonly stampText: string;
 	readonly showStamp: boolean;
 	readonly stickers?: readonly PlacedSticker[];
@@ -133,6 +134,7 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 		slots,
 		frameId,
 		filterId,
+		titleText,
 		stampText,
 		showStamp,
 		stickers = [],
@@ -145,6 +147,7 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 	const layout = getLayoutPreset(layoutId);
 	const frame = findFrameById(frameId, theme.frames);
 	const filter = findFilterById(filterId, theme.filters);
+	const effectiveTitle = showStamp ? (titleText ?? theme.defaultTitleText).trim() : "";
 	const effectiveStamp = showStamp ? stampText.trim() : "";
 
 	// Start font readiness, backdrop image, photo decoding, and sticker SVG loading in parallel.
@@ -202,6 +205,7 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 	const frameContext = {
 		ctx,
 		layout,
+		titleText: effectiveTitle,
 		stampText: effectiveStamp,
 		watermark: theme.watermark,
 		palette: theme.palette,

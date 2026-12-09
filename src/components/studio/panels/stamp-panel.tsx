@@ -10,19 +10,24 @@ import type { StampPreset } from "@/themes/types";
 
 interface StampPanelProps {
 	readonly stamps: readonly StampPreset[];
+	readonly titleText: string;
 	readonly stampText: string;
 	readonly showStamp: boolean;
+	readonly onChangeTitleText: (text: string) => void;
 	readonly onChangeStampText: (text: string) => void;
 	readonly onToggleShowStamp: (show: boolean) => void;
 }
 
 export const StampPanel = memo(function StampPanel({
 	stamps,
+	titleText,
 	stampText,
 	showStamp,
+	onChangeTitleText,
 	onChangeStampText,
 	onToggleShowStamp,
 }: StampPanelProps) {
+	const titleInputId = useId();
 	const stampInputId = useId();
 	const stampSwitchId = useId();
 
@@ -31,10 +36,10 @@ export const StampPanel = memo(function StampPanel({
 			<div className="flex items-center justify-between gap-3 rounded-xl border border-border/75 bg-background/65 px-3.5 py-3">
 				<div className="flex flex-col gap-0.5">
 					<Label htmlFor={stampSwitchId} className="cursor-pointer text-sm text-foreground">
-						Bottom-plate stamp
+						Footer title &amp; stamp
 					</Label>
 					<span className="text-xs text-muted-foreground">
-						Imprints custom text on the print footer
+						Customize the print title and bottom-plate inscription
 					</span>
 				</div>
 				<Switch id={stampSwitchId} checked={showStamp} onCheckedChange={onToggleShowStamp} />
@@ -42,8 +47,41 @@ export const StampPanel = memo(function StampPanel({
 
 			<div className="flex flex-col gap-2">
 				<div className="flex items-center justify-between gap-2">
+					<Label htmlFor={titleInputId} className="text-xs text-accent-silver">
+						Main title
+					</Label>
+					<span className="font-mono text-[11px] text-muted-foreground">
+						{titleText.length}/{APP_CONFIG.maxTitleLength}
+					</span>
+				</div>
+				<div className="relative">
+					<Input
+						id={titleInputId}
+						type="text"
+						maxLength={APP_CONFIG.maxTitleLength}
+						disabled={!showStamp}
+						value={titleText}
+						onChange={(event) => onChangeTitleText(event.target.value)}
+						placeholder="DOOMSDAY"
+						className="h-10 rounded-xl border-border/80 bg-background/80 pr-9 font-display text-base tracking-wider uppercase focus-visible:border-white/25 focus-visible:ring-0 sm:text-sm"
+					/>
+					{showStamp && titleText.length > 0 ? (
+						<button
+							type="button"
+							onClick={() => onChangeTitleText("")}
+							aria-label="Clear main title"
+							className="booth-tactile absolute top-1/2 right-2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-elevated hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+						>
+							<XIcon aria-hidden="true" className="size-3.5" />
+						</button>
+					) : null}
+				</div>
+			</div>
+
+			<div className="flex flex-col gap-2">
+				<div className="flex items-center justify-between gap-2">
 					<Label htmlFor={stampInputId} className="text-xs text-accent-silver">
-						Plate inscription
+						Sub-stamp
 					</Label>
 					<span className="font-mono text-[11px] text-muted-foreground">
 						{stampText.length}/{APP_CONFIG.maxStampLength}

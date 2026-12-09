@@ -27,6 +27,7 @@ export function StudioView() {
 	const slots = useBoothStore((state) => state.slots);
 	const frameId = useBoothStore((state) => state.frameId);
 	const filterId = useBoothStore((state) => state.filterId);
+	const titleText = useBoothStore((state) => state.titleText);
 	const stampText = useBoothStore((state) => state.stampText);
 	const showStamp = useBoothStore((state) => state.showStamp);
 	const stickers = useBoothStore((state) => state.stickers);
@@ -35,6 +36,7 @@ export function StudioView() {
 	const setStep = useBoothStore((state) => state.setStep);
 	const setFrameId = useBoothStore((state) => state.setFrameId);
 	const setFilterId = useBoothStore((state) => state.setFilterId);
+	const setTitleText = useBoothStore((state) => state.setTitleText);
 	const setStampText = useBoothStore((state) => state.setStampText);
 	const setShowStamp = useBoothStore((state) => state.setShowStamp);
 	const addSticker = useBoothStore((state) => state.addSticker);
@@ -70,6 +72,7 @@ export function StudioView() {
 			slots,
 			frameId,
 			filterId,
+			titleText,
 			stampText,
 			showStamp,
 			includeStickers: false,
@@ -82,7 +85,7 @@ export function StudioView() {
 		return () => {
 			controller.abort();
 		};
-	}, [layoutId, slots, frameId, filterId, stampText, showStamp]);
+	}, [layoutId, slots, frameId, filterId, titleText, stampText, showStamp]);
 
 	const handleAddSticker = useCallback(
 		(sticker: StickerDefinition) => {
@@ -98,11 +101,12 @@ export function StudioView() {
 			slots,
 			frameId,
 			filterId,
+			titleText,
 			stampText,
 			showStamp,
 			stickers,
 		}),
-		[layoutId, slots, frameId, filterId, stampText, showStamp, stickers],
+		[layoutId, slots, frameId, filterId, titleText, stampText, showStamp, stickers],
 	);
 
 	const handleOpenPreview = useCallback(() => {
@@ -264,6 +268,7 @@ export function StudioView() {
 						theme={DOOMSDAY_THEME}
 						frameId={frameId}
 						filterId={filterId}
+						titleText={titleText}
 						stampText={stampText}
 						showStamp={showStamp}
 						stickerCount={stickers.length}
@@ -272,6 +277,7 @@ export function StudioView() {
 						onSelectFilter={setFilterId}
 						onAddSticker={handleAddSticker}
 						onClearStickers={clearStickers}
+						onChangeTitleText={setTitleText}
 						onChangeStampText={setStampText}
 						onToggleShowStamp={setShowStamp}
 						footer={exportFooter}

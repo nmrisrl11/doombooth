@@ -27,6 +27,7 @@ interface StudioToolDockProps {
 	readonly theme: ThemePack;
 	readonly frameId: string;
 	readonly filterId: string;
+	readonly titleText: string;
 	readonly stampText: string;
 	readonly showStamp: boolean;
 	readonly stickerCount: number;
@@ -35,6 +36,7 @@ interface StudioToolDockProps {
 	readonly onSelectFilter: (filterId: string) => void;
 	readonly onAddSticker: (sticker: StickerDefinition) => void;
 	readonly onClearStickers: () => void;
+	readonly onChangeTitleText: (text: string) => void;
 	readonly onChangeStampText: (text: string) => void;
 	readonly onToggleShowStamp: (show: boolean) => void;
 	readonly footer?: ReactNode;
@@ -44,6 +46,7 @@ export const StudioToolDock = memo(function StudioToolDock({
 	theme,
 	frameId,
 	filterId,
+	titleText,
 	stampText,
 	showStamp,
 	stickerCount,
@@ -52,6 +55,7 @@ export const StudioToolDock = memo(function StudioToolDock({
 	onSelectFilter,
 	onAddSticker,
 	onClearStickers,
+	onChangeTitleText,
 	onChangeStampText,
 	onToggleShowStamp,
 	footer,
@@ -119,8 +123,10 @@ export const StudioToolDock = memo(function StudioToolDock({
 						<TabsContent value="stamp" className="mt-0">
 							<StampPanel
 								stamps={theme.stamps}
+								titleText={titleText}
 								stampText={stampText}
 								showStamp={showStamp}
+								onChangeTitleText={onChangeTitleText}
 								onChangeStampText={onChangeStampText}
 								onToggleShowStamp={onToggleShowStamp}
 							/>

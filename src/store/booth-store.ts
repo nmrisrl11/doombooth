@@ -46,6 +46,7 @@ export interface BoothState {
 	readonly slots: readonly (CapturedPhoto | null)[];
 	readonly frameId: string;
 	readonly filterId: string;
+	readonly titleText: string;
 	readonly stampText: string;
 	readonly showStamp: boolean;
 	readonly stickers: readonly PlacedSticker[];
@@ -58,6 +59,7 @@ export interface BoothState {
 	clearAllPhotos: () => void;
 	setFrameId: (frameId: string) => void;
 	setFilterId: (filterId: string) => void;
+	setTitleText: (text: string) => void;
 	setStampText: (text: string) => void;
 	setShowStamp: (show: boolean) => void;
 	addSticker: (sticker: Pick<StickerDefinition, "id" | "defaultScale">) => string | null;
@@ -77,6 +79,7 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 		slots: createEmptySlots(DEFAULT_LAYOUT_ID),
 		frameId: theme.defaultFrameId,
 		filterId: theme.defaultFilterId,
+		titleText: theme.defaultTitleText,
 		stampText: theme.defaultStampText,
 		showStamp: true,
 		stickers: [],
@@ -143,6 +146,8 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 		setFrameId: (frameId) => set({ frameId }),
 
 		setFilterId: (filterId) => set({ filterId }),
+
+		setTitleText: (text) => set({ titleText: text.slice(0, APP_CONFIG.maxTitleLength) }),
 
 		setStampText: (text) => set({ stampText: text.slice(0, APP_CONFIG.maxStampLength) }),
 
@@ -252,6 +257,7 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 				slots: createEmptySlots(DEFAULT_LAYOUT_ID),
 				frameId: theme.defaultFrameId,
 				filterId: theme.defaultFilterId,
+				titleText: theme.defaultTitleText,
 				stampText: theme.defaultStampText,
 				showStamp: true,
 				stickers: [],
