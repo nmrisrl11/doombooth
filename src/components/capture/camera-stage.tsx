@@ -1,14 +1,13 @@
-import {
-	CameraIcon,
-	CameraOffIcon,
-	FlipHorizontal2Icon,
-	RefreshCwIcon,
-	SwitchCameraIcon,
-	TimerIcon,
-	UploadIcon,
-	XIcon,
-} from "lucide-react";
+import { RefreshCwIcon, XIcon } from "lucide-react";
 import { memo } from "react";
+import {
+	BoothCameraIcon,
+	BoothCameraOffIcon,
+	MirrorFlipIcon,
+	ShutterTimerIcon,
+	SwitchLensIcon,
+	UploadTrayIcon,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -98,38 +97,57 @@ export const CameraStage = memo(function CameraStage({
 
 				{/* Loading / Error / Permission fallback overlay */}
 				{camera.status !== "ready" ? (
-					<div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-surface/95 p-6 text-center">
+					<div className="absolute inset-0 flex flex-col items-center justify-center bg-[#090d0b] p-6 text-center sm:p-8">
 						{camera.status === "requesting" ? (
-							<>
-								<CameraIcon aria-hidden="true" className="size-8 animate-pulse text-accent-glow" />
-								<p className="text-sm font-medium text-foreground">Starting camera viewfinder...</p>
-								<p className="max-w-xs text-xs text-muted-foreground">
-									Allow camera permission in your browser to snap photos directly.
+							<div className="flex max-w-xs flex-col items-center">
+								<div className="mb-4 flex size-12 items-center justify-center rounded-xl border border-white/10 bg-surface-elevated text-accent-glow">
+									<BoothCameraIcon aria-hidden="true" className="size-5 animate-pulse" />
+								</div>
+								<h2 className="font-display text-xl font-bold tracking-wide text-foreground uppercase">
+									Starting Viewfinder
+								</h2>
+								<p className="mt-1.5 text-sm text-muted-foreground">
+									Allow camera access in your browser to snap photos directly.
 								</p>
-							</>
+							</div>
 						) : (
-							<>
-								<CameraOffIcon aria-hidden="true" className="size-8 text-destructive" />
-								<p className="max-w-sm text-sm font-medium text-foreground">
-									{camera.errorMessage ??
-										"Camera access is blocked. Allow camera access or upload a photo."}
+							<div className="flex max-w-xs flex-col items-center">
+								<div className="mb-4 flex size-12 items-center justify-center rounded-xl border border-white/10 bg-surface-elevated text-destructive">
+									<BoothCameraOffIcon aria-hidden="true" className="size-5" />
+								</div>
+								<h2 className="font-display text-xl font-bold tracking-wide text-foreground uppercase">
+									{camera.status === "denied"
+										? "Camera Blocked"
+										: camera.status === "unavailable"
+											? "No Camera Found"
+											: "Camera Unavailable"}
+								</h2>
+								<p className="mt-1.5 text-sm text-muted-foreground">
+									{camera.status === "denied"
+										? "Allow camera access in your browser bar, or upload a photo instead."
+										: camera.status === "unavailable"
+											? "Connect a camera and retry, or upload a photo from your device."
+											: (camera.errorMessage ??
+												"Unable to start camera. Retry or upload a photo instead.")}
 								</p>
-								<div className="mt-2 flex flex-wrap items-center justify-center gap-2.5">
+								<div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
 									<Button
-										size="sm"
 										variant="outline"
 										onClick={camera.retry}
-										className="booth-tactile"
+										className="booth-tactile h-9 rounded-full px-4"
 									>
 										<RefreshCwIcon data-icon="inline-start" aria-hidden="true" />
 										Retry Camera
 									</Button>
-									<Button size="sm" onClick={onSwitchToUpload} className="booth-tactile">
-										<UploadIcon data-icon="inline-start" aria-hidden="true" />
+									<Button
+										onClick={onSwitchToUpload}
+										className="booth-tactile h-9 rounded-full px-4"
+									>
+										<UploadTrayIcon data-icon="inline-start" aria-hidden="true" />
 										Upload Photo
 									</Button>
 								</div>
-							</>
+							</div>
 						)}
 					</div>
 				) : null}
@@ -139,7 +157,7 @@ export const CameraStage = memo(function CameraStage({
 			<div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-0.5 pt-2.5 pb-1">
 				{/* Left: Recessed Timer Well */}
 				<div className="inline-flex h-10 w-fit items-center gap-1 justify-self-start rounded-xl border border-border/75 bg-background/80 p-1">
-					<TimerIcon
+					<ShutterTimerIcon
 						aria-hidden="true"
 						className={cn(
 							"ml-1.5 hidden size-3.5 transition-colors sm:block",
@@ -213,7 +231,7 @@ export const CameraStage = memo(function CameraStage({
 										: "border-transparent text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground",
 								)}
 							>
-								<FlipHorizontal2Icon
+								<MirrorFlipIcon
 									aria-hidden="true"
 									className={cn("size-3.5", camera.mirrored && "text-accent-glow")}
 								/>
@@ -236,7 +254,7 @@ export const CameraStage = memo(function CameraStage({
 								aria-label="Switch front or rear camera"
 								className="booth-tactile inline-flex h-8 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-accent-silver hover:bg-surface-elevated/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-45 sm:px-3"
 							>
-								<SwitchCameraIcon aria-hidden="true" className="size-3.5" />
+								<SwitchLensIcon aria-hidden="true" className="size-3.5" />
 								<span className="hidden sm:inline">Switch</span>
 							</button>
 						</TooltipTrigger>
