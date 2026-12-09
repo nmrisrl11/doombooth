@@ -80,38 +80,15 @@ export const CameraStage = memo(function CameraStage({
 					)}
 				/>
 
-				{/* Live hood alignment guide for Suit Up mode */}
+				{/* Minimal centered face-target guide for Suit Up mode (matches center cover crop) */}
 				{layoutId === "suit-4-5" && camera.status === "ready" ? (
 					<div
 						aria-hidden="true"
-						className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center"
+						className="pointer-events-none absolute inset-0 flex items-center justify-center"
 					>
-						<svg
-							viewBox="0 0 320 240"
-							fill="none"
-							className="h-full w-full max-w-md opacity-75"
-							preserveAspectRatio="xMidYMid meet"
-						>
-							<path
-								d="M160 22 C112 22 86 58 80 116 L62 240 M160 22 C208 22 234 58 240 116 L258 240"
-								stroke="#4ADE80"
-								strokeOpacity="0.45"
-								strokeWidth="1.5"
-								strokeDasharray="6 6"
-							/>
-							<ellipse
-								cx="160"
-								cy="108"
-								rx="46"
-								ry="60"
-								stroke="#4ADE80"
-								strokeOpacity="0.85"
-								strokeWidth="2"
-								strokeDasharray="6 5"
-							/>
-						</svg>
+						<div className="aspect-4/5 h-[62%] rounded-full border border-dashed border-white/40 shadow-[0_0_0_9999px_rgba(5,8,7,0.32)]" />
 						<span className="absolute bottom-3 rounded-full border border-white/12 bg-background/80 px-3 py-1 font-mono text-[10px] tracking-wider text-accent-silver uppercase">
-							Align face inside hood
+							Center your face
 						</span>
 					</div>
 				) : null}

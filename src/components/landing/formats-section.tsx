@@ -119,24 +119,29 @@ function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 	if (layoutId === "suit-4-5") {
 		return (
 			<div className="relative flex h-50 w-40 flex-col overflow-hidden rounded-lg border border-primary/45 bg-[#050807] shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1.5 group-hover:rotate-1">
-				<div className="relative size-full overflow-hidden">
-					<img
-						src="/images/sample-portrait.webp"
-						alt=""
-						draggable={false}
-						loading="lazy"
-						className="pointer-events-none absolute top-[9%] left-1/2 h-[44%] w-[52%] -translate-x-1/2 object-cover object-top select-none"
-					/>
+				<div className="relative size-full overflow-hidden bg-[#060b09]">
+					{/* Intentional empty face-cutout cavity communicating "put YOUR face here" */}
+					<div
+						aria-hidden="true"
+						className="pointer-events-none absolute top-[15%] left-1/2 flex h-[35%] w-[34%] -translate-x-1/2 flex-col items-center justify-center rounded-full border border-dashed border-accent-glow/45 bg-radial from-primary/18 via-[#070d0a] to-[#050807]"
+					>
+						<span className="font-mono text-[7px] font-medium tracking-widest text-accent-glow/90 uppercase">
+							Your
+						</span>
+						<span className="font-mono text-[7px] font-medium tracking-widest text-accent-glow/90 uppercase">
+							Face
+						</span>
+					</div>
 					{SUIT_MOCKUP_URL ? (
 						<img
 							src={SUIT_MOCKUP_URL}
 							alt=""
 							draggable={false}
 							loading="lazy"
-							className="pointer-events-none absolute inset-0 size-full object-cover select-none"
+							className="pointer-events-none relative z-10 size-full object-cover select-none"
 						/>
 					) : null}
-					<div className="pointer-events-none absolute inset-x-0 bottom-2 text-center">
+					<div className="pointer-events-none absolute inset-x-0 bottom-2 z-20 text-center">
 						<p className="font-mono text-[6px] tracking-wider text-accent-silver/60">
 							DOOMBOOTH · doombooth.vercel.app
 						</p>

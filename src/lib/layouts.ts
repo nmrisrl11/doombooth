@@ -85,8 +85,8 @@ const SUIT_4_5: LayoutPreset = {
 	width: 1080,
 	height: 1350,
 	slotCount: 1,
-	// Centered over the armored hood face opening (cx=540, cy=415) so cover-cropped portraits align naturally.
-	slots: [{ x: 260, y: 120, width: 560, height: 590, radius: 0 }],
+	// Centered over the monarch-suit.webp hood face opening (x=376..703, y=209..672) with generous pan/zoom margin.
+	slots: [{ x: 286, y: 119, width: 508, height: 643, radius: 0 }],
 	footerRect: { x: 54, y: 1136, width: 972, height: 166 },
 	safeZones: { top: 72, bottom: 234, left: 54, right: 54 },
 };

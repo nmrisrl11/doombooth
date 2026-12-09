@@ -15,11 +15,12 @@ export const DOOMSDAY_SUIT_TEMPLATE: SuitTemplateDefinition = {
 	name: "Armored Emerald Cloak",
 	description:
 		"Heavy Latverian emerald hood, brushed titanium pauldrons, and forged silver clasps.",
+	imageSrc: "/images/suits/monarch-suit.webp",
 	faceOpening: {
 		cx: 0.5,
-		cy: 0.307,
-		rx: 0.155,
-		ry: 0.16,
+		cy: 0.326,
+		rx: 0.152,
+		ry: 0.172,
 	},
 	svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" fill="none">
 		<defs>
