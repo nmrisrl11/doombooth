@@ -3,6 +3,7 @@ import { memo } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { LAYOUT_PRESETS } from "@/lib/layouts";
+import { DOOMSDAY_THEME } from "@/themes/doomsday";
 import type { LayoutId } from "@/themes/types";
 
 interface FormatsSectionProps {
@@ -16,52 +17,51 @@ const USE_CASE_LABEL: Readonly<Record<LayoutId, string>> = {
 	"grid-2-2": "Square Collage · X",
 };
 
-function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
-	const imgClass = "pointer-events-none size-full object-cover select-none";
+interface MockupTileSpec {
+	readonly positionClass: string;
+	readonly filter?: string;
+}
 
+const STRIP_MOCKUP_TILES: readonly MockupTileSpec[] = [
+	{ positionClass: "object-[50%_18%]" },
+	{ positionClass: "object-[50%_24%]", filter: "contrast(1.16) saturate(1.12) hue-rotate(-6deg)" },
+	{ positionClass: "object-[50%_20%]", filter: "grayscale(1) contrast(1.26)" },
+	{ positionClass: "object-[50%_26%]", filter: "contrast(1.28) saturate(0.75)" },
+];
+
+const GRID_MOCKUP_TILES: readonly MockupTileSpec[] = [
+	{ positionClass: "object-[50%_18%]" },
+	{ positionClass: "object-[50%_20%]", filter: "grayscale(1) contrast(1.24)" },
+	{ positionClass: "object-[50%_24%]", filter: "contrast(1.16) hue-rotate(-6deg)" },
+	{ positionClass: "object-[50%_26%]", filter: "contrast(1.26) saturate(0.75)" },
+];
+
+function MockupSampleImage({ positionClass, filter }: MockupTileSpec) {
+	return (
+		<img
+			src="/images/sample-portrait.webp"
+			alt=""
+			draggable={false}
+			loading="lazy"
+			style={filter ? { filter } : undefined}
+			className={`pointer-events-none size-full object-cover select-none ${positionClass}`}
+		/>
+	);
+}
+
+function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 	if (layoutId === "strip-4") {
 		return (
 			<div className="flex h-52 w-20 flex-col overflow-hidden rounded-lg border border-accent-silver/35 bg-[#070a09] p-1.5 shadow-xl transition-transform duration-200 group-hover:-translate-y-1">
 				<div className="grid min-h-0 flex-1 grid-rows-4 gap-1">
-					<div className="min-h-0 overflow-hidden rounded-[3px] border border-accent-silver/20">
-						<img
-							src="/images/sample-portrait.webp"
-							alt=""
-							draggable={false}
-							loading="lazy"
-							className={`${imgClass} object-[50%_18%]`}
-						/>
-					</div>
-					<div className="min-h-0 overflow-hidden rounded-[3px] border border-accent-silver/20">
-						<img
-							src="/images/sample-portrait.webp"
-							alt=""
-							draggable={false}
-							loading="lazy"
-							style={{ filter: "contrast(1.16) saturate(1.12) hue-rotate(-6deg)" }}
-							className={`${imgClass} object-[50%_24%]`}
-						/>
-					</div>
-					<div className="min-h-0 overflow-hidden rounded-[3px] border border-accent-silver/20">
-						<img
-							src="/images/sample-portrait.webp"
-							alt=""
-							draggable={false}
-							loading="lazy"
-							style={{ filter: "grayscale(1) contrast(1.26)" }}
-							className={`${imgClass} object-[50%_20%]`}
-						/>
-					</div>
-					<div className="min-h-0 overflow-hidden rounded-[3px] border border-accent-silver/20">
-						<img
-							src="/images/sample-portrait.webp"
-							alt=""
-							draggable={false}
-							loading="lazy"
-							style={{ filter: "contrast(1.28) saturate(0.75)" }}
-							className={`${imgClass} object-[50%_26%]`}
-						/>
-					</div>
+					{STRIP_MOCKUP_TILES.map((tile, idx) => (
+						<div
+							key={idx}
+							className="min-h-0 overflow-hidden rounded-[3px] border border-accent-silver/20"
+						>
+							<MockupSampleImage {...tile} />
+						</div>
+					))}
 				</div>
 				<div className="shrink-0 pt-1 text-center font-display text-[7px] font-bold tracking-widest text-accent-silver uppercase">
 					DOOMBOOTH
@@ -77,14 +77,7 @@ function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 					EARTH-616
 				</div>
 				<div className="relative min-h-0 flex-1 overflow-hidden rounded-[3px] border border-accent-glow/35">
-					<img
-						src="/images/sample-portrait.webp"
-						alt=""
-						draggable={false}
-						loading="lazy"
-						style={{ filter: "contrast(1.14) saturate(1.1)" }}
-						className={`${imgClass} object-top`}
-					/>
+					<MockupSampleImage positionClass="object-top" filter="contrast(1.14) saturate(1.1)" />
 					<span className="pointer-events-none absolute top-1 left-1 size-2 border-t border-l border-accent-glow" />
 					<span className="pointer-events-none absolute top-1 right-1 size-2 border-t border-r border-accent-glow" />
 					<span className="pointer-events-none absolute bottom-1 left-1 size-2 border-b border-l border-accent-glow" />
@@ -101,14 +94,7 @@ function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 		return (
 			<div className="flex h-50 w-40 flex-col overflow-hidden rounded-lg border border-accent-silver/35 bg-[#050807] p-2 shadow-xl transition-transform duration-200 group-hover:-translate-y-1">
 				<div className="relative min-h-0 flex-1 overflow-hidden rounded-[3px] border border-accent-silver/25">
-					<img
-						src="/images/sample-portrait.webp"
-						alt=""
-						draggable={false}
-						loading="lazy"
-						style={{ filter: "contrast(1.22) saturate(0.85)" }}
-						className={`${imgClass} object-top`}
-					/>
+					<MockupSampleImage positionClass="object-top" filter="contrast(1.22) saturate(0.85)" />
 					<div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#050807]/80 via-transparent to-transparent" />
 				</div>
 				<div className="mt-1.5 shrink-0 border-t border-primary/50 pt-1 text-center">
@@ -124,45 +110,14 @@ function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 	return (
 		<div className="flex h-44 w-44 flex-col overflow-hidden rounded-lg border border-accent-silver/35 bg-[#070a09] p-2 shadow-xl transition-transform duration-200 group-hover:-translate-y-1">
 			<div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-1">
-				<div className="min-h-0 overflow-hidden rounded-[3px] border border-accent-silver/20">
-					<img
-						src="/images/sample-portrait.webp"
-						alt=""
-						draggable={false}
-						loading="lazy"
-						className={`${imgClass} object-[50%_18%]`}
-					/>
-				</div>
-				<div className="min-h-0 overflow-hidden rounded-[3px] border border-accent-silver/20">
-					<img
-						src="/images/sample-portrait.webp"
-						alt=""
-						draggable={false}
-						loading="lazy"
-						style={{ filter: "grayscale(1) contrast(1.24)" }}
-						className={`${imgClass} object-[50%_20%]`}
-					/>
-				</div>
-				<div className="min-h-0 overflow-hidden rounded-[3px] border border-accent-silver/20">
-					<img
-						src="/images/sample-portrait.webp"
-						alt=""
-						draggable={false}
-						loading="lazy"
-						style={{ filter: "contrast(1.16) hue-rotate(-6deg)" }}
-						className={`${imgClass} object-[50%_24%]`}
-					/>
-				</div>
-				<div className="min-h-0 overflow-hidden rounded-[3px] border border-accent-silver/20">
-					<img
-						src="/images/sample-portrait.webp"
-						alt=""
-						draggable={false}
-						loading="lazy"
-						style={{ filter: "contrast(1.26) saturate(0.75)" }}
-						className={`${imgClass} object-[50%_26%]`}
-					/>
-				</div>
+				{GRID_MOCKUP_TILES.map((tile, idx) => (
+					<div
+						key={idx}
+						className="min-h-0 overflow-hidden rounded-[3px] border border-accent-silver/20"
+					>
+						<MockupSampleImage {...tile} />
+					</div>
+				))}
 			</div>
 			<div className="shrink-0 pt-1.5 text-center font-display text-[8px] font-bold tracking-[0.18em] text-accent-silver uppercase">
 				DOOMBOOTH · 2×2
@@ -190,7 +145,8 @@ export const FormatsSection = memo(function FormatsSection({
 						</p>
 					</div>
 					<span className="font-mono text-xs tracking-wider text-accent-silver">
-						5 FRAMES · 5 FILTERS · 16 STICKERS
+						{DOOMSDAY_THEME.frames.length} FRAMES · {DOOMSDAY_THEME.filters.length} FILTERS ·{" "}
+						{DOOMSDAY_THEME.stickers.length} STICKERS
 					</span>
 				</div>
 

@@ -1,5 +1,5 @@
 import { CameraIcon, LayoutGridIcon, MenuIcon, ShieldCheckIcon, UploadIcon } from "lucide-react";
-import { memo, useState } from "react";
+import { Fragment, memo, useState } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -22,6 +22,15 @@ interface BoothHeaderProps {
 	readonly onOpenUpload: () => void;
 	readonly onOpenPrivacy: () => void;
 }
+
+const WORKFLOW_STEPS: readonly {
+	readonly id: Exclude<BoothStep, "hero">;
+	readonly number: string;
+	readonly label: string;
+}[] = [
+	{ id: "capture", number: "01", label: "Capture" },
+	{ id: "studio", number: "02", label: "Studio" },
+];
 
 export const BoothHeader = memo(function BoothHeader({
 	step,
@@ -161,54 +170,44 @@ export const BoothHeader = memo(function BoothHeader({
 					</>
 				) : (
 					<nav aria-label="Booth steps" className="flex shrink-0 items-center gap-1.5 sm:gap-5">
-						<button
-							type="button"
-							aria-current={step === "capture" ? "step" : undefined}
-							onClick={() => onNavigate("capture")}
-							className={cn(
-								"booth-tactile inline-flex items-center gap-1.5 rounded-md px-1 py-1 font-mono text-[11px] tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:gap-2 sm:px-1.5 sm:text-xs sm:tracking-widest",
-								step === "capture"
-									? "text-foreground"
-									: "text-muted-foreground hover:text-foreground",
-							)}
-						>
-							<span
-								aria-hidden="true"
-								className={cn(
-									"size-1.5 shrink-0 rounded-full transition-colors",
-									step === "capture" ? "bg-accent-glow" : "bg-border",
-								)}
-							/>
-							<span className="hidden text-accent-silver/70 sm:inline">01</span>
-							<span>Capture</span>
-						</button>
-
-						<span aria-hidden="true" className="font-mono text-[11px] text-border sm:text-xs">
-							/
-						</span>
-
-						<button
-							type="button"
-							disabled={!canEnterStudio}
-							aria-current={step === "studio" ? "step" : undefined}
-							onClick={() => onNavigate("studio")}
-							className={cn(
-								"booth-tactile inline-flex items-center gap-1.5 rounded-md px-1 py-1 font-mono text-[11px] tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:px-1.5 sm:text-xs sm:tracking-widest",
-								step === "studio"
-									? "text-foreground"
-									: "text-muted-foreground hover:text-foreground",
-							)}
-						>
-							<span
-								aria-hidden="true"
-								className={cn(
-									"size-1.5 shrink-0 rounded-full transition-colors",
-									step === "studio" ? "bg-accent-glow" : "bg-border",
-								)}
-							/>
-							<span className="hidden text-accent-silver/70 sm:inline">02</span>
-							<span>Studio</span>
-						</button>
+						{WORKFLOW_STEPS.map((workflowStep, index) => {
+							const isActive = step === workflowStep.id;
+							const isDisabled = workflowStep.id === "studio" && !canEnterStudio;
+							return (
+								<Fragment key={workflowStep.id}>
+									{index > 0 ? (
+										<span
+											aria-hidden="true"
+											className="font-mono text-[11px] text-border sm:text-xs"
+										>
+											/
+										</span>
+									) : null}
+									<button
+										type="button"
+										disabled={isDisabled}
+										aria-current={isActive ? "step" : undefined}
+										onClick={() => onNavigate(workflowStep.id)}
+										className={cn(
+											"booth-tactile inline-flex items-center gap-1.5 rounded-md px-1 py-1 font-mono text-[11px] tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:px-1.5 sm:text-xs sm:tracking-widest",
+											isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+										)}
+									>
+										<span
+											aria-hidden="true"
+											className={cn(
+												"size-1.5 shrink-0 rounded-full transition-colors",
+												isActive ? "bg-accent-glow" : "bg-border",
+											)}
+										/>
+										<span className="hidden text-accent-silver/70 sm:inline">
+											{workflowStep.number}
+										</span>
+										<span>{workflowStep.label}</span>
+									</button>
+								</Fragment>
+							);
+						})}
 					</nav>
 				)}
 			</div>
