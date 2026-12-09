@@ -1,6 +1,7 @@
 import { memo } from "react";
 import { FormatsSection } from "@/components/landing/formats-section";
 import { HeroSection } from "@/components/landing/hero-section";
+import { StickersPlaygroundSection } from "@/components/landing/stickers-playground-section";
 import type { LayoutId } from "@/themes/types";
 
 interface LandingPageProps {
@@ -18,6 +19,7 @@ export const LandingPage = memo(function LandingPage({
 		<div className="flex flex-1 flex-col">
 			<HeroSection onOpenCamera={onOpenCamera} onOpenUpload={onOpenUpload} />
 			<FormatsSection onSelectFormat={onSelectFormat} />
+			<StickersPlaygroundSection onOpenCamera={onOpenCamera} />
 		</div>
 	);
 });
