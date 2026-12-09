@@ -1,7 +1,8 @@
 import { ArrowUpIcon } from "lucide-react";
-import { memo, useCallback } from "react";
+import { memo } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { APP_CONFIG } from "@/config/app";
+import { scrollToTop } from "@/lib/utils";
 
 interface BoothFooterProps {
 	readonly onOpenCamera: () => void;
@@ -14,13 +15,6 @@ export const BoothFooter = memo(function BoothFooter({
 	onOpenUpload,
 	onOpenPrivacy,
 }: BoothFooterProps) {
-	const handleBackToTop = useCallback(() => {
-		const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-			? "auto"
-			: "smooth";
-		window.scrollTo({ top: 0, behavior });
-	}, []);
-
 	return (
 		<footer className="booth-safe-bottom relative z-10 border-t border-border/55 bg-background">
 			<div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
@@ -42,7 +36,7 @@ export const BoothFooter = memo(function BoothFooter({
 							onClick={onOpenCamera}
 							className="transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 						>
-							Open Camera
+							Open Booth
 						</button>
 						<button
 							type="button"
@@ -85,7 +79,7 @@ export const BoothFooter = memo(function BoothFooter({
 
 					<button
 						type="button"
-						onClick={handleBackToTop}
+						onClick={scrollToTop}
 						aria-label="Back to top"
 						className="booth-tactile inline-flex shrink-0 items-center gap-1 rounded-full border border-border/70 bg-surface/60 px-2.5 py-1 font-mono text-[10px] tracking-wider text-accent-silver uppercase hover:border-white/15 hover:bg-surface-elevated hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 					>

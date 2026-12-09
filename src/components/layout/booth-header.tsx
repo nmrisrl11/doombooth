@@ -8,7 +8,7 @@ import {
 import { Fragment, memo, useCallback, useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { cn, scrollToSection, scrollToTop } from "@/lib/utils";
 import type { BoothStep } from "@/themes/types";
 
 interface BoothHeaderProps {
@@ -19,6 +19,10 @@ interface BoothHeaderProps {
 	readonly onOpenPrivacy: () => void;
 }
 
+type LandingSectionId = "formats" | "stickers";
+type ActiveSection = "" | LandingSectionId;
+type OpenMenu = "docked" | "floating" | null;
+
 const WORKFLOW_STEPS: readonly {
 	readonly id: Exclude<BoothStep, "hero">;
 	readonly number: string;
@@ -28,15 +32,130 @@ const WORKFLOW_STEPS: readonly {
 	{ id: "studio", number: "02", label: "Studio" },
 ];
 
+const LANDING_SECTION_LINKS: readonly {
+	readonly id: LandingSectionId;
+	readonly label: string;
+	readonly href: `#${LandingSectionId}`;
+	readonly icon: typeof LayoutGridIcon;
+}[] = [
+	{ id: "formats", label: "Formats", href: "#formats", icon: LayoutGridIcon },
+	{ id: "stickers", label: "Stickers", href: "#stickers", icon: SparklesIcon },
+];
+
 const FLOAT_SCROLL_THRESHOLD = 180;
 
-type OpenMenu = "docked" | "floating" | null;
-type ActiveSection = "" | "formats" | "stickers";
-
-function getScrollBehavior(): ScrollBehavior {
-	if (typeof window === "undefined") return "auto";
-	return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+interface BoothStepperNavProps {
+	readonly step: Exclude<BoothStep, "hero">;
+	readonly canEnterStudio: boolean;
+	readonly onNavigate: (step: BoothStep) => void;
 }
+
+const BoothStepperNav = memo(function BoothStepperNav({
+	step,
+	canEnterStudio,
+	onNavigate,
+}: BoothStepperNavProps) {
+	return (
+		<nav aria-label="Booth steps" className="flex shrink-0 items-center gap-1.5 sm:gap-4">
+			{WORKFLOW_STEPS.map((workflowStep, index) => {
+				const isActive = step === workflowStep.id;
+				const isDisabled = workflowStep.id === "studio" && !canEnterStudio;
+				return (
+					<Fragment key={workflowStep.id}>
+						{index > 0 ? (
+							<span aria-hidden="true" className="font-mono text-[11px] text-border sm:text-xs">
+								/
+							</span>
+						) : null}
+						<button
+							type="button"
+							disabled={isDisabled}
+							aria-current={isActive ? "step" : undefined}
+							onClick={() => onNavigate(workflowStep.id)}
+							className={cn(
+								"booth-tactile inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 font-mono text-[11px] tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:text-xs sm:tracking-widest",
+								isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+							)}
+						>
+							<span
+								aria-hidden="true"
+								className={cn(
+									"size-1.5 shrink-0 rounded-full transition-colors",
+									isActive ? "bg-accent-glow" : "bg-border",
+								)}
+							/>
+							<span className="hidden text-accent-silver/70 sm:inline">{workflowStep.number}</span>
+							<span>{workflowStep.label}</span>
+						</button>
+					</Fragment>
+				);
+			})}
+		</nav>
+	);
+});
+
+interface MobileNavDropdownProps {
+	readonly id: string;
+	readonly activeSection: ActiveSection;
+	readonly alignClass: string;
+	readonly onSelectSection: (
+		event: React.MouseEvent<HTMLAnchorElement>,
+		sectionId: LandingSectionId,
+	) => void;
+	readonly onOpenPrivacy: () => void;
+	readonly onClose: () => void;
+}
+
+const MobileNavDropdown = memo(function MobileNavDropdown({
+	id,
+	activeSection,
+	alignClass,
+	onSelectSection,
+	onOpenPrivacy,
+	onClose,
+}: MobileNavDropdownProps) {
+	return (
+		<div
+			id={id}
+			className={cn(
+				"absolute top-full z-50 mt-2 w-48 rounded-2xl border border-border/80 bg-card/95 p-1.5 shadow-2xl backdrop-blur-xl",
+				alignClass,
+			)}
+		>
+			{LANDING_SECTION_LINKS.map((link) => {
+				const Icon = link.icon;
+				const isActive = activeSection === link.id;
+				return (
+					<a
+						key={link.id}
+						href={link.href}
+						onClick={(event) => onSelectSection(event, link.id)}
+						className={cn(
+							"flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium transition-colors",
+							isActive
+								? "bg-surface-elevated text-foreground"
+								: "text-accent-silver hover:bg-surface-elevated hover:text-foreground",
+						)}
+					>
+						<Icon aria-hidden="true" className="size-3.5 text-muted-foreground" />
+						{link.label}
+					</a>
+				);
+			})}
+			<button
+				type="button"
+				onClick={() => {
+					onClose();
+					onOpenPrivacy();
+				}}
+				className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium text-accent-silver transition-colors hover:bg-surface-elevated hover:text-foreground"
+			>
+				<ShieldCheckIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
+				Privacy
+			</button>
+		</div>
+	);
+});
 
 export const BoothHeader = memo(function BoothHeader({
 	step,
@@ -58,15 +177,14 @@ export const BoothHeader = memo(function BoothHeader({
 			setOpenMenu((prev) => (prev === (shouldFloat ? "docked" : "floating") ? null : prev));
 
 			const focalLine = window.innerHeight * 0.42;
-			const stickersEl = document.getElementById("stickers");
-			const formatsEl = document.getElementById("formats");
-			if (stickersEl && stickersEl.getBoundingClientRect().top <= focalLine) {
-				setActiveSection("stickers");
-			} else if (formatsEl && formatsEl.getBoundingClientRect().top <= focalLine) {
-				setActiveSection("formats");
-			} else {
-				setActiveSection("");
+			let matched: ActiveSection = "";
+			for (const link of LANDING_SECTION_LINKS) {
+				const el = document.getElementById(link.id);
+				if (el && el.getBoundingClientRect().top <= focalLine) {
+					matched = link.id;
+				}
 			}
+			setActiveSection(matched);
 		};
 
 		window.addEventListener("scroll", handleScroll, { passive: true });
@@ -97,30 +215,25 @@ export const BoothHeader = memo(function BoothHeader({
 		};
 	}, [openMenu]);
 
+	const handleCloseMenu = useCallback(() => {
+		setOpenMenu(null);
+	}, []);
+
 	const handleBrandTop = useCallback(() => {
 		setOpenMenu(null);
 		if (step === "hero") {
-			window.scrollTo({ top: 0, behavior: getScrollBehavior() });
-			if (window.location.hash) {
-				window.history.replaceState(null, "", window.location.pathname + window.location.search);
-			}
+			scrollToTop();
 		} else {
 			onNavigate("hero");
 		}
 	}, [onNavigate, step]);
 
 	const handleScrollToSection = useCallback(
-		(event: React.MouseEvent<HTMLAnchorElement>, sectionId: "formats" | "stickers") => {
-			const target = document.getElementById(sectionId);
-			if (!target) return;
+		(event: React.MouseEvent<HTMLAnchorElement>, sectionId: LandingSectionId) => {
+			if (!scrollToSection(sectionId)) return;
 			event.preventDefault();
 			setOpenMenu(null);
 			setActiveSection(sectionId);
-			target.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
-			const hash = `#${sectionId}`;
-			if (window.location.hash !== hash) {
-				window.history.replaceState(null, "", hash);
-			}
 		},
 		[],
 	);
@@ -143,46 +256,7 @@ export const BoothHeader = memo(function BoothHeader({
 						<BrandLogo size="sm" />
 					</button>
 
-					<nav aria-label="Booth steps" className="flex shrink-0 items-center gap-1.5 sm:gap-4">
-						{WORKFLOW_STEPS.map((workflowStep, index) => {
-							const isActive = step === workflowStep.id;
-							const isDisabled = workflowStep.id === "studio" && !canEnterStudio;
-							return (
-								<Fragment key={workflowStep.id}>
-									{index > 0 ? (
-										<span
-											aria-hidden="true"
-											className="font-mono text-[11px] text-border sm:text-xs"
-										>
-											/
-										</span>
-									) : null}
-									<button
-										type="button"
-										disabled={isDisabled}
-										aria-current={isActive ? "step" : undefined}
-										onClick={() => onNavigate(workflowStep.id)}
-										className={cn(
-											"booth-tactile inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 font-mono text-[11px] tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:text-xs sm:tracking-widest",
-											isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
-										)}
-									>
-										<span
-											aria-hidden="true"
-											className={cn(
-												"size-1.5 shrink-0 rounded-full transition-colors",
-												isActive ? "bg-accent-glow" : "bg-border",
-											)}
-										/>
-										<span className="hidden text-accent-silver/70 sm:inline">
-											{workflowStep.number}
-										</span>
-										<span>{workflowStep.label}</span>
-									</button>
-								</Fragment>
-							);
-						})}
-					</nav>
+					<BoothStepperNav step={step} canEnterStudio={canEnterStudio} onNavigate={onNavigate} />
 				</div>
 			</header>
 		);
@@ -190,6 +264,8 @@ export const BoothHeader = memo(function BoothHeader({
 
 	const isDockedMenuOpen = openMenu === "docked";
 	const isFloatingMenuOpen = openMenu === "floating" && isFloating;
+	const activeSectionLabel =
+		LANDING_SECTION_LINKS.find((link) => link.id === activeSection)?.label ?? "Menu";
 
 	return (
 		<>
@@ -197,7 +273,7 @@ export const BoothHeader = memo(function BoothHeader({
 			{openMenu ? (
 				<div
 					aria-hidden="true"
-					onClick={() => setOpenMenu(null)}
+					onClick={handleCloseMenu}
 					className="fixed inset-0 z-40 bg-black/50 md:hidden"
 				/>
 			) : null}
@@ -221,20 +297,16 @@ export const BoothHeader = memo(function BoothHeader({
 
 					<div className="relative flex items-center gap-2 sm:gap-5">
 						<nav aria-label="Primary navigation" className="hidden items-center gap-5 md:flex">
-							<a
-								href="#formats"
-								onClick={(event) => handleScrollToSection(event, "formats")}
-								className="text-xs font-medium tracking-wide text-accent-silver/85 transition-colors hover:text-foreground"
-							>
-								Formats
-							</a>
-							<a
-								href="#stickers"
-								onClick={(event) => handleScrollToSection(event, "stickers")}
-								className="text-xs font-medium tracking-wide text-accent-silver/85 transition-colors hover:text-foreground"
-							>
-								Stickers
-							</a>
+							{LANDING_SECTION_LINKS.map((link) => (
+								<a
+									key={link.id}
+									href={link.href}
+									onClick={(event) => handleScrollToSection(event, link.id)}
+									className="text-xs font-medium tracking-wide text-accent-silver/85 transition-colors hover:text-foreground"
+								>
+									{link.label}
+								</a>
+							))}
 							<button
 								type="button"
 								onClick={onOpenPrivacy}
@@ -244,7 +316,7 @@ export const BoothHeader = memo(function BoothHeader({
 							</button>
 						</nav>
 
-						{/* Compact mobile dropdown trigger (replaces heavy Sheet on Landing) */}
+						{/* Compact mobile dropdown trigger */}
 						<button
 							type="button"
 							onClick={() => setOpenMenu((prev) => (prev === "docked" ? null : "docked"))}
@@ -274,49 +346,24 @@ export const BoothHeader = memo(function BoothHeader({
 							className="booth-tactile rounded-full px-3.5 text-xs font-semibold"
 						>
 							<CameraIcon data-icon="inline-start" aria-hidden="true" />
-							<span>Open Camera</span>
+							<span>Open Booth</span>
 						</Button>
 
-						{/* Docked Mobile Dropdown Panel */}
 						{isDockedMenuOpen ? (
-							<div
+							<MobileNavDropdown
 								id="docked-mobile-nav"
-								className="absolute top-full right-0 z-50 mt-2 w-48 rounded-2xl border border-border/80 bg-card/95 p-1.5 shadow-2xl backdrop-blur-xl md:hidden"
-							>
-								<a
-									href="#formats"
-									onClick={(event) => handleScrollToSection(event, "formats")}
-									className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-accent-silver transition-colors hover:bg-surface-elevated hover:text-foreground"
-								>
-									<LayoutGridIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
-									Formats
-								</a>
-								<a
-									href="#stickers"
-									onClick={(event) => handleScrollToSection(event, "stickers")}
-									className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-accent-silver transition-colors hover:bg-surface-elevated hover:text-foreground"
-								>
-									<SparklesIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
-									Stickers
-								</a>
-								<button
-									type="button"
-									onClick={() => {
-										setOpenMenu(null);
-										onOpenPrivacy();
-									}}
-									className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium text-accent-silver transition-colors hover:bg-surface-elevated hover:text-foreground"
-								>
-									<ShieldCheckIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
-									Privacy
-								</button>
-							</div>
+								activeSection={activeSection}
+								alignClass="right-0 md:hidden"
+								onSelectSection={handleScrollToSection}
+								onOpenPrivacy={onOpenPrivacy}
+								onClose={handleCloseMenu}
+							/>
 						) : null}
 					</div>
 				</div>
 			</header>
 
-			{/* Floating Frosted Glass Capsule (morphs in smoothly on scroll, nmrisrl-v4 / threadfx style) */}
+			{/* Floating Frosted Glass Capsule (morphs in smoothly on scroll) */}
 			<div
 				aria-hidden={!isFloating}
 				className={cn(
@@ -341,34 +388,26 @@ export const BoothHeader = memo(function BoothHeader({
 
 					{/* Desktop inline capsule links */}
 					<nav aria-label="Floating navigation" className="hidden items-center gap-0.5 sm:flex">
-						<a
-							href="#formats"
-							tabIndex={isFloating ? 0 : -1}
-							aria-current={activeSection === "formats" ? "location" : undefined}
-							onClick={(event) => handleScrollToSection(event, "formats")}
-							className={cn(
-								"rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
-								activeSection === "formats"
-									? "border border-white/15 bg-surface-elevated text-foreground"
-									: "border border-transparent text-muted-foreground hover:text-foreground",
-							)}
-						>
-							Formats
-						</a>
-						<a
-							href="#stickers"
-							tabIndex={isFloating ? 0 : -1}
-							aria-current={activeSection === "stickers" ? "location" : undefined}
-							onClick={(event) => handleScrollToSection(event, "stickers")}
-							className={cn(
-								"rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
-								activeSection === "stickers"
-									? "border border-white/15 bg-surface-elevated text-foreground"
-									: "border border-transparent text-muted-foreground hover:text-foreground",
-							)}
-						>
-							Stickers
-						</a>
+						{LANDING_SECTION_LINKS.map((link) => {
+							const isActive = activeSection === link.id;
+							return (
+								<a
+									key={link.id}
+									href={link.href}
+									tabIndex={isFloating ? 0 : -1}
+									aria-current={isActive ? "location" : undefined}
+									onClick={(event) => handleScrollToSection(event, link.id)}
+									className={cn(
+										"rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
+										isActive
+											? "border border-white/15 bg-surface-elevated text-foreground"
+											: "border border-transparent text-muted-foreground hover:text-foreground",
+									)}
+								>
+									{link.label}
+								</a>
+							);
+						})}
 						<button
 							type="button"
 							tabIndex={isFloating ? 0 : -1}
@@ -394,13 +433,7 @@ export const BoothHeader = memo(function BoothHeader({
 								: "border-transparent bg-surface/80 text-muted-foreground hover:text-foreground",
 						)}
 					>
-						<span>
-							{activeSection === "stickers"
-								? "Stickers"
-								: activeSection === "formats"
-									? "Formats"
-									: "Menu"}
-						</span>
+						<span>{activeSectionLabel}</span>
 						<ChevronDownIcon
 							aria-hidden="true"
 							className={cn(
@@ -417,54 +450,19 @@ export const BoothHeader = memo(function BoothHeader({
 						className="booth-tactile h-7 rounded-full px-3 text-xs font-semibold"
 					>
 						<CameraIcon data-icon="inline-start" aria-hidden="true" />
-						<span className="hidden sm:inline">Open Camera</span>
-						<span className="sm:hidden">Camera</span>
+						<span className="hidden sm:inline">Open Booth</span>
+						<span className="sm:hidden">Booth</span>
 					</Button>
 
-					{/* Floating Mobile Dropdown Panel */}
 					{isFloatingMenuOpen ? (
-						<div
+						<MobileNavDropdown
 							id="floating-mobile-nav"
-							className="absolute top-full left-1/2 z-50 mt-2 w-48 -translate-x-1/2 rounded-2xl border border-border/80 bg-card/95 p-1.5 shadow-2xl backdrop-blur-xl sm:hidden"
-						>
-							<a
-								href="#formats"
-								onClick={(event) => handleScrollToSection(event, "formats")}
-								className={cn(
-									"flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium transition-colors",
-									activeSection === "formats"
-										? "bg-surface-elevated text-foreground"
-										: "text-accent-silver hover:bg-surface-elevated hover:text-foreground",
-								)}
-							>
-								<LayoutGridIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
-								Formats
-							</a>
-							<a
-								href="#stickers"
-								onClick={(event) => handleScrollToSection(event, "stickers")}
-								className={cn(
-									"flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium transition-colors",
-									activeSection === "stickers"
-										? "bg-surface-elevated text-foreground"
-										: "text-accent-silver hover:bg-surface-elevated hover:text-foreground",
-								)}
-							>
-								<SparklesIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
-								Stickers
-							</a>
-							<button
-								type="button"
-								onClick={() => {
-									setOpenMenu(null);
-									onOpenPrivacy();
-								}}
-								className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium text-accent-silver transition-colors hover:bg-surface-elevated hover:text-foreground"
-							>
-								<ShieldCheckIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
-								Privacy
-							</button>
-						</div>
+							activeSection={activeSection}
+							alignClass="left-1/2 -translate-x-1/2 sm:hidden"
+							onSelectSection={handleScrollToSection}
+							onOpenPrivacy={onOpenPrivacy}
+							onClose={handleCloseMenu}
+						/>
 					) : null}
 				</div>
 			</div>
