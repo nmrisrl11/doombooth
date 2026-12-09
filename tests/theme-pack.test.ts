@@ -43,4 +43,16 @@ describe("doomsday theme pack", () => {
 		expect(findFilterById("incursion-glitch", CORE_FILTERS).id).toBe("incursion-glitch");
 		expect(findFilterById("unknown-filter", CORE_FILTERS).id).toBe("natural");
 	});
+
+	it("provides a valid Suit Up standee template with SVG cutout and normalized face opening", () => {
+		const suit = DOOMSDAY_THEME.suitTemplate;
+		expect(suit).toBeDefined();
+		if (!suit) return;
+		expect(suit.svg).toContain('xmlns="http://www.w3.org/2000/svg"');
+		expect(suit.svg).toContain('viewBox="0 0 1080 1350"');
+		expect(suit.faceOpening.cx).toBeGreaterThan(0);
+		expect(suit.faceOpening.cx).toBeLessThan(1);
+		expect(suit.faceOpening.cy).toBeGreaterThan(0);
+		expect(suit.faceOpening.cy).toBeLessThan(1);
+	});
 });

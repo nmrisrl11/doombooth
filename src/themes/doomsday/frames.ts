@@ -1,39 +1,10 @@
-import { traceRoundedRect } from "@/lib/canvas-utils";
+import { drawBottomWatermark, traceRoundedRect } from "@/lib/canvas-utils";
 import { computeCoverCrop } from "@/lib/layouts";
 import type { FrameDefinition, FrameDrawContext } from "@/themes/types";
 
 const FONT_DISPLAY = '"Oswald Variable", "Oswald", sans-serif';
 const FONT_REGAL = '"Cinzel Variable", "Cinzel", serif';
-const FONT_SANS = '"Plus Jakarta Sans Variable", "Plus Jakarta Sans", sans-serif';
 const FONT_MONO = '"JetBrains Mono Variable", "JetBrains Mono", monospace';
-
-/**
- * Renders a discreet, smart low-opacity DOOMBOOTH site credit centered
- * inside the dedicated bottom margin strictly below `layout.footerRect`.
- */
-function drawBottomWatermark(
-	ctx: CanvasRenderingContext2D,
-	layout: FrameDrawContext["layout"],
-	watermark: string,
-): void {
-	if (!watermark) return;
-	const { footerRect } = layout;
-	const footerBottom = footerRect.y + footerRect.height;
-	const bottomMargin = layout.height - footerBottom;
-	const watermarkY = footerBottom + Math.max(12, bottomMargin * 0.52);
-	const isStrip = layout.id === "strip-4";
-
-	ctx.save();
-	ctx.textAlign = "center";
-	ctx.textBaseline = "middle";
-	ctx.shadowColor = "rgba(0, 0, 0, 0.75)";
-	ctx.shadowBlur = 4;
-	ctx.shadowOffsetY = 1;
-	ctx.fillStyle = "rgba(226, 232, 240, 0.38)";
-	ctx.font = `500 ${isStrip ? 11 : 15}px ${FONT_SANS}`;
-	ctx.fillText(watermark, layout.width / 2, watermarkY, footerRect.width - 16);
-	ctx.restore();
-}
 
 function drawCoverBackdrop(
 	context: FrameDrawContext,
@@ -122,11 +93,13 @@ function drawCinematicPosterOverlay(
 	}
 
 	// 2. Single clean hairline hugging each photo slot's exact radius
-	ctx.strokeStyle = options.slotBorderColor;
-	ctx.lineWidth = isStrip ? 1.5 : 2;
-	for (const slot of layout.slots) {
-		traceRoundedRect(ctx, slot);
-		ctx.stroke();
+	if (layout.id !== "suit-4-5") {
+		ctx.strokeStyle = options.slotBorderColor;
+		ctx.lineWidth = isStrip ? 1.5 : 2;
+		for (const slot of layout.slots) {
+			traceRoundedRect(ctx, slot);
+			ctx.stroke();
+		}
 	}
 
 	// 3. Adaptive dark legibility gradient scrim behind footer text
@@ -255,10 +228,12 @@ function drawComicSplashOverlay(context: FrameDrawContext): void {
 	const cx = footerRect.x + footerRect.width / 2;
 
 	ctx.save();
-	ctx.strokeStyle = "#090b0a";
-	ctx.lineWidth = isStrip ? 4 : 5;
-	for (const slot of layout.slots) {
-		ctx.strokeRect(slot.x, slot.y, slot.width, slot.height);
+	if (layout.id !== "suit-4-5") {
+		ctx.strokeStyle = "#090b0a";
+		ctx.lineWidth = isStrip ? 4 : 5;
+		for (const slot of layout.slots) {
+			ctx.strokeRect(slot.x, slot.y, slot.width, slot.height);
+		}
 	}
 
 	const effectiveTitle = titleText.toUpperCase();

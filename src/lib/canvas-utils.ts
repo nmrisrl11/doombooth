@@ -1,4 +1,7 @@
-import type { Rect } from "@/themes/types";
+import type { LayoutPreset, Rect } from "@/themes/types";
+
+const WATERMARK_FONT_SANS =
+	'"Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif';
 
 /**
  * Traces a rectangle (or rounded rectangle when radius > 0) onto a Canvas 2D context.
@@ -56,4 +59,32 @@ export function loadDecodedImage(
 		img.onerror = () => reject(new Error(errorMessage));
 		img.src = src;
 	});
+}
+
+/**
+ * Draws the subtle fixed site credit watermark strictly below `layout.footerRect`.
+ * Shared between themed frames and watermark-only modes (e.g., Suit Up).
+ */
+export function drawBottomWatermark(
+	ctx: CanvasRenderingContext2D,
+	layout: LayoutPreset,
+	watermark: string,
+): void {
+	if (!watermark) return;
+	const { footerRect } = layout;
+	const footerBottom = footerRect.y + footerRect.height;
+	const bottomMargin = layout.height - footerBottom;
+	const watermarkY = footerBottom + Math.max(12, bottomMargin * 0.52);
+	const isStrip = layout.id === "strip-4";
+
+	ctx.save();
+	ctx.textAlign = "center";
+	ctx.textBaseline = "middle";
+	ctx.shadowColor = "rgba(0, 0, 0, 0.75)";
+	ctx.shadowBlur = 4;
+	ctx.shadowOffsetY = 1;
+	ctx.fillStyle = "rgba(226, 232, 240, 0.4)";
+	ctx.font = `500 ${isStrip ? 11 : 15}px ${WATERMARK_FONT_SANS}`;
+	ctx.fillText(watermark, layout.width / 2, watermarkY, footerRect.width - 16);
+	ctx.restore();
 }

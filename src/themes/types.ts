@@ -1,4 +1,4 @@
-export type LayoutId = "strip-4" | "story-9-16" | "poster-4-5" | "grid-2-2";
+export type LayoutId = "strip-4" | "story-9-16" | "poster-4-5" | "grid-2-2" | "suit-4-5";
 
 export type BoothStep = "hero" | "capture" | "studio";
 
@@ -128,6 +128,36 @@ export interface StickerDefinition {
 	readonly svg: string;
 }
 
+export interface PhotoTransform {
+	/** Horizontal pan offset normalized to slot width (`-0.5..0.5`). */
+	readonly offsetX: number;
+	/** Vertical pan offset normalized to slot height (`-0.5..0.5`). */
+	readonly offsetY: number;
+	/** Zoom multiplier (`0.65..2.4`, default `1`). */
+	readonly scale: number;
+	/** Clockwise rotation in degrees (`-30..30`, default `0`). */
+	readonly rotation: number;
+}
+
+export interface SuitFaceOpening {
+	readonly cx: number;
+	readonly cy: number;
+	readonly rx: number;
+	readonly ry: number;
+}
+
+export interface SuitTemplateDefinition {
+	readonly id: string;
+	readonly name: string;
+	readonly description: string;
+	/** Optional same-origin transparent raster cutout (e.g. `/images/suits/monarch-suit.webp`). */
+	readonly imageSrc?: string;
+	/** Self-contained SVG cutout (`viewBox="0 0 1080 1350"`) with transparent face opening. */
+	readonly svg: string;
+	/** Normalized face cutout ellipse (`0..1` of canvas) for live viewfinder guide & framing. */
+	readonly faceOpening: SuitFaceOpening;
+}
+
 export interface StampPreset {
 	readonly id: string;
 	readonly label: string;
@@ -148,4 +178,5 @@ export interface ThemePack {
 	readonly filters: readonly FilterDefinition[];
 	readonly stickers: readonly StickerDefinition[];
 	readonly stamps: readonly StampPreset[];
+	readonly suitTemplate?: SuitTemplateDefinition;
 }

@@ -7,10 +7,27 @@ import type {
 	BoothStep,
 	CapturedPhoto,
 	LayoutId,
+	PhotoTransform,
 	PlacedSticker,
 	StickerDefinition,
 	ThemePack,
 } from "@/themes/types";
+
+export const DEFAULT_PHOTO_TRANSFORM: PhotoTransform = {
+	offsetX: 0,
+	offsetY: 0,
+	scale: 1,
+	rotation: 0,
+};
+
+export const PHOTO_TRANSFORM_BOUNDS = {
+	minOffset: -0.5,
+	maxOffset: 0.5,
+	minScale: 0.65,
+	maxScale: 2.4,
+	minRotation: -30,
+	maxRotation: 30,
+} as const;
 
 function revokePhotoIfObjectUrl(photo: CapturedPhoto | null | undefined): void {
 	if (
@@ -49,6 +66,7 @@ export interface BoothState {
 	readonly titleText: string;
 	readonly stampText: string;
 	readonly showStamp: boolean;
+	readonly photoTransform: PhotoTransform;
 	readonly stickers: readonly PlacedSticker[];
 	readonly selectedStickerId: string | null;
 
@@ -62,6 +80,8 @@ export interface BoothState {
 	setTitleText: (text: string) => void;
 	setStampText: (text: string) => void;
 	setShowStamp: (show: boolean) => void;
+	setPhotoTransform: (patch: Partial<PhotoTransform>) => void;
+	resetPhotoTransform: () => void;
 	addSticker: (sticker: Pick<StickerDefinition, "id" | "defaultScale">) => string | null;
 	updateSticker: (id: string, patch: StickerPatch) => void;
 	toggleStickerFlipX: (id: string) => void;
@@ -82,6 +102,7 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 		titleText: theme.defaultTitleText,
 		stampText: theme.defaultStampText,
 		showStamp: true,
+		photoTransform: DEFAULT_PHOTO_TRANSFORM,
 		stickers: [],
 		selectedStickerId: null,
 
@@ -102,7 +123,7 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 				(_, idx) => current.slots[idx] ?? null,
 			);
 
-			set({ layoutId, slots: nextSlots });
+			set({ layoutId, slots: nextSlots, photoTransform: DEFAULT_PHOTO_TRANSFORM });
 		},
 
 		setSlotPhoto: (index, photo) => {
@@ -140,7 +161,7 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 			for (const slot of current.slots) {
 				revokePhotoIfObjectUrl(slot);
 			}
-			set({ slots: createEmptySlots(current.layoutId) });
+			set({ slots: createEmptySlots(current.layoutId), photoTransform: DEFAULT_PHOTO_TRANSFORM });
 		},
 
 		setFrameId: (frameId) => set({ frameId }),
@@ -152,6 +173,42 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 		setStampText: (text) => set({ stampText: text.slice(0, APP_CONFIG.maxStampLength) }),
 
 		setShowStamp: (showStamp) => set({ showStamp }),
+
+		setPhotoTransform: (patch) =>
+			set((state) => ({
+				photoTransform: {
+					offsetX:
+						patch.offsetX !== undefined
+							? clamp(
+									patch.offsetX,
+									PHOTO_TRANSFORM_BOUNDS.minOffset,
+									PHOTO_TRANSFORM_BOUNDS.maxOffset,
+								)
+							: state.photoTransform.offsetX,
+					offsetY:
+						patch.offsetY !== undefined
+							? clamp(
+									patch.offsetY,
+									PHOTO_TRANSFORM_BOUNDS.minOffset,
+									PHOTO_TRANSFORM_BOUNDS.maxOffset,
+								)
+							: state.photoTransform.offsetY,
+					scale:
+						patch.scale !== undefined
+							? clamp(patch.scale, PHOTO_TRANSFORM_BOUNDS.minScale, PHOTO_TRANSFORM_BOUNDS.maxScale)
+							: state.photoTransform.scale,
+					rotation:
+						patch.rotation !== undefined
+							? clamp(
+									patch.rotation,
+									PHOTO_TRANSFORM_BOUNDS.minRotation,
+									PHOTO_TRANSFORM_BOUNDS.maxRotation,
+								)
+							: state.photoTransform.rotation,
+				},
+			})),
+
+		resetPhotoTransform: () => set({ photoTransform: DEFAULT_PHOTO_TRANSFORM }),
 
 		addSticker: (stickerDef) => {
 			const current = get();
@@ -260,6 +317,7 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 				titleText: theme.defaultTitleText,
 				stampText: theme.defaultStampText,
 				showStamp: true,
+				photoTransform: DEFAULT_PHOTO_TRANSFORM,
 				stickers: [],
 				selectedStickerId: null,
 			});

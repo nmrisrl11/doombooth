@@ -1,4 +1,4 @@
-import { loadDecodedImage, traceRoundedRect } from "@/lib/canvas-utils";
+import { drawBottomWatermark, loadDecodedImage, traceRoundedRect } from "@/lib/canvas-utils";
 import { findFilterById } from "@/lib/filters";
 import { computeCoverCrop, computeStickerCanvasGeometry, getLayoutPreset } from "@/lib/layouts";
 import { loadSvgImage } from "@/lib/svg-loader";
@@ -6,9 +6,11 @@ import type {
 	CapturedPhoto,
 	FrameDefinition,
 	LayoutId,
+	PhotoTransform,
 	PlacedSticker,
 	Rect,
 	StickerDefinition,
+	SuitTemplateDefinition,
 	ThemePack,
 } from "@/themes/types";
 
@@ -21,6 +23,8 @@ export interface RenderBoothOptions {
 	readonly titleText?: string;
 	readonly stampText: string;
 	readonly showStamp: boolean;
+	/** Optional face/photo fit transform applied inside slots (used by Suit Up mode). */
+	readonly photoTransform?: PhotoTransform;
 	readonly stickers?: readonly PlacedSticker[];
 	/** Draw placed stickers onto the canvas (true for PNG export, false when DOM overlay handles them). */
 	readonly includeStickers?: boolean;
@@ -57,6 +61,30 @@ async function waitForFonts(): Promise<void> {
 
 const backdropImageCache = new Map<string, Promise<HTMLImageElement | null>>();
 const stickerImageCache = new Map<string, Promise<HTMLImageElement | null>>();
+const photoImageCache = new Map<string, Promise<HTMLImageElement | null>>();
+const MAX_CACHED_PHOTOS = 12;
+
+function loadCachedPhotoImage(src: string): Promise<HTMLImageElement | null> {
+	const existing = photoImageCache.get(src);
+	if (existing) return existing;
+
+	if (photoImageCache.size >= MAX_CACHED_PHOTOS) {
+		const oldestKey = photoImageCache.keys().next().value;
+		if (oldestKey) {
+			photoImageCache.delete(oldestKey);
+		}
+	}
+
+	const promise = loadDecodedImage(
+		src,
+		"Failed to load captured photo for canvas rendering.",
+	).catch(() => {
+		photoImageCache.delete(src);
+		return null;
+	});
+	photoImageCache.set(src, promise);
+	return promise;
+}
 
 function loadBackdropImage(src: string): Promise<HTMLImageElement | null> {
 	const existing = backdropImageCache.get(src);
@@ -88,6 +116,16 @@ async function loadStickerAsset(def: StickerDefinition): Promise<HTMLImageElemen
 		if (raster) return raster;
 	}
 	return loadSvgImage(def.id, def.svg).catch(() => null);
+}
+
+async function loadSuitOverlayAsset(
+	suit: SuitTemplateDefinition,
+): Promise<HTMLImageElement | null> {
+	if (suit.imageSrc) {
+		const raster = await loadBackdropImage(suit.imageSrc);
+		if (raster) return raster;
+	}
+	return loadSvgImage(`suit-${suit.id}`, suit.svg).catch(() => null);
 }
 
 function drawEmptySlotPlaceholder(
@@ -137,6 +175,7 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 		titleText,
 		stampText,
 		showStamp,
+		photoTransform,
 		stickers = [],
 		includeStickers = true,
 		targetCanvas,
@@ -145,6 +184,7 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 	} = options;
 
 	const layout = getLayoutPreset(layoutId);
+	const isSuitMode = layoutId === "suit-4-5";
 	const frame = findFrameById(frameId, theme.frames);
 	const filter = findFilterById(filterId, theme.filters);
 	const effectiveTitle = showStamp ? (titleText ?? theme.defaultTitleText).trim() : "";
@@ -152,31 +192,32 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 
 	// Start font readiness, backdrop image, photo decoding, and sticker SVG loading in parallel.
 	const fontsPromise = waitForFonts();
-	const backdropPromise = frame.backdropSrc
-		? loadBackdropImage(frame.backdropSrc)
-		: Promise.resolve(null);
+	const backdropPromise =
+		!isSuitMode && frame.backdropSrc ? loadBackdropImage(frame.backdropSrc) : Promise.resolve(null);
+	const suitOverlayPromise =
+		isSuitMode && theme.suitTemplate
+			? loadSuitOverlayAsset(theme.suitTemplate)
+			: Promise.resolve(null);
 
 	const photoPromises = layout.slots.map((_, index) => {
 		const photo = slots[index];
-		return photo
-			? loadDecodedImage(photo.src, "Failed to load captured photo for canvas rendering.").catch(
-					() => null,
-				)
-			: Promise.resolve(null);
+		return photo ? loadCachedPhotoImage(photo.src) : Promise.resolve(null);
 	});
 
 	const stickerMap = buildStickerMap(theme.stickers);
-	const stickerImagePromises = includeStickers
-		? stickers.map((placed) => {
-				const def = stickerMap.get(placed.stickerId);
-				if (!def) return Promise.resolve(null);
-				return loadStickerAsset(def);
-			})
-		: [];
+	const stickerImagePromises =
+		includeStickers && !isSuitMode
+			? stickers.map((placed) => {
+					const def = stickerMap.get(placed.stickerId);
+					if (!def) return Promise.resolve(null);
+					return loadStickerAsset(def);
+				})
+			: [];
 
-	const [, loadedBackdrop, loadedPhotos, loadedStickers] = await Promise.all([
+	const [, loadedBackdrop, loadedSuitOverlay, loadedPhotos, loadedStickers] = await Promise.all([
 		fontsPromise,
 		backdropPromise,
+		suitOverlayPromise,
 		Promise.all(photoPromises),
 		Promise.all(stickerImagePromises),
 	]);
@@ -212,10 +253,15 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 		backdropImage: loadedBackdrop,
 	};
 
-	// 1. Frame background
-	frame.drawBackground(frameContext);
+	// 1. Frame background (Suit Up uses a clean obsidian base; its suit + backdrop asset owns the canvas)
+	if (isSuitMode) {
+		ctx.fillStyle = "#050807";
+		ctx.fillRect(0, 0, layout.width, layout.height);
+	} else {
+		frame.drawBackground(frameContext);
+	}
 
-	// 2. Photo slots with centered `cover` crop + active filter
+	// 2. Photo slots with centered `cover` crop (+ active filter for standard formats)
 	for (let i = 0; i < layout.slots.length; i++) {
 		if (signal?.aborted) {
 			throw new DOMException("Canvas render aborted", "AbortError");
@@ -223,7 +269,7 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 
 		const baseSlotRect = layout.slots[i];
 		const slotRect =
-			frame.slotRadiusOverride !== undefined
+			!isSuitMode && frame.slotRadiusOverride !== undefined
 				? { ...baseSlotRect, radius: frame.slotRadiusOverride }
 				: baseSlotRect;
 		const img = loadedPhotos[i];
@@ -238,23 +284,54 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 			const crop = computeCoverCrop(srcW, srcH, slotRect.width, slotRect.height);
 
 			ctx.save();
-			if ("filter" in ctx && filter.cssFilter !== "none") {
+			if (!isSuitMode && "filter" in ctx && filter.cssFilter !== "none") {
 				ctx.filter = filter.cssFilter;
 			}
-			ctx.drawImage(
-				img,
-				crop.sx,
-				crop.sy,
-				crop.sWidth,
-				crop.sHeight,
-				slotRect.x,
-				slotRect.y,
-				slotRect.width,
-				slotRect.height,
-			);
+			const hasTransform =
+				photoTransform !== undefined &&
+				(photoTransform.offsetX !== 0 ||
+					photoTransform.offsetY !== 0 ||
+					photoTransform.scale !== 1 ||
+					photoTransform.rotation !== 0);
+			if (hasTransform) {
+				const cx = slotRect.x + slotRect.width / 2 + photoTransform.offsetX * slotRect.width;
+				const cy = slotRect.y + slotRect.height / 2 + photoTransform.offsetY * slotRect.height;
+				ctx.translate(cx, cy);
+				if (photoTransform.rotation !== 0) {
+					ctx.rotate((photoTransform.rotation * Math.PI) / 180);
+				}
+				if (photoTransform.scale !== 1) {
+					ctx.scale(photoTransform.scale, photoTransform.scale);
+				}
+				ctx.drawImage(
+					img,
+					crop.sx,
+					crop.sy,
+					crop.sWidth,
+					crop.sHeight,
+					-slotRect.width / 2,
+					-slotRect.height / 2,
+					slotRect.width,
+					slotRect.height,
+				);
+			} else {
+				ctx.drawImage(
+					img,
+					crop.sx,
+					crop.sy,
+					crop.sWidth,
+					crop.sHeight,
+					slotRect.x,
+					slotRect.y,
+					slotRect.width,
+					slotRect.height,
+				);
+			}
 			ctx.restore();
 
-			filter.applyToSlot?.(ctx, slotRect);
+			if (!isSuitMode) {
+				filter.applyToSlot?.(ctx, slotRect);
+			}
 		} else {
 			drawEmptySlotPlaceholder(ctx, slotRect, i, theme);
 		}
@@ -266,11 +343,22 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 		}
 	}
 
-	// 3. Frame overlay (borders, HUD ticks, watermark & stamp text)
-	frame.drawOverlay(frameContext);
+	// 2b. Optional Suit Up foreground cutout (armored hood & cloak composited over the photo slot)
+	if (loadedSuitOverlay) {
+		ctx.save();
+		ctx.drawImage(loadedSuitOverlay, 0, 0, layout.width, layout.height);
+		ctx.restore();
+	}
 
-	// 4. Placed vector stickers (pixel-aligned to normalized 0..1 coordinates)
-	if (includeStickers && stickers.length > 0) {
+	// 3. Frame overlay (standard formats) OR subtle bottom watermark only (Suit Up mode)
+	if (isSuitMode) {
+		drawBottomWatermark(ctx, layout, theme.watermark);
+	} else {
+		frame.drawOverlay(frameContext);
+	}
+
+	// 4. Placed vector stickers (standard formats only)
+	if (includeStickers && !isSuitMode && stickers.length > 0) {
 		for (let i = 0; i < stickers.length; i++) {
 			const placed = stickers[i];
 			const def = stickerMap.get(placed.stickerId);

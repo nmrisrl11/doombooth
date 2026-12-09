@@ -14,7 +14,7 @@ function rectsOverlap(a: Rect, b: Rect): boolean {
 }
 
 describe("layout presets", () => {
-	it("defines exact target export dimensions for all four layouts", () => {
+	it("defines exact target export dimensions for all five layouts", () => {
 		expect(getLayoutPreset("strip-4")).toMatchObject({
 			width: 600,
 			height: 1800,
@@ -34,6 +34,11 @@ describe("layout presets", () => {
 			width: 1080,
 			height: 1080,
 			slotCount: 4,
+		});
+		expect(getLayoutPreset("suit-4-5")).toMatchObject({
+			width: 1080,
+			height: 1350,
+			slotCount: 1,
 		});
 	});
 
