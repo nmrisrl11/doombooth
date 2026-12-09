@@ -57,6 +57,12 @@ export const BoothFooter = memo(function BoothFooter({
 						>
 							Formats
 						</a>
+						<a
+							href="#stickers"
+							className="transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+						>
+							Stickers
+						</a>
 						<button
 							type="button"
 							onClick={onOpenPrivacy}

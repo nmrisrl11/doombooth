@@ -86,7 +86,6 @@ export function App() {
 					canEnterStudio={canEnterStudio}
 					onNavigate={handleNavigate}
 					onOpenCamera={handleOpenCamera}
-					onOpenUpload={handleOpenUpload}
 					onOpenPrivacy={handleOpenPrivacy}
 				/>
 

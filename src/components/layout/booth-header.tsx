@@ -3,7 +3,7 @@ import {
 	ChevronDownIcon,
 	LayoutGridIcon,
 	ShieldCheckIcon,
-	UploadIcon,
+	SparklesIcon,
 } from "lucide-react";
 import { Fragment, memo, useCallback, useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
@@ -16,7 +16,6 @@ interface BoothHeaderProps {
 	readonly canEnterStudio: boolean;
 	readonly onNavigate: (step: BoothStep) => void;
 	readonly onOpenCamera: () => void;
-	readonly onOpenUpload: () => void;
 	readonly onOpenPrivacy: () => void;
 }
 
@@ -32,6 +31,7 @@ const WORKFLOW_STEPS: readonly {
 const FLOAT_SCROLL_THRESHOLD = 180;
 
 type OpenMenu = "docked" | "floating" | null;
+type ActiveSection = "" | "formats" | "stickers";
 
 function getScrollBehavior(): ScrollBehavior {
 	if (typeof window === "undefined") return "auto";
@@ -43,11 +43,10 @@ export const BoothHeader = memo(function BoothHeader({
 	canEnterStudio,
 	onNavigate,
 	onOpenCamera,
-	onOpenUpload,
 	onOpenPrivacy,
 }: BoothHeaderProps) {
 	const [isFloating, setIsFloating] = useState(false);
-	const [formatsInView, setFormatsInView] = useState(false);
+	const [activeSection, setActiveSection] = useState<ActiveSection>("");
 	const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
 
 	useEffect(() => {
@@ -58,10 +57,15 @@ export const BoothHeader = memo(function BoothHeader({
 			setIsFloating(shouldFloat);
 			setOpenMenu((prev) => (prev === (shouldFloat ? "docked" : "floating") ? null : prev));
 
+			const focalLine = window.innerHeight * 0.42;
+			const stickersEl = document.getElementById("stickers");
 			const formatsEl = document.getElementById("formats");
-			if (formatsEl) {
-				const rect = formatsEl.getBoundingClientRect();
-				setFormatsInView(rect.top <= window.innerHeight * 0.42);
+			if (stickersEl && stickersEl.getBoundingClientRect().top <= focalLine) {
+				setActiveSection("stickers");
+			} else if (formatsEl && formatsEl.getBoundingClientRect().top <= focalLine) {
+				setActiveSection("formats");
+			} else {
+				setActiveSection("");
 			}
 		};
 
@@ -105,16 +109,21 @@ export const BoothHeader = memo(function BoothHeader({
 		}
 	}, [onNavigate, step]);
 
-	const handleScrollToFormats = useCallback((event: React.MouseEvent<HTMLAnchorElement>) => {
-		const target = document.getElementById("formats");
-		if (!target) return;
-		event.preventDefault();
-		setOpenMenu(null);
-		target.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
-		if (window.location.hash !== "#formats") {
-			window.history.replaceState(null, "", "#formats");
-		}
-	}, []);
+	const handleScrollToSection = useCallback(
+		(event: React.MouseEvent<HTMLAnchorElement>, sectionId: "formats" | "stickers") => {
+			const target = document.getElementById(sectionId);
+			if (!target) return;
+			event.preventDefault();
+			setOpenMenu(null);
+			setActiveSection(sectionId);
+			target.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
+			const hash = `#${sectionId}`;
+			if (window.location.hash !== hash) {
+				window.history.replaceState(null, "", hash);
+			}
+		},
+		[],
+	);
 
 	// Capture & Studio steps: sleek, compact sticky header with 01 Capture / 02 Studio stepper
 	if (step !== "hero") {
@@ -214,18 +223,18 @@ export const BoothHeader = memo(function BoothHeader({
 						<nav aria-label="Primary navigation" className="hidden items-center gap-5 md:flex">
 							<a
 								href="#formats"
-								onClick={handleScrollToFormats}
+								onClick={(event) => handleScrollToSection(event, "formats")}
 								className="text-xs font-medium tracking-wide text-accent-silver/85 transition-colors hover:text-foreground"
 							>
 								Formats
 							</a>
-							<button
-								type="button"
-								onClick={onOpenUpload}
+							<a
+								href="#stickers"
+								onClick={(event) => handleScrollToSection(event, "stickers")}
 								className="text-xs font-medium tracking-wide text-accent-silver/85 transition-colors hover:text-foreground"
 							>
-								Upload
-							</button>
+								Stickers
+							</a>
 							<button
 								type="button"
 								onClick={onOpenPrivacy}
@@ -276,23 +285,20 @@ export const BoothHeader = memo(function BoothHeader({
 							>
 								<a
 									href="#formats"
-									onClick={handleScrollToFormats}
+									onClick={(event) => handleScrollToSection(event, "formats")}
 									className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-accent-silver transition-colors hover:bg-surface-elevated hover:text-foreground"
 								>
 									<LayoutGridIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
 									Formats
 								</a>
-								<button
-									type="button"
-									onClick={() => {
-										setOpenMenu(null);
-										onOpenUpload();
-									}}
-									className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium text-accent-silver transition-colors hover:bg-surface-elevated hover:text-foreground"
+								<a
+									href="#stickers"
+									onClick={(event) => handleScrollToSection(event, "stickers")}
+									className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-accent-silver transition-colors hover:bg-surface-elevated hover:text-foreground"
 								>
-									<UploadIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
-									Upload Photo
-								</button>
+									<SparklesIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
+									Stickers
+								</a>
 								<button
 									type="button"
 									onClick={() => {
@@ -338,25 +344,31 @@ export const BoothHeader = memo(function BoothHeader({
 						<a
 							href="#formats"
 							tabIndex={isFloating ? 0 : -1}
-							aria-current={formatsInView ? "location" : undefined}
-							onClick={handleScrollToFormats}
+							aria-current={activeSection === "formats" ? "location" : undefined}
+							onClick={(event) => handleScrollToSection(event, "formats")}
 							className={cn(
 								"rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
-								formatsInView
+								activeSection === "formats"
 									? "border border-white/15 bg-surface-elevated text-foreground"
 									: "border border-transparent text-muted-foreground hover:text-foreground",
 							)}
 						>
 							Formats
 						</a>
-						<button
-							type="button"
+						<a
+							href="#stickers"
 							tabIndex={isFloating ? 0 : -1}
-							onClick={onOpenUpload}
-							className="rounded-full border border-transparent px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+							aria-current={activeSection === "stickers" ? "location" : undefined}
+							onClick={(event) => handleScrollToSection(event, "stickers")}
+							className={cn(
+								"rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
+								activeSection === "stickers"
+									? "border border-white/15 bg-surface-elevated text-foreground"
+									: "border border-transparent text-muted-foreground hover:text-foreground",
+							)}
 						>
-							Upload
-						</button>
+							Stickers
+						</a>
 						<button
 							type="button"
 							tabIndex={isFloating ? 0 : -1}
@@ -382,7 +394,13 @@ export const BoothHeader = memo(function BoothHeader({
 								: "border-transparent bg-surface/80 text-muted-foreground hover:text-foreground",
 						)}
 					>
-						<span>{formatsInView ? "Formats" : "Menu"}</span>
+						<span>
+							{activeSection === "stickers"
+								? "Stickers"
+								: activeSection === "formats"
+									? "Formats"
+									: "Menu"}
+						</span>
 						<ChevronDownIcon
 							aria-hidden="true"
 							className={cn(
@@ -411,10 +429,10 @@ export const BoothHeader = memo(function BoothHeader({
 						>
 							<a
 								href="#formats"
-								onClick={handleScrollToFormats}
+								onClick={(event) => handleScrollToSection(event, "formats")}
 								className={cn(
 									"flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium transition-colors",
-									formatsInView
+									activeSection === "formats"
 										? "bg-surface-elevated text-foreground"
 										: "text-accent-silver hover:bg-surface-elevated hover:text-foreground",
 								)}
@@ -422,17 +440,19 @@ export const BoothHeader = memo(function BoothHeader({
 								<LayoutGridIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
 								Formats
 							</a>
-							<button
-								type="button"
-								onClick={() => {
-									setOpenMenu(null);
-									onOpenUpload();
-								}}
-								className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium text-accent-silver transition-colors hover:bg-surface-elevated hover:text-foreground"
+							<a
+								href="#stickers"
+								onClick={(event) => handleScrollToSection(event, "stickers")}
+								className={cn(
+									"flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium transition-colors",
+									activeSection === "stickers"
+										? "bg-surface-elevated text-foreground"
+										: "text-accent-silver hover:bg-surface-elevated hover:text-foreground",
+								)}
 							>
-								<UploadIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
-								Upload Photo
-							</button>
+								<SparklesIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
+								Stickers
+							</a>
 							<button
 								type="button"
 								onClick={() => {
