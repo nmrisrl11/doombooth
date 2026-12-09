@@ -13,6 +13,8 @@ export interface UseShareResult {
 	readonly errorMessage: string | null;
 	readonly downloadPng: (params: ExportRenderParams) => Promise<void>;
 	readonly sharePng: (params: ExportRenderParams) => Promise<void>;
+	readonly downloadBlob: (blob: Blob) => void;
+	readonly shareBlob: (blob: Blob) => Promise<void>;
 }
 
 function triggerBlobDownload(blob: Blob, filename: string, timers: Set<number>): void {
@@ -123,6 +125,56 @@ export function useShare(): UseShareResult {
 		[canWebShare, scheduleResetStatus],
 	);
 
+	const downloadBlob = useCallback(
+		(blob: Blob) => {
+			setErrorMessage(null);
+			const filename = formatExportFilename("doombooth");
+			triggerBlobDownload(blob, filename, timersRef.current);
+			setStatus("saved");
+			scheduleResetStatus();
+		},
+		[scheduleResetStatus],
+	);
+
+	const shareBlob = useCallback(
+		async (blob: Blob) => {
+			setStatus("exporting");
+			setErrorMessage(null);
+			try {
+				const filename = formatExportFilename("doombooth");
+				const file = new File([blob], filename, { type: "image/png" });
+
+				if (canWebShare && navigator.canShare({ files: [file] })) {
+					try {
+						await navigator.share({
+							title: APP_CONFIG.name,
+							text: APP_CONFIG.tagline,
+							files: [file],
+						});
+						setStatus("shared");
+						scheduleResetStatus();
+						return;
+					} catch (shareError: unknown) {
+						if (shareError instanceof DOMException && shareError.name === "AbortError") {
+							setStatus("idle");
+							return;
+						}
+					}
+				}
+
+				triggerBlobDownload(blob, filename, timersRef.current);
+				setStatus("saved");
+				scheduleResetStatus();
+			} catch (error: unknown) {
+				setStatus("error");
+				setErrorMessage(
+					error instanceof Error ? error.message : "Failed to share image. Please try again.",
+				);
+			}
+		},
+		[canWebShare, scheduleResetStatus],
+	);
+
 	return {
 		canWebShare,
 		status,
@@ -130,5 +182,7 @@ export function useShare(): UseShareResult {
 		errorMessage,
 		downloadPng,
 		sharePng,
+		downloadBlob,
+		shareBlob,
 	};
 }

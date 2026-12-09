@@ -2,91 +2,25 @@ import {
 	AlertCircleIcon,
 	ArrowLeftIcon,
 	CheckIcon,
-	DownloadIcon,
-	LoaderCircleIcon,
+	EyeIcon,
 	RotateCcwIcon,
 	Share2Icon,
 } from "lucide-react";
-import { memo, useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ExportPreviewDialog } from "@/components/studio/export-preview-dialog";
 import { StickerOverlay } from "@/components/studio/sticker-overlay";
 import { StudioToolDock } from "@/components/studio/studio-tool-dock";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { type ExportStatus, useShare } from "@/hooks/use-share";
+import { Card } from "@/components/ui/card";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { useShare } from "@/hooks/use-share";
 import { getLayoutPreset } from "@/lib/layouts";
 import { renderBoothCanvas } from "@/lib/renderer";
 import { preloadSvgStickers } from "@/lib/svg-loader";
 import { useBoothStore } from "@/store/booth-store";
 import { DOOMSDAY_THEME } from "@/themes/doomsday";
 import type { StickerDefinition } from "@/themes/types";
-
-interface ExportActionButtonsProps {
-	readonly status: ExportStatus;
-	readonly isExporting: boolean;
-	readonly onShare: () => void;
-	readonly onDownload: () => void;
-	readonly fullWidth?: boolean;
-}
-
-const ExportActionButtons = memo(function ExportActionButtons({
-	status,
-	isExporting,
-	onShare,
-	onDownload,
-	fullWidth = false,
-}: ExportActionButtonsProps) {
-	return (
-		<>
-			<Button
-				size={fullWidth ? "lg" : "sm"}
-				variant="outline"
-				disabled={isExporting}
-				onClick={onShare}
-				className={fullWidth ? "booth-tactile h-11 w-full" : "booth-tactile"}
-			>
-				{status === "shared" ? (
-					<>
-						<CheckIcon data-icon="inline-start" aria-hidden="true" className="text-accent-glow" />
-						Shared
-					</>
-				) : (
-					<>
-						<Share2Icon data-icon="inline-start" aria-hidden="true" />
-						Share
-					</>
-				)}
-			</Button>
-			<Button
-				size={fullWidth ? "lg" : "sm"}
-				disabled={isExporting}
-				onClick={onDownload}
-				className={fullWidth ? "booth-tactile h-11 w-full" : "booth-tactile"}
-			>
-				{isExporting ? (
-					<>
-						<LoaderCircleIcon
-							data-icon="inline-start"
-							aria-hidden="true"
-							className="animate-spin"
-						/>
-						Exporting...
-					</>
-				) : status === "saved" ? (
-					<>
-						<CheckIcon data-icon="inline-start" aria-hidden="true" />
-						Saved PNG
-					</>
-				) : (
-					<>
-						<DownloadIcon data-icon="inline-start" aria-hidden="true" />
-						Save Image
-					</>
-				)}
-			</Button>
-		</>
-	);
-});
 
 export function StudioView() {
 	const layoutId = useBoothStore((state) => state.layoutId);
@@ -115,6 +49,9 @@ export function StudioView() {
 	const layout = getLayoutPreset(layoutId);
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
 	const share = useShare();
+	const [previewOpen, setPreviewOpen] = useState(false);
+
+	const previewPhotoSrc = useMemo(() => slots.find(Boolean)?.src ?? null, [slots]);
 
 	// Preload theme SVGs once so 1-tap PNG export is instant.
 	useEffect(() => {
@@ -168,52 +105,58 @@ export function StudioView() {
 		[layoutId, slots, frameId, filterId, stampText, showStamp, stickers],
 	);
 
-	const handleDownload = useCallback(() => {
+	const handleOpenPreview = useCallback(() => {
 		selectSticker(null);
-		void share.downloadPng(exportParams);
-	}, [exportParams, selectSticker, share]);
+		setPreviewOpen(true);
+	}, [selectSticker]);
 
 	const handleShare = useCallback(() => {
 		selectSticker(null);
 		void share.sharePng(exportParams);
 	}, [exportParams, selectSticker, share]);
 
+	const handleShareBlob = useCallback(
+		(blob: Blob) => {
+			void share.shareBlob(blob);
+		},
+		[share],
+	);
+
+	const exportFooter = (
+		<div className="grid w-full grid-cols-[auto_1fr] gap-2.5">
+			<Button
+				size="lg"
+				variant="outline"
+				disabled={share.isExporting}
+				onClick={handleShare}
+				className="booth-tactile h-11 px-4"
+			>
+				{share.status === "shared" ? (
+					<>
+						<CheckIcon data-icon="inline-start" aria-hidden="true" className="text-accent-glow" />
+						Shared
+					</>
+				) : (
+					<>
+						<Share2Icon data-icon="inline-start" aria-hidden="true" />
+						Share
+					</>
+				)}
+			</Button>
+			<Button
+				size="lg"
+				disabled={share.isExporting}
+				onClick={handleOpenPreview}
+				className="booth-tactile h-11 w-full text-sm font-semibold"
+			>
+				<EyeIcon data-icon="inline-start" aria-hidden="true" />
+				Preview & Save
+			</Button>
+		</div>
+	);
+
 	return (
-		<section className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-4 py-5 sm:px-6 lg:py-6">
-			{/* Top Studio action strip */}
-			<div className="flex flex-wrap items-center justify-between gap-2">
-				<div className="flex items-center gap-2">
-					<Button
-						size="sm"
-						variant="outline"
-						onClick={() => setStep("capture")}
-						className="booth-tactile"
-					>
-						<ArrowLeftIcon data-icon="inline-start" aria-hidden="true" />
-						Retake Photos
-					</Button>
-					<Button
-						size="sm"
-						variant="ghost"
-						onClick={() => resetSession("capture")}
-						className="booth-tactile text-muted-foreground hover:text-foreground"
-					>
-						<RotateCcwIcon data-icon="inline-start" aria-hidden="true" />
-						New Booth
-					</Button>
-				</div>
-
-				{/* Desktop export actions (mobile uses the thumb-reach bar below the dock) */}
-				<div className="hidden items-center gap-2 lg:flex">
-					<ExportActionButtons
-						status={share.status}
-						isExporting={share.isExporting}
-						onShare={handleShare}
-						onDownload={handleDownload}
-					/>
-				</div>
-			</div>
-
+		<section className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-5 sm:px-6 lg:py-6">
 			{share.errorMessage ? (
 				<Alert variant="destructive">
 					<AlertCircleIcon aria-hidden="true" />
@@ -221,56 +164,102 @@ export function StudioView() {
 				</Alert>
 			) : null}
 
-			{/* Main 2-column Studio workspace */}
-			<div className="grid flex-1 items-start gap-6 lg:grid-cols-12">
-				{/* Left: Theatrical Floating Interactive Canvas Stage */}
-				<div className="relative flex flex-col items-center overflow-hidden rounded-2xl border border-border/70 bg-card/45 px-4 pt-4 pb-6 lg:col-span-7">
-					<div
-						aria-hidden="true"
-						className="booth-stage-glow pointer-events-none absolute inset-0"
-					/>
-					<div
-						aria-hidden="true"
-						className="booth-halftone pointer-events-none absolute inset-0 opacity-35"
-					/>
+			{/* Main equal-height 2-column Studio workspace (matches Capture rhythm) */}
+			<div className="grid flex-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+				{/* Left: Clean Darkroom Proof Stage Card */}
+				<Card className="flex h-full flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card/85 p-2 shadow-2xl ring-0 lg:col-span-7">
+					{/* Stage Header: Recessed Session Actions left, Live Format Spec right */}
+					<div className="flex flex-wrap items-center justify-between gap-2 px-0.5 pb-2">
+						<div className="inline-flex h-10 items-center gap-1 rounded-xl border border-border/75 bg-background/80 p-1">
+							<Tooltip>
+								<TooltipTrigger asChild>
+									<button
+										type="button"
+										onClick={() => setStep("capture")}
+										className="booth-tactile inline-flex h-8 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-accent-silver hover:bg-surface-elevated/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+									>
+										<ArrowLeftIcon aria-hidden="true" className="size-3.5" />
+										<span>Retake</span>
+									</button>
+								</TooltipTrigger>
+								<TooltipContent side="bottom">
+									Return to Capture & keep current photos
+								</TooltipContent>
+							</Tooltip>
 
-					<div className="relative z-10 mb-3 flex w-full items-center justify-between gap-2 text-xs">
-						<Badge variant="secondary" className="font-mono text-[11px] uppercase">
-							{layout.name} · {layout.width}×{layout.height}
-						</Badge>
-						<span className="text-muted-foreground">
+							<span aria-hidden="true" className="h-4 w-px bg-border/80" />
+
+							<Tooltip>
+								<TooltipTrigger asChild>
+									<button
+										type="button"
+										onClick={() => resetSession("capture")}
+										className="booth-tactile inline-flex h-8 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+									>
+										<RotateCcwIcon aria-hidden="true" className="size-3.5" />
+										<span>New Booth</span>
+									</button>
+								</TooltipTrigger>
+								<TooltipContent side="bottom">
+									Clear all photos and start a fresh session
+								</TooltipContent>
+							</Tooltip>
+						</div>
+
+						<div className="inline-flex items-center gap-2 pr-1.5 font-mono text-xs">
+							<span className="text-foreground uppercase">{layout.name}</span>
+							<span aria-hidden="true" className="text-border">
+								/
+							</span>
+							<span className="text-muted-foreground">
+								{layout.width}×{layout.height} px
+							</span>
+						</div>
+					</div>
+
+					{/* Concentric Matte Obsidian Proof Well: Card(16px) - p-2(8px) = 8px (rounded-lg) */}
+					<div className="relative flex min-h-88 flex-1 flex-col items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-[#050807] px-4 py-6 sm:px-6 sm:py-7">
+						<div
+							style={{ aspectRatio: `${layout.width} / ${layout.height}` }}
+							className="relative max-h-[58dvh] w-auto max-w-full overflow-hidden bg-[#070a09] ring-1 ring-white/10 lg:max-h-[64dvh]"
+						>
+							<canvas
+								ref={canvasRef}
+								width={layout.width}
+								height={layout.height}
+								aria-label={`Live ${layout.name} photobooth proof`}
+								className="block size-full"
+							/>
+							<StickerOverlay
+								stickers={stickers}
+								definitions={DOOMSDAY_THEME.stickers}
+								selectedStickerId={selectedStickerId}
+								onSelect={selectSticker}
+								onBringToFront={bringStickerToFront}
+								onUpdate={updateSticker}
+								onToggleFlipX={toggleStickerFlipX}
+								onRemove={removeSticker}
+							/>
+						</div>
+					</div>
+
+					{/* Minimal Proof Footer Bar */}
+					<div className="flex h-10 items-center justify-between gap-2 px-1.5 pt-2 text-xs text-muted-foreground">
+						<span className="truncate">
 							{stickers.length > 0
-								? "Drag to move · Corner handle to scale"
-								: "Pick a frame, filter, or sticker"}
+								? "Drag stickers to move · Corner handle to scale & rotate"
+								: "Exact print proof — exports at full resolution"}
+						</span>
+						<span className="shrink-0 font-mono text-[11px] text-accent-silver/80">
+							{stickers.length > 0
+								? `${stickers.length} sticker${stickers.length > 1 ? "s" : ""}`
+								: "PNG · 100% LOCAL"}
 						</span>
 					</div>
+				</Card>
 
-					<div
-						style={{ aspectRatio: `${layout.width} / ${layout.height}` }}
-						className="relative z-10 max-h-[60dvh] w-auto max-w-full overflow-hidden rounded-xl border border-accent-silver/25 bg-[#070a09] shadow-[0_24px_64px_rgba(0,0,0,0.75)] lg:max-h-[68dvh]"
-					>
-						<canvas
-							ref={canvasRef}
-							width={layout.width}
-							height={layout.height}
-							aria-label={`Live ${layout.name} photobooth preview`}
-							className="block size-full"
-						/>
-						<StickerOverlay
-							stickers={stickers}
-							definitions={DOOMSDAY_THEME.stickers}
-							selectedStickerId={selectedStickerId}
-							onSelect={selectSticker}
-							onBringToFront={bringStickerToFront}
-							onUpdate={updateSticker}
-							onToggleFlipX={toggleStickerFlipX}
-							onRemove={removeSticker}
-						/>
-					</div>
-				</div>
-
-				{/* Right / Bottom: Responsive Studio Tool Dock */}
-				<div className="flex flex-col gap-4 lg:sticky lg:top-20 lg:col-span-5">
+				{/* Right: Equal-Height Studio Tool Dock Card with Anchored Export Footer */}
+				<div className="flex flex-col lg:col-span-5">
 					<StudioToolDock
 						theme={DOOMSDAY_THEME}
 						frameId={frameId}
@@ -278,26 +267,28 @@ export function StudioView() {
 						stampText={stampText}
 						showStamp={showStamp}
 						stickerCount={stickers.length}
+						previewPhotoSrc={previewPhotoSrc}
 						onSelectFrame={setFrameId}
 						onSelectFilter={setFilterId}
 						onAddSticker={handleAddSticker}
 						onClearStickers={clearStickers}
 						onChangeStampText={setStampText}
 						onToggleShowStamp={setShowStamp}
+						footer={exportFooter}
 					/>
-
-					{/* Mobile-only thumb-reach Export CTA bar */}
-					<div className="booth-safe-bottom grid grid-cols-2 gap-2.5 lg:hidden">
-						<ExportActionButtons
-							status={share.status}
-							isExporting={share.isExporting}
-							onShare={handleShare}
-							onDownload={handleDownload}
-							fullWidth
-						/>
-					</div>
 				</div>
 			</div>
+
+			<ExportPreviewDialog
+				open={previewOpen}
+				onOpenChange={setPreviewOpen}
+				layout={layout}
+				exportParams={exportParams}
+				shareStatus={share.status}
+				isSharing={share.isExporting}
+				onDownloadBlob={share.downloadBlob}
+				onShareBlob={handleShareBlob}
+			/>
 		</section>
 	);
 }

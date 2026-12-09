@@ -1,0 +1,277 @@
+import {
+	AlertCircleIcon,
+	ArrowLeftIcon,
+	CheckIcon,
+	DownloadIcon,
+	LoaderCircleIcon,
+	Share2Icon,
+	ZoomInIcon,
+	ZoomOutIcon,
+} from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+} from "@/components/ui/dialog";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import type { ExportRenderParams, ExportStatus } from "@/hooks/use-share";
+import { exportBoothPngBlob } from "@/lib/renderer";
+import { cn } from "@/lib/utils";
+import type { LayoutPreset } from "@/themes/types";
+
+interface ExportPreviewDialogProps {
+	readonly open: boolean;
+	readonly onOpenChange: (open: boolean) => void;
+	readonly layout: LayoutPreset;
+	readonly exportParams: ExportRenderParams;
+	readonly shareStatus: ExportStatus;
+	readonly isSharing: boolean;
+	readonly onDownloadBlob: (blob: Blob) => void;
+	readonly onShareBlob: (blob: Blob) => void;
+}
+
+interface RenderSnapshot {
+	readonly params: ExportRenderParams;
+	readonly blob: Blob | null;
+	readonly url: string | null;
+	readonly error: string | null;
+}
+
+function formatFileSize(bytes: number): string {
+	if (bytes < 1024 * 1024) {
+		return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+	}
+	return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+export function ExportPreviewDialog({
+	open,
+	onOpenChange,
+	layout,
+	exportParams,
+	shareStatus,
+	isSharing,
+	onDownloadBlob,
+	onShareBlob,
+}: ExportPreviewDialogProps) {
+	const [snapshot, setSnapshot] = useState<RenderSnapshot | null>(null);
+	const [zoomed, setZoomed] = useState(false);
+
+	const handleOpenChange = useCallback(
+		(nextOpen: boolean) => {
+			if (!nextOpen) {
+				setZoomed(false);
+			}
+			onOpenChange(nextOpen);
+		},
+		[onOpenChange],
+	);
+
+	useEffect(() => {
+		if (!open) return;
+
+		let cancelled = false;
+		let createdUrl: string | null = null;
+		const controller = new AbortController();
+
+		void exportBoothPngBlob({
+			...exportParams,
+			signal: controller.signal,
+		})
+			.then((blob) => {
+				if (cancelled) return;
+				createdUrl = URL.createObjectURL(blob);
+				setSnapshot({
+					params: exportParams,
+					blob,
+					url: createdUrl,
+					error: null,
+				});
+			})
+			.catch((error: unknown) => {
+				if (cancelled || (error instanceof DOMException && error.name === "AbortError")) return;
+				setSnapshot({
+					params: exportParams,
+					blob: null,
+					url: null,
+					error: error instanceof Error ? error.message : "Unable to render final PNG preview.",
+				});
+			});
+
+		return () => {
+			cancelled = true;
+			controller.abort();
+			if (createdUrl) {
+				URL.revokeObjectURL(createdUrl);
+			}
+		};
+	}, [open, exportParams]);
+
+	const activeSnapshot = snapshot && snapshot.params === exportParams ? snapshot : null;
+	const previewUrl = activeSnapshot?.url ?? null;
+	const previewBlob = activeSnapshot?.blob ?? null;
+	const renderError = activeSnapshot?.error ?? null;
+	const isRendering = open && !activeSnapshot;
+
+	return (
+		<Dialog open={open} onOpenChange={handleOpenChange}>
+			<DialogContent className="flex max-h-[92dvh] flex-col gap-0 overflow-hidden rounded-2xl border border-border/85 bg-card p-0 sm:max-w-2xl">
+				<DialogHeader className="flex flex-col gap-1 border-b border-border/80 px-5 py-4 pr-12 text-left">
+					<DialogTitle className="font-display text-xl font-bold tracking-wide text-foreground uppercase">
+						Final Print Preview
+					</DialogTitle>
+					<DialogDescription className="font-mono text-xs text-muted-foreground">
+						{layout.name.toUpperCase()} / {layout.width}×{layout.height} px
+						{previewBlob ? ` · ${formatFileSize(previewBlob.size)} PNG` : ""}
+					</DialogDescription>
+				</DialogHeader>
+
+				{/* Matte Obsidian Proof Inspection Well */}
+				<div className="min-h-0 flex-1 bg-[#050807] p-4 sm:p-5">
+					{renderError ? (
+						<div className="flex min-h-64 items-center justify-center">
+							<Alert variant="destructive" className="max-w-md">
+								<AlertCircleIcon aria-hidden="true" />
+								<AlertDescription>{renderError}</AlertDescription>
+							</Alert>
+						</div>
+					) : isRendering || !previewUrl ? (
+						<div className="flex min-h-72 flex-col items-center justify-center gap-3 text-center">
+							<LoaderCircleIcon
+								aria-hidden="true"
+								className="size-7 animate-spin text-accent-glow"
+							/>
+							<p className="font-mono text-xs text-accent-silver">
+								Compositing full-resolution PNG ({layout.width}×{layout.height})...
+							</p>
+						</div>
+					) : zoomed ? (
+						<ScrollArea className="h-[54dvh] w-full rounded-xl border border-border/60 bg-[#070a09]">
+							<div className="flex min-h-full min-w-full items-start justify-center p-4">
+								<img
+									src={previewUrl}
+									alt={`Final flattened ${layout.name} photobooth export`}
+									draggable={false}
+									className="block h-auto w-auto max-w-none ring-1 ring-white/10 select-none"
+								/>
+							</div>
+							<ScrollBar orientation="horizontal" />
+						</ScrollArea>
+					) : (
+						<div className="flex h-[54dvh] w-full items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-[#070a09] p-4">
+							<img
+								src={previewUrl}
+								alt={`Final flattened ${layout.name} photobooth export`}
+								draggable={false}
+								className="block max-h-full w-auto max-w-full object-contain ring-1 ring-white/10 select-none"
+							/>
+						</div>
+					)}
+				</div>
+
+				<DialogFooter className="m-0 flex-col-reverse gap-2.5 rounded-none border-t border-border/80 bg-card px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+					{/* Left recessed well matching Studio's Retake | New Booth grammar */}
+					<div className="inline-flex h-10 w-full items-center justify-center gap-1 rounded-xl border border-border/75 bg-background/80 p-1 sm:w-auto sm:justify-start">
+						<button
+							type="button"
+							onClick={() => handleOpenChange(false)}
+							className="booth-tactile inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-accent-silver hover:bg-surface-elevated/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:flex-initial"
+						>
+							<ArrowLeftIcon aria-hidden="true" className="size-3.5" />
+							<span>Back to Edit</span>
+						</button>
+
+						{previewUrl ? (
+							<>
+								<span aria-hidden="true" className="h-4 w-px bg-border/80" />
+								<button
+									type="button"
+									aria-pressed={zoomed}
+									onClick={() => setZoomed((prev) => !prev)}
+									className={cn(
+										"booth-tactile inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:flex-initial",
+										zoomed
+											? "border-white/15 bg-surface-elevated text-foreground"
+											: "border-transparent text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground",
+									)}
+								>
+									{zoomed ? (
+										<>
+											<ZoomOutIcon aria-hidden="true" className="size-3.5 text-accent-glow" />
+											<span>Fit View</span>
+										</>
+									) : (
+										<>
+											<ZoomInIcon aria-hidden="true" className="size-3.5" />
+											<span>Inspect 100%</span>
+										</>
+									)}
+								</button>
+							</>
+						) : null}
+					</div>
+
+					{/* Right primary export group */}
+					<div className="grid w-full grid-cols-[auto_1fr] gap-2 sm:flex sm:w-auto sm:items-center">
+						<Button
+							type="button"
+							variant="outline"
+							disabled={!previewBlob || isSharing}
+							onClick={() => {
+								if (previewBlob) {
+									onShareBlob(previewBlob);
+								}
+							}}
+							className="booth-tactile h-10 px-4"
+						>
+							{shareStatus === "shared" ? (
+								<>
+									<CheckIcon
+										data-icon="inline-start"
+										aria-hidden="true"
+										className="text-accent-glow"
+									/>
+									Shared
+								</>
+							) : (
+								<>
+									<Share2Icon data-icon="inline-start" aria-hidden="true" />
+									Share
+								</>
+							)}
+						</Button>
+
+						<Button
+							type="button"
+							disabled={!previewBlob || isSharing}
+							onClick={() => {
+								if (previewBlob) {
+									onDownloadBlob(previewBlob);
+								}
+							}}
+							className="booth-tactile h-10 px-4 font-semibold"
+						>
+							{shareStatus === "saved" ? (
+								<>
+									<CheckIcon data-icon="inline-start" aria-hidden="true" />
+									Saved PNG
+								</>
+							) : (
+								<>
+									<DownloadIcon data-icon="inline-start" aria-hidden="true" />
+									Download PNG
+								</>
+							)}
+						</Button>
+					</div>
+				</DialogFooter>
+			</DialogContent>
+		</Dialog>
+	);
+}
