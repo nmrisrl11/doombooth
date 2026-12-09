@@ -1,14 +1,14 @@
 import type { StickerDefinition } from "@/themes/types";
 
 /**
- * 24 original, fan-made, lightweight vector SVG stickers across 3 categories:
- * - `masks` (UI label: Relics) — 9 iconic hero/villain signature items
- * - `arcane` (UI label: Arcane FX) — 6 comic & cosmic energy effects
- * - `stamps` (UI label: Stamps) — 9 bold comic-book & theatrical movie badges
+ * 46 original, fan-made, lightweight vector SVG stickers across 3 categories:
+ * - `masks` (UI label: Relics) — 16 iconic hero/villain signature items
+ * - `arcane` (UI label: Arcane FX) — 12 comic & cosmic energy effects
+ * - `stamps` (UI label: Stamps) — 18 comic callouts, iconic character lines & hashtags
  */
 export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 	/* ======================================================================== */
-	/* RELICS (9)                                                               */
+	/* RELICS (16)                                                              */
 	/* ======================================================================== */
 	{
 		id: "star-shield",
@@ -227,9 +227,180 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
   <path d="M41 96h44" stroke="#fde047" stroke-width="2.5" stroke-dasharray="5 3"/>
 </svg>`,
 	},
+	{
+		id: "kinetic-ace",
+		name: "Kinetic Ace",
+		category: "masks",
+		aspectRatio: 0.78,
+		defaultScale: 0.22,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 120">
+  <defs>
+    <radialGradient id="ka-aura" cx="50%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#f0abfc" stop-opacity="0.95"/>
+      <stop offset="58%" stop-color="#d946ef" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#701a75" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ka-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf4ff"/>
+      <stop offset="65%" stop-color="#f5d0fe"/>
+      <stop offset="100%" stop-color="#e879f9"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="47" cy="60" rx="45" ry="56" fill="url(#ka-aura)"/>
+  <g transform="rotate(-7 47 60)">
+    <rect x="17" y="13" width="60" height="94" rx="7" fill="url(#ka-card)" stroke="#a21caf" stroke-width="3"/>
+    <text x="24" y="30" fill="#86198f" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="14">A</text>
+    <text x="70" y="99" text-anchor="end" fill="#86198f" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="14">A</text>
+    <path d="M47 36c-9 12-17 18-17 26a10 10 0 0 0 14 9l-4 12h14l-4-12a10 10 0 0 0 14-9c0-8-8-14-17-26Z" fill="#701a75" stroke="#fdf4ff" stroke-width="1.5"/>
+  </g>
+</svg>`,
+	},
+	{
+		id: "ten-rings-relic",
+		name: "Ten Rings",
+		category: "masks",
+		aspectRatio: 1.1,
+		defaultScale: 0.27,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 120">
+  <defs>
+    <linearGradient id="tr-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="tr-azure" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="48" cy="54" rx="30" ry="22" fill="none" stroke="url(#tr-azure)" stroke-width="8" transform="rotate(-18 48 54)"/>
+  <ellipse cx="82" cy="66" rx="30" ry="22" fill="none" stroke="url(#tr-gold)" stroke-width="8" transform="rotate(16 82 66)"/>
+  <ellipse cx="66" cy="40" rx="22" ry="15" fill="none" stroke="url(#tr-gold)" stroke-width="6.5" transform="rotate(6 66 40)"/>
+  <ellipse cx="66" cy="82" rx="22" ry="15" fill="none" stroke="url(#tr-azure)" stroke-width="6.5" transform="rotate(-8 66 82)"/>
+  <circle cx="34" cy="36" r="3" fill="#fef08a"/>
+  <circle cx="98" cy="84" r="3" fill="#7dd3fc"/>
+</svg>`,
+	},
+	{
+		id: "adamantium-claws",
+		name: "Adamantium Claws",
+		category: "masks",
+		aspectRatio: 1.15,
+		defaultScale: 0.28,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 120">
+  <defs>
+    <linearGradient id="ad-blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#cbd5e1"/>
+      <stop offset="75%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <path d="M16 98C36 62 72 30 124 12C86 40 56 72 32 106Z" fill="url(#ad-blade)" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M36 106C58 72 90 42 130 28C96 54 68 82 50 112Z" fill="url(#ad-blade)" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M8 82C26 48 58 22 102 8C68 32 42 60 22 90Z" fill="url(#ad-blade)" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M24 94C44 64 74 36 112 18" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.6"/>
+</svg>`,
+	},
+	{
+		id: "twin-katanas",
+		name: "Twin Katanas",
+		category: "masks",
+		aspectRatio: 1,
+		defaultScale: 0.28,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="tk-steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-42 60 60)">
+    <polygon points="56,6 64,14 63,82 57,82" fill="url(#tk-steel)" stroke="#0f172a" stroke-width="2"/>
+    <rect x="49" y="80" width="22" height="6" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="55" y="86" width="10" height="26" rx="2" fill="#dc2626" stroke="#0f172a" stroke-width="2"/>
+    <path d="M55 92l10 5M55 99l10 5M55 106l10 4" stroke="#0f172a" stroke-width="1.6"/>
+  </g>
+  <g transform="rotate(42 60 60)">
+    <polygon points="56,6 64,14 63,82 57,82" fill="url(#tk-steel)" stroke="#0f172a" stroke-width="2"/>
+    <rect x="49" y="80" width="22" height="6" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="55" y="86" width="10" height="26" rx="2" fill="#dc2626" stroke="#0f172a" stroke-width="2"/>
+    <path d="M55 92l10 5M55 99l10 5M55 106l10 4" stroke="#0f172a" stroke-width="1.6"/>
+  </g>
+</svg>`,
+	},
+	{
+		id: "stormbreaker-axe",
+		name: "Stormbreaker",
+		category: "masks",
+		aspectRatio: 0.9,
+		defaultScale: 0.26,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 120">
+  <defs>
+    <linearGradient id="sb-uru" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="sb-haft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#78350f"/>
+      <stop offset="50%" stop-color="#a16207"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+  </defs>
+  <path d="M50 18c6 26 2 60 8 94h-12c-4-34-2-68-6-94Z" fill="url(#sb-haft)" stroke="#291408" stroke-width="2"/>
+  <path d="M46 24h20l26-14c6 18 6 38-2 54L64 52H46Z" fill="url(#sb-uru)" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M44 26H20l-6 12 6 12h24Z" fill="url(#sb-uru)" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M68 20l14-6M74 36l14 2" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+</svg>`,
+	},
+	{
+		id: "fantastic-four-badge",
+		name: "Fantastic 4",
+		category: "masks",
+		aspectRatio: 1,
+		defaultScale: 0.23,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="ff-blue" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" fill="#f8fafc" stroke="#0c4a6e" stroke-width="4"/>
+  <circle cx="60" cy="60" r="44" fill="url(#ff-blue)" stroke="#e0f2fe" stroke-width="3"/>
+  <path d="M66 28L34 68h28v22h14V68h10V56H76V28H66Zm-2 28H48l16-20v20Z" fill="#ffffff" stroke="#0c4a6e" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>`,
+	},
+	{
+		id: "psychic-helm",
+		name: "Psychic Helm",
+		category: "masks",
+		aspectRatio: 0.9,
+		defaultScale: 0.28,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 120">
+  <defs>
+    <linearGradient id="ph-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="55%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </linearGradient>
+    <linearGradient id="ph-purp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#581c87"/>
+    </linearGradient>
+  </defs>
+  <path d="M54 8C24 8 10 32 10 66l12 44 16-6V62c0-10 8-16 16-16s16 6 16 16v42l16 6 12-44C98 32 84 8 54 8Z" fill="url(#ph-red)" stroke="#2e0606" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M54 8v38M22 44c10-6 22-8 32-8s22 2 32 8" fill="none" stroke="url(#ph-purp)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M22 72l16 4M86 72l-16 4" stroke="url(#ph-purp)" stroke-width="5" stroke-linecap="round"/>
+</svg>`,
+	},
 
 	/* ======================================================================== */
-	/* ARCANE FX (6)                                                            */
+	/* ARCANE FX (12)                                                           */
 	/* ======================================================================== */
 	{
 		id: "sling-portal",
@@ -338,9 +509,124 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
   <path d="M24 34l50 8-8 9-42-8zM168 34l-50 8 8 9 42-8z" fill="#ecfdf5"/>
 </svg>`,
 	},
+	{
+		id: "optic-beam",
+		name: "Optic Beam",
+		category: "arcane",
+		aspectRatio: 2.5,
+		defaultScale: 0.42,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100">
+  <defs>
+    <linearGradient id="ob-ray" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="22%" stop-color="#fca5a5"/>
+      <stop offset="65%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ob-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#991b1b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <polygon points="34,42 246,16 246,84 34,58" fill="url(#ob-ray)" fill-opacity="0.72"/>
+  <polygon points="34,46 238,32 238,68 34,54" fill="url(#ob-ray)"/>
+  <circle cx="36" cy="50" r="28" fill="url(#ob-core)"/>
+  <ellipse cx="36" cy="50" rx="16" ry="7" fill="#ffffff"/>
+</svg>`,
+	},
+	{
+		id: "spider-sense",
+		name: "Spider-Sense",
+		category: "arcane",
+		aspectRatio: 2.1,
+		defaultScale: 0.38,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 100">
+  <path d="M22 76L8 56L28 48L14 26L40 24" fill="none" stroke="#facc15" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 70L28 54L46 46L34 28L56 26" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 76L202 56L182 48L196 26L170 24" fill="none" stroke="#facc15" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M170 70L182 54L164 46L176 28L154 26" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 22L88 8L105 24L122 8L136 22" fill="none" stroke="#facc15" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`,
+	},
+	{
+		id: "kinetic-burst",
+		name: "Kinetic Burst",
+		category: "arcane",
+		aspectRatio: 1,
+		defaultScale: 0.3,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="kb-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#f0abfc"/>
+      <stop offset="72%" stop-color="#d946ef" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#701a75" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="52" fill="url(#kb-glow)"/>
+  <polygon points="60,8 69,44 106,24 78,56 112,72 74,74 86,110 58,82 32,108 44,72 8,66 44,54 20,24 52,44" fill="#fdf4ff" stroke="#c026d3" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>`,
+	},
+	{
+		id: "bifrost-flare",
+		name: "Bifrost Flare",
+		category: "arcane",
+		aspectRatio: 1,
+		defaultScale: 0.3,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="bf-prism" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="34%" stop-color="#4ade80"/>
+      <stop offset="68%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="46" fill="none" stroke="url(#bf-prism)" stroke-width="5" stroke-dasharray="18 6"/>
+  <path d="M60 6L68 52L114 60L68 68L60 114L52 68L6 60L52 52Z" fill="url(#bf-prism)" fill-opacity="0.9"/>
+  <circle cx="60" cy="60" r="12" fill="#ffffff"/>
+</svg>`,
+	},
+	{
+		id: "supernova-flame",
+		name: "Cosmic Flame",
+		category: "arcane",
+		aspectRatio: 0.85,
+		defaultScale: 0.25,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 120">
+  <defs>
+    <linearGradient id="sf-fire" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="50%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fef08a"/>
+    </linearGradient>
+  </defs>
+  <path d="M52 6C64 26 88 44 86 72C84 96 68 112 51 112C32 112 16 96 16 74C16 54 30 42 36 28C38 40 44 42 46 34C48 24 46 14 52 6Z" fill="url(#sf-fire)" stroke="#7c2d12" stroke-width="2.5"/>
+  <path d="M52 44C62 58 70 70 68 86C66 98 58 104 51 104C42 104 34 96 34 84C34 72 44 62 52 44Z" fill="#fef08a"/>
+</svg>`,
+	},
+	{
+		id: "incursion-rift",
+		name: "Incursion Rift",
+		category: "arcane",
+		aspectRatio: 0.72,
+		defaultScale: 0.26,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 120">
+  <defs>
+    <linearGradient id="ir-crack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="50%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <path d="M46 6L26 38L54 50L18 82L48 92L34 114L66 86L38 74L70 42L44 30Z" fill="#070a09" stroke="url(#ir-crack)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M46 12L30 38L52 50L24 80L46 90L38 108" fill="none" stroke="#ecfdf5" stroke-width="2"/>
+</svg>`,
+	},
 
 	/* ======================================================================== */
-	/* COMIC & MOVIE STAMPS (9)                                                 */
+	/* COMIC & MOVIE STAMPS (18)                                                */
 	/* ======================================================================== */
 	{
 		id: "comic-doom",
@@ -470,6 +756,115 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
   <text x="60" y="54" text-anchor="middle" fill="#f8fafc" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="16" letter-spacing="1.5">DOOMSDAY</text>
   <line x1="28" y1="62" x2="92" y2="62" stroke="#22c55e" stroke-width="2"/>
   <text x="60" y="80" text-anchor="middle" fill="#4ade80" font-family="monospace" font-weight="700" font-size="14" letter-spacing="2">DEC 2026</text>
+</svg>`,
+	},
+	{
+		id: "quote-my-xmen",
+		name: "TO ME, MY X-MEN!",
+		category: "stamps",
+		aspectRatio: 2.8,
+		defaultScale: 0.46,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 100">
+  <g transform="rotate(-2 140 50)">
+    <rect x="12" y="20" width="258" height="62" rx="6" fill="#090b0a"/>
+    <rect x="6" y="14" width="258" height="62" rx="6" fill="#1d4ed8" stroke="#facc15" stroke-width="4"/>
+    <text x="135" y="54" text-anchor="middle" fill="#facc15" stroke="#090b0a" stroke-width="1.5" paint-order="stroke" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="25" letter-spacing="1.5">TO ME, MY X-MEN!</text>
+  </g>
+</svg>`,
+	},
+	{
+		id: "quote-all-day",
+		name: "ALL DAY",
+		category: "stamps",
+		aspectRatio: 2.9,
+		defaultScale: 0.46,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 100">
+  <rect x="8" y="16" width="274" height="68" rx="8" fill="#0f172a" stroke="#e2e8f0" stroke-width="3.5"/>
+  <rect x="8" y="16" width="274" height="10" rx="4" fill="#dc2626"/>
+  <rect x="8" y="74" width="274" height="10" rx="4" fill="#2563eb"/>
+  <text x="145" y="58" text-anchor="middle" fill="#f8fafc" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="22" letter-spacing="1.5">I CAN DO THIS ALL DAY</text>
+</svg>`,
+	},
+	{
+		id: "quote-on-your-left",
+		name: "ON YOUR LEFT",
+		category: "stamps",
+		aspectRatio: 2.6,
+		defaultScale: 0.4,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100">
+  <rect x="10" y="18" width="240" height="64" rx="32" fill="#070a09" stroke="#38bdf8" stroke-width="3.5"/>
+  <circle cx="42" cy="50" r="8" fill="#38bdf8"/>
+  <text x="142" y="58" text-anchor="middle" fill="#e0f2fe" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="24" letter-spacing="2">ON YOUR LEFT</text>
+</svg>`,
+	},
+	{
+		id: "quote-flame-on",
+		name: "FLAME ON!",
+		category: "stamps",
+		aspectRatio: 1.75,
+		defaultScale: 0.36,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 120">
+  <polygon points="105,6 130,28 180,14 166,48 204,64 164,80 176,110 128,94 105,114 82,94 34,110 46,80 6,64 44,48 30,14 80,28" fill="#f97316" stroke="#090b0a" stroke-width="5" stroke-linejoin="round"/>
+  <text x="105" y="70" text-anchor="middle" fill="#fef08a" stroke="#7c2d12" stroke-width="2.5" paint-order="stroke" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="29" letter-spacing="1.5" transform="rotate(-4 105 60)">FLAME ON!</text>
+</svg>`,
+	},
+	{
+		id: "quote-wakanda",
+		name: "WAKANDA FOREVER",
+		category: "stamps",
+		aspectRatio: 2.8,
+		defaultScale: 0.45,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 100">
+  <polygon points="24,18 256,18 272,50 256,82 24,82 8,50" fill="#0c0914" stroke="#c084fc" stroke-width="4"/>
+  <polygon points="30,26 250,26 262,50 250,74 30,74 18,50" fill="none" stroke="#e9d5ff" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="140" y="58" text-anchor="middle" fill="#f5d0fe" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="23" letter-spacing="2">WAKANDA FOREVER</text>
+</svg>`,
+	},
+	{
+		id: "sfx-snikt",
+		name: "SNIKT!",
+		category: "stamps",
+		aspectRatio: 1.9,
+		defaultScale: 0.34,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 100">
+  <g transform="rotate(-8 95 50)">
+    <path d="M12 68L178 24" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+    <path d="M20 80L184 38" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="95" y="64" text-anchor="middle" fill="#f8fafc" stroke="#0f172a" stroke-width="5" paint-order="stroke" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="40" font-style="italic" letter-spacing="3">SNIKT!</text>
+  </g>
+</svg>`,
+	},
+	{
+		id: "tag-doomsday",
+		name: "#DOOMSDAY",
+		category: "stamps",
+		aspectRatio: 2.7,
+		defaultScale: 0.38,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 90">
+  <rect x="8" y="14" width="228" height="62" rx="31" fill="#052e16" fill-opacity="0.94" stroke="#22c55e" stroke-width="4"/>
+  <text x="122" y="55" text-anchor="middle" fill="#ecfdf5" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="28" letter-spacing="2">#DOOMSDAY</text>
+</svg>`,
+	},
+	{
+		id: "tag-team-doom",
+		name: "#TEAMDOOM",
+		category: "stamps",
+		aspectRatio: 2.7,
+		defaultScale: 0.38,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 90">
+  <rect x="8" y="14" width="228" height="62" rx="12" fill="#090d0b" stroke="#cbd5e1" stroke-width="4"/>
+  <text x="122" y="55" text-anchor="middle" fill="#4ade80" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="28" letter-spacing="2">#TEAMDOOM</text>
+</svg>`,
+	},
+	{
+		id: "tag-earth-616",
+		name: "#EARTH616",
+		category: "stamps",
+		aspectRatio: 2.6,
+		defaultScale: 0.36,
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 234 90">
+  <rect x="8" y="16" width="218" height="58" rx="8" fill="#0f172a" stroke="#facc15" stroke-width="3.5"/>
+  <text x="117" y="54" text-anchor="middle" fill="#fde047" font-family="monospace" font-weight="800" font-size="24" letter-spacing="2">#EARTH616</text>
 </svg>`,
 	},
 ];

@@ -373,9 +373,13 @@ export const StudioToolDock = memo(function StudioToolDock({
 											disabled={isAtStickerCap}
 											onClick={() => onAddSticker(sticker)}
 											aria-label={`Add ${sticker.name} sticker`}
-											className="booth-tactile flex aspect-square flex-col items-center justify-between rounded-xl border border-border/75 bg-background/70 p-2 text-center transition-colors hover:border-white/15 hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-45"
+											className="booth-tactile group relative flex aspect-square flex-col items-center justify-between overflow-hidden rounded-xl border border-border/75 bg-background/80 p-2 text-center hover:border-white/15 hover:bg-surface-elevated/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-45"
 										>
-											<span className="flex w-full flex-1 items-center justify-center">
+											<span
+												aria-hidden="true"
+												className="booth-sticker-dots pointer-events-none absolute inset-0 opacity-85 transition-opacity duration-150 group-hover:opacity-100"
+											/>
+											<span className="relative z-10 flex w-full flex-1 items-center justify-center">
 												<img
 													src={dataUrl}
 													alt=""
@@ -383,10 +387,10 @@ export const StudioToolDock = memo(function StudioToolDock({
 													draggable={false}
 													loading="lazy"
 													decoding="async"
-													className="pointer-events-none max-h-12 w-full object-contain select-none"
+													className="pointer-events-none max-h-12 w-full object-contain transition-transform duration-150 select-none group-hover:scale-105"
 												/>
 											</span>
-											<span className="w-full truncate text-[11px] leading-tight text-accent-silver">
+											<span className="relative z-10 w-full truncate text-[11px] leading-tight text-accent-silver">
 												{sticker.name}
 											</span>
 										</button>
