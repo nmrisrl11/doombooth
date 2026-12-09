@@ -1,13 +1,13 @@
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import type { CaptureInputMode } from "@/components/capture/capture-view";
 import { LandingPage } from "@/components/landing/landing-page";
 import { BoothFooter } from "@/components/layout/booth-footer";
 import { BoothHeader } from "@/components/layout/booth-header";
 import { PrivacyDialog } from "@/components/layout/privacy-dialog";
+import { ViewFallback } from "@/components/layout/view-fallback";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useBoothStore } from "@/store/booth-store";
 import type { BoothStep, LayoutId } from "@/themes/types";
-import { SparklesIcon } from "lucide-react";
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 
 const LazyCaptureView = lazy(() =>
 	import("@/components/capture/capture-view").then((mod) => ({ default: mod.CaptureView })),
@@ -16,17 +16,6 @@ const LazyCaptureView = lazy(() =>
 const LazyStudioView = lazy(() =>
 	import("@/components/studio/studio-view").then((mod) => ({ default: mod.StudioView })),
 );
-
-function ViewFallback({ label }: { readonly label: string }) {
-	return (
-		<div className="flex flex-1 items-center justify-center px-4 py-20">
-			<div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 font-mono text-xs text-accent-silver">
-				<SparklesIcon aria-hidden="true" className="size-3.5 animate-pulse text-accent-glow" />
-				<span>{label}</span>
-			</div>
-		</div>
-	);
-}
 
 export function App() {
 	const step = useBoothStore((state) => state.step);
@@ -97,11 +86,11 @@ export function App() {
 							onSelectFormat={handleSelectFormat}
 						/>
 					) : step === "capture" ? (
-						<Suspense fallback={<ViewFallback label="Initializing booth..." />}>
+						<Suspense fallback={<ViewFallback variant="capture" />}>
 							<LazyCaptureView key={captureMode} initialMode={captureMode} />
 						</Suspense>
 					) : (
-						<Suspense fallback={<ViewFallback label="Loading studio..." />}>
+						<Suspense fallback={<ViewFallback variant="studio" />}>
 							<LazyStudioView />
 						</Suspense>
 					)}
