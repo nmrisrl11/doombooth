@@ -16,6 +16,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 1,
 		defaultScale: 0.25,
+		imageSrc: "/images/stickers/star-shield.webp",
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
     <radialGradient id="sh-red" cx="35%" cy="30%" r="75%">
@@ -45,8 +46,9 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		id: "storm-hammer",
 		name: "Storm Hammer",
 		category: "masks",
-		aspectRatio: 0.85,
-		defaultScale: 0.24,
+		aspectRatio: 0.62,
+		defaultScale: 0.22,
+		imageSrc: "/images/stickers/storm-hammer.webp",
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 120">
   <defs>
     <linearGradient id="hm-metal" x1="0" y1="0" x2="1" y2="1">
@@ -95,8 +97,9 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		id: "monarch-mask",
 		name: "Monarch Mask",
 		category: "masks",
-		aspectRatio: 0.84,
-		defaultScale: 0.26,
+		aspectRatio: 0.75,
+		defaultScale: 0.25,
+		imageSrc: "/images/stickers/monarch-mask.webp",
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120">
   <defs>
     <linearGradient id="mm-steel" x1="0" y1="0" x2="1" y2="1">
@@ -147,8 +150,9 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		id: "time-amulet",
 		name: "Time Amulet",
 		category: "masks",
-		aspectRatio: 1.15,
-		defaultScale: 0.25,
+		aspectRatio: 1.27,
+		defaultScale: 0.26,
+		imageSrc: "/images/stickers/time-amulet.webp",
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 120">
   <defs>
     <linearGradient id="ta-gold" x1="0" y1="0" x2="1" y2="1">
@@ -211,8 +215,9 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		id: "emerald-hood",
 		name: "Emerald Hood",
 		category: "masks",
-		aspectRatio: 1.05,
+		aspectRatio: 0.9,
 		defaultScale: 0.34,
+		imageSrc: "/images/stickers/emerald-hood.webp",
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 120">
   <defs>
     <linearGradient id="eh-cloth" x1="0" y1="0" x2="0" y2="1">
@@ -231,8 +236,9 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		id: "kinetic-ace",
 		name: "Kinetic Ace",
 		category: "masks",
-		aspectRatio: 0.78,
-		defaultScale: 0.22,
+		aspectRatio: 0.82,
+		defaultScale: 0.23,
+		imageSrc: "/images/stickers/kinetic-ace.webp",
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 120">
   <defs>
     <radialGradient id="ka-aura" cx="50%" cy="50%" r="54%">
@@ -259,8 +265,9 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		id: "ten-rings-relic",
 		name: "Ten Rings",
 		category: "masks",
-		aspectRatio: 1.1,
+		aspectRatio: 1.06,
 		defaultScale: 0.27,
+		imageSrc: "/images/stickers/ten-rings-relic.webp",
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 120">
   <defs>
     <linearGradient id="tr-gold" x1="0" y1="0" x2="1" y2="1">
@@ -335,8 +342,9 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		id: "stormbreaker-axe",
 		name: "Stormbreaker",
 		category: "masks",
-		aspectRatio: 0.9,
-		defaultScale: 0.26,
+		aspectRatio: 0.57,
+		defaultScale: 0.22,
+		imageSrc: "/images/stickers/stormbreaker-axe.webp",
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 120">
   <defs>
     <linearGradient id="sb-uru" x1="0" y1="0" x2="1" y2="1">
