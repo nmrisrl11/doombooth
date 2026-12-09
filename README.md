@@ -8,22 +8,22 @@ _DOOMBOOTH_ (`/ˈduːm.buːθ/`) pairs opening-weekend **Doomsday** hype with th
 
 ## Features
 
-| Feature                | What you can do                                                                                                                                                                                          |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Four export formats    | Switch between **4-Cut Strip** (`600×1800`), **Story / TikTok** (`1080×1920`), **IG Poster** (`1080×1350`), and **2×2 Grid** (`1080×1080`) with exact cover crops.                                       |
-| Live camera & upload   | Capture via WebRTC (`getUserMedia`) with front/rear switching, mirror parity, `Off / 3s / 5s` timer, and **Manual** or **Auto** multi-shot pacing—or upload images.                                      |
-| Film Roll management   | Tap any slot in the Film Roll to set the retake target, replace individual slots from your gallery, or clear slots cleanly without losing the rest of your strip.                                        |
-| 16 cinematic frames    | Apply 16 original theatrical, character-power, and comic-splash artwork frames with adaptive dark legibility scrims so footer typography reads cleanly on any art.                                       |
-| 10 color-grade filters | Preview 10 deterministic Canvas 2D filters live on your own captured photo, including _Latverian Emerald_, _Incursion Glitch_, _IMAX Noir_, and _Halftone Ink_.                                          |
-| 46 original stickers   | Place lightweight die-cut WebP & SVG stickers across **Relics** (16), **Arcane FX** (12), and **Stamps** (18 — callouts, quotes & hashtags), then drag, scale, rotate, and flip.                         |
-| Bottom-plate stamp     | Toggle and customize the print **Main Title** (`DOOMSDAY` default, up to 28 chars) and **Sub-Stamp** (16 movie/multiverse presets or custom text up to 48 chars), plus a subtle bottom-edge site credit. |
-| Final Print Preview    | Inspect the exact flattened full-resolution PNG at **Fit** or **100%** zoom (with file-size and pixel readout) before saving or sharing.                                                                 |
-| Deterministic PNG      | Export pixel-accurate PNGs rendered directly via the HTML5 `<canvas>` 2D API with bundled `@fontsource` fonts awaited via `document.fonts.ready` and Web Share API.                                      |
+| Feature                | What you can do                                                                                                                                                                                                                                            |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Five export formats    | Switch between **4-Cut Strip** (`600×1800`), **Story / TikTok** (`1080×1920`), **IG Poster** (`1080×1350`), **2×2 Grid** (`1080×1080`), and **Suit Up** (`1080×1350` armored-cloak face-in-hole standee with live hood guide and drag/zoom/tilt face fit). |
+| Live camera & upload   | Capture via WebRTC (`getUserMedia`) with front/rear switching, mirror parity, `Off / 3s / 5s` timer, and **Manual** or **Auto** multi-shot pacing—or upload images.                                                                                        |
+| Film Roll management   | Tap any slot in the Film Roll to set the retake target, replace individual slots from your gallery, or clear slots cleanly without losing the rest of your strip.                                                                                          |
+| 16 cinematic frames    | Apply 16 original theatrical, character-power, and comic-splash artwork frames with adaptive dark legibility scrims so footer typography reads cleanly on any art.                                                                                         |
+| 10 color-grade filters | Preview 10 deterministic Canvas 2D filters live on your own captured photo, including _Latverian Emerald_, _Incursion Glitch_, _IMAX Noir_, and _Halftone Ink_.                                                                                            |
+| 46 original stickers   | Place lightweight die-cut WebP & SVG stickers across **Relics** (16), **Arcane FX** (12), and **Stamps** (18 — callouts, quotes & hashtags), then drag, scale, rotate, and flip.                                                                           |
+| Bottom-plate stamp     | Toggle and customize the print **Main Title** (`DOOMSDAY` default, up to 28 chars) and **Sub-Stamp** (16 movie/multiverse presets or custom text up to 48 chars), plus a subtle bottom-edge site credit.                                                   |
+| Final Print Preview    | Inspect the exact flattened full-resolution PNG at **Fit** or **100%** zoom (with file-size and pixel readout) before saving or sharing.                                                                                                                   |
+| Deterministic PNG      | Export pixel-accurate PNGs rendered directly via the HTML5 `<canvas>` 2D API with bundled `@fontsource` fonts awaited via `document.fonts.ready` and Web Share API.                                                                                        |
 
 ## Use DOOMBOOTH
 
 1. **Choose your entry mode:** Start from the landing showcase and select **Open Booth**, **Upload Photo**, or pick any format card directly.
-2. **Capture or upload photos:** Pick your layout (`4-Cut`, `9:16`, `4:5`, or `2×2`). In **Live Camera** mode, set your timer (`Off`, `3s`, `5s`), toggle mirror or camera lens, and choose **Manual** (single-shot auto-advance) or **Auto** (sequential multi-slot capture). In **Upload Photo** mode, drop or browse 1–4 images from your device.
+2. **Capture or upload photos:** Pick your layout (`4-Cut`, `9:16`, `4:5`, `2×2`, or `Suit Up`). In **Live Camera** mode, set your timer (`Off`, `3s`, `5s`), toggle mirror or camera lens, and choose **Manual** (single-shot auto-advance) or **Auto** (sequential multi-slot capture). In **Upload Photo** mode, drop or browse 1–4 images from your device.
 3. **Customize in Studio:** Open **Continue to Studio** once all slots are filled.
    - **Frames:** Choose from 16 theatrical and comic-splash artwork frames.
    - **Filters:** Pick from 10 live-previewed cinematic and comic-book color grades.
@@ -66,14 +66,14 @@ Open [localhost:5173](http://localhost:5173) or the address printed by Vite. No 
 
 ## Tech stack
 
-| Layer                 | Technology                                                                                                                                                           |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Application and build | React 19, TypeScript 7, Vite 8                                                                                                                                       |
+| Layer                 | Technology                                                                                                                                                                                                |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Application and build | React 19, TypeScript 7, Vite 8                                                                                                                                                                            |
 | UI and styling        | Tailwind CSS v4, shadcn/ui (`radix-nova`), Radix UI, custom DOOMBOOTH SVG icons + Lucide utility icons, self-hosted Fontsource variable fonts (`Oswald`, `Cinzel`, `Plus Jakarta Sans`, `JetBrains Mono`) |
-| State management      | Zustand (with automatic Object URL lifecycle cleanup)                                                                                                                |
-| Rendering and export  | HTML5 Canvas 2D API (`src/lib/renderer.ts`), WebRTC `getUserMedia`, Web Share API                                                                                    |
-| Quality and testing   | Oxlint, Oxfmt, `tailwind-lint`, Vitest                                                                                                                               |
-| Hosting               | Vercel static deployment (`vercel.json` SPA rewrites)                                                                                                                |
+| State management      | Zustand (with automatic Object URL lifecycle cleanup)                                                                                                                                                     |
+| Rendering and export  | HTML5 Canvas 2D API (`src/lib/renderer.ts`), WebRTC `getUserMedia`, Web Share API                                                                                                                         |
+| Quality and testing   | Oxlint, Oxfmt, `tailwind-lint`, Vitest                                                                                                                                                                    |
+| Hosting               | Vercel static deployment (`vercel.json` SPA rewrites)                                                                                                                                                     |
 
 ## Documentation
 

@@ -13,10 +13,10 @@
 All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cmd run lint:all`, `npm.cmd run format:check`, `npm.cmd run test` — `22/22` tests, `npm.cmd run build`):
 
 - **Core Engine & `ThemePack` (`src/lib/`, `src/store/`, `src/themes/`):**
-  - `src/themes/types.ts` + `src/lib/layouts.ts` (`strip-4` `600×1800`, `story-9-16` `1080×1920`, `poster-4-5` `1080×1350`, `grid-2-2` `1080×1080`, `computeCoverCrop`, normalized `0..1` sticker geometry).
-  - `src/store/booth-store.ts` (Zustand store with automatic `URL.revokeObjectURL` cleanup and sticker clamping/z-order).
+  - `src/themes/types.ts` + `src/lib/layouts.ts` (`strip-4` `600×1800`, `story-9-16` `1080×1920`, `poster-4-5` `1080×1350`, `grid-2-2` `1080×1080`, `suit-4-5` **Suit Up** `1080×1350` face-in-hole standee, `computeCoverCrop`, normalized `0..1` sticker geometry, and `PhotoTransform` face-fit clamping).
+  - `src/store/booth-store.ts` (Zustand store with automatic `URL.revokeObjectURL` cleanup, `photoTransform` pan/zoom/tilt state for Suit Up mode, and sticker clamping/z-order).
   - `src/lib/filters.ts` (10 canvas filters: _Natural_, _Latverian Emerald_, _Brushed Chrome_, _Incursion Glitch_, _IMAX Noir_, _Halftone Ink_, _Quantum Realm_, _Asgard Gold_, _Crimson Hex_, _Silver Age '64_).
-  - `src/themes/doomsday/` (16 full-artwork Canvas 2D frames backed by optimized WebP artwork in `public/images/frames/` with adaptive footer legibility scrims + 46 original stickers across `Relics`, `Arcane FX`, and `Stamps` — 8 Relics upgraded to transparent die-cut WebP in `public/images/stickers/` with hybrid `imageSrc` + SVG fallback support in `src/themes/types.ts`, `src/lib/renderer.ts`, `stickers-panel.tsx`, and `sticker-overlay.tsx`).
+  - `src/themes/doomsday/` (16 full-artwork Canvas 2D frames backed by optimized WebP artwork in `public/images/frames/` with adaptive footer legibility scrims + 46 original stickers across `Relics`, `Arcane FX`, and `Stamps` — 8 Relics upgraded to transparent die-cut WebP in `public/images/stickers/` with hybrid `imageSrc` + SVG fallback support + `suit.ts` signature **Armored Emerald Cloak** SVG cutout with hybrid `imageSrc` upgrade slot).
   - `src/lib/canvas-utils.ts` (shared `traceRoundedRect` & `loadDecodedImage`) + `src/lib/svg-loader.ts` (cached UTF-8 data-URL SVG loader) + `src/lib/renderer.ts` (deterministic HTML5 `<canvas>` 2D compositor & PNG exporter with cached backdrop loader, `slotRadiusOverride`, `document.fonts.ready`, `AbortSignal`, and `scheduler.yield()` fallback).
 - **Capture, Upload & Export Hooks (`src/hooks/`, `src/lib/`):**
   - `src/hooks/use-camera.ts` (`getUserMedia`, facingMode, mirror parity on capture, request-ID race protection, strict track cleanup).
@@ -26,7 +26,7 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 - **Typography, `shadcn/ui` Primitives, Custom Icons & Base Styles:**
   - `Oswald Variable` (`@fontsource-variable/oswald`) display font across `src/main.tsx`, `src/styles/tokens.css`, `src/themes/doomsday/frames.ts`, and `BrandLogo`.
   - Dedicated Lucide-compatible custom icon system in `src/components/icons/` (`icon-base.tsx`, `brand-icons.tsx`, `booth-icons.tsx`, `index.ts`) providing 18 bespoke brand & booth outline icons (`BoothCameraIcon`, `BoothCameraOffIcon`, `StudioFramesIcon`, `StudioFiltersIcon`, `StudioRelicsIcon`, `StudioStampIcon`, `FormatsStripIcon`, `VaultShieldIcon`, `UploadTrayIcon`, `PrintProofIcon`, `ApertureSpinnerIcon`, `ExportPrintIcon`, `BoothShareIcon`, `ShutterTimerIcon`, `SwitchLensIcon`, `MirrorFlipIcon`, `LocalLensLockIcon`, `CanvasCoreIcon`) alongside Lucide micro-utility icons.
-  - Installed & configured `shadcn/ui` (`radix-nova`): `alert`, `badge`, `button` (with `icon-sm`), `card`, `dialog`, `input`, `label`, `scroll-area`, `separator`, `switch`, `tabs` (dark-only specificity cleaned up), `toggle`, `toggle-group`, `tooltip` (with `<TooltipProvider>` in `src/App.tsx`). _(Unused `sheet.tsx` removed.)_
+  - Installed & configured `shadcn/ui` (`radix-nova`): `alert`, `badge`, `button` (with `icon-sm`), `card`, `dialog`, `input`, `label`, `scroll-area`, `separator`, `slider`, `switch`, `tabs` (dark-only specificity cleaned up), `toggle`, `toggle-group`, `tooltip` (with `<TooltipProvider>` in `src/App.tsx`). _(Unused `sheet.tsx` removed.)_
   - Mobile-native CSS baseline + `scroll-behavior: smooth` + emerald `::selection` in `src/styles/base.css` and `src/styles/booth.css`.
 - **Redesigned Landing Page, Navbar & Footer (Approved & Verified):**
   - Optimized WebP artwork in `public/images/` (`hero-backdrop.webp`, `sample-portrait.webp`).
@@ -62,7 +62,11 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 
 ## 3. Immediate Next Steps (Start Here in New Conversation)
 
-1. **Image-Gen Quota Follow-Up — Remaining Die-Cut WebP Stickers (8/26 live; 18 remaining):**
+1. **Image-Gen Quota Follow-Up — High-Res Suit Up Artwork, Dedicated Suit Up Flow & Remaining Die-Cut WebP Stickers:**
+   - **Suit Up Mode — Next-Pass Spec (Pending High-Res Suit Assets):**
+     - **Streamlined Suit Up Studio (Implemented):** When `suit-4-5` (**Suit Up**) is selected, `src/lib/renderer.ts` renders watermark-only (`DOOMBOOTH · doombooth.vercel.app`, skipping frames, filters, stickers, and stamps), and `src/components/studio/studio-view.tsx` shows a focused Suit Up Face Fit inspector instead of the 4-tab tool dock.
+     - **High-Quality Suit & Matching Backdrop Assets (Pending Image-Gen Quota):** Replace the temporary vector placeholder in `src/themes/doomsday/suit.ts` once image generation resets (or final cinema-grade suit assets are prepared with proper licensing/disclaimer). Each Suit Up option should include a high-resolution, realistic armored suit cutout **and** a matching cinematic backdrop (`public/images/suits/*.webp`), rather than a simplified vector silhouette.
+     - **Asset Replacement Checklist:** Once final suit assets are ready, set `imageSrc` on `DOOMSDAY_SUIT_TEMPLATE` in `src/themes/doomsday/suit.ts` (hybrid loader is already wired in `src/lib/renderer.ts` and `src/components/landing/formats-section.tsx`) and add a suit/backdrop selector inside the Suit Up inspector if multiple outfits are added.
    - **Frame Backdrops (16/16 complete):** **Star-Spangled Steel** (`public/images/frames/star-steel-backdrop.webp`) is now generated, WebP-optimized, wired into `src/themes/doomsday/frames.ts`, and verified in `tests/theme-pack.test.ts`.
    - **Hybrid Sticker Engine (complete):** `imageSrc?: string` is wired into `StickerDefinition` (`src/themes/types.ts`), cached in `src/lib/renderer.ts` with SVG fallback, and rendered in `stickers-panel.tsx` and `sticker-overlay.tsx`.
    - **Relics Completed (8/16 live in `public/images/stickers/*.webp`):** `star-shield`, `storm-hammer`, `stormbreaker-axe`, `monarch-mask`, `emerald-hood`, `time-amulet`, `ten-rings-relic`, `kinetic-ace`.
