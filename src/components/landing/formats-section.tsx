@@ -52,7 +52,7 @@ function MockupSampleImage({ positionClass, filter }: MockupTileSpec) {
 function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 	if (layoutId === "strip-4") {
 		return (
-			<div className="flex h-52 w-20 flex-col overflow-hidden rounded-lg border border-accent-silver/35 bg-[#070a09] p-1.5 shadow-xl transition-transform duration-200 group-hover:-translate-y-1">
+			<div className="flex h-52 w-20 flex-col overflow-hidden rounded-lg border border-accent-silver/35 bg-[#070a09] p-1.5 shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1.5 group-hover:-rotate-2">
 				<div className="grid min-h-0 flex-1 grid-rows-4 gap-1">
 					{STRIP_MOCKUP_TILES.map((tile, idx) => (
 						<div
@@ -72,7 +72,7 @@ function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 
 	if (layoutId === "story-9-16") {
 		return (
-			<div className="flex h-52 w-30 flex-col overflow-hidden rounded-lg border border-primary/45 bg-[#060d09] p-1.5 shadow-xl transition-transform duration-200 group-hover:-translate-y-1">
+			<div className="flex h-52 w-30 flex-col overflow-hidden rounded-lg border border-primary/45 bg-[#060d09] p-1.5 shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1.5 group-hover:rotate-1">
 				<div className="shrink-0 pb-1 text-center font-mono text-[6px] tracking-widest text-accent-glow">
 					EARTH-616
 				</div>
@@ -92,7 +92,7 @@ function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 
 	if (layoutId === "poster-4-5") {
 		return (
-			<div className="flex h-50 w-40 flex-col overflow-hidden rounded-lg border border-accent-silver/35 bg-[#050807] p-2 shadow-xl transition-transform duration-200 group-hover:-translate-y-1">
+			<div className="flex h-50 w-40 flex-col overflow-hidden rounded-lg border border-accent-silver/35 bg-[#050807] p-2 shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1.5 group-hover:-rotate-1">
 				<div className="relative min-h-0 flex-1 overflow-hidden rounded-[3px] border border-accent-silver/25">
 					<MockupSampleImage positionClass="object-top" filter="contrast(1.22) saturate(0.85)" />
 					<div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#050807]/80 via-transparent to-transparent" />
@@ -108,7 +108,7 @@ function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 	}
 
 	return (
-		<div className="flex h-44 w-44 flex-col overflow-hidden rounded-lg border border-accent-silver/35 bg-[#070a09] p-2 shadow-xl transition-transform duration-200 group-hover:-translate-y-1">
+		<div className="flex h-44 w-44 flex-col overflow-hidden rounded-lg border border-accent-silver/35 bg-[#070a09] p-2 shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1.5 group-hover:rotate-1">
 			<div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-1">
 				{GRID_MOCKUP_TILES.map((tile, idx) => (
 					<div
@@ -132,9 +132,42 @@ export const FormatsSection = memo(function FormatsSection({
 	return (
 		<section
 			id="formats"
-			className="relative flex min-h-dvh scroll-mt-14 flex-col justify-center bg-background py-16 sm:py-20"
+			className="relative -mt-px flex min-h-dvh scroll-mt-16 flex-col justify-center overflow-hidden bg-background py-16 sm:py-24"
 		>
-			<div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 sm:px-6">
+			{/* Layered comic atmosphere (splash wash + Ben-Day halftone + radial speedlines) */}
+			<img
+				src="/images/frames/comic-splash-backdrop.webp"
+				alt=""
+				aria-hidden="true"
+				draggable={false}
+				loading="lazy"
+				width={756}
+				height={1344}
+				className="pointer-events-none absolute inset-0 size-full object-cover object-center opacity-[0.22] saturate-90 select-none"
+			/>
+			<div
+				aria-hidden="true"
+				className="booth-comic-speedlines pointer-events-none absolute inset-0 opacity-100"
+			/>
+			<div
+				aria-hidden="true"
+				className="booth-comic-halftone pointer-events-none absolute inset-0 opacity-85"
+			/>
+			{/* Radial emerald-obsidian vignette & feathered top/bottom masks for seamless Hero -> Formats -> Footer flow */}
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-0 bg-radial from-primary/16 via-[#070a09]/58 to-[#070a09]"
+			/>
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-linear-to-b from-[#070a09] via-[#070a09]/80 to-transparent"
+			/>
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-[#070a09] via-[#070a09]/80 to-transparent"
+			/>
+
+			<div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 sm:px-6">
 				<div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
 					<div>
 						<h2 className="font-display text-4xl leading-none font-bold tracking-wide text-foreground uppercase sm:text-5xl">
@@ -150,21 +183,21 @@ export const FormatsSection = memo(function FormatsSection({
 					</span>
 				</div>
 
-				<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+				<div className="booth-formats-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
 					{LAYOUT_PRESETS.map((preset) => (
 						<button
 							key={preset.id}
 							type="button"
 							onClick={() => onSelectFormat(preset.id)}
-							className="booth-tactile group text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+							className="booth-format-card group text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98]"
 						>
 							{/* Concentric radius: outer rounded-2xl (16px) with p-2 (8px) -> inner rounded-xl (12px) */}
-							<Card className="flex h-full flex-col gap-0 rounded-2xl border border-border/80 bg-card/80 p-2 ring-0 transition-colors group-hover:border-primary/65 group-hover:bg-surface-elevated/65">
+							<Card className="flex h-full flex-col gap-0 rounded-2xl border border-white/16 bg-[#1a221f] p-2 shadow-[0_14px_34px_rgba(0,0,0,0.55),4px_4px_0_rgba(0,0,0,0.45)] ring-0 transition-[border-color,box-shadow] duration-200 group-hover:border-white/28 group-hover:shadow-[0_20px_44px_rgba(0,0,0,0.75)]">
 								{/* Flush concentric visual mockup stage */}
-								<div className="relative flex h-64 items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-background/80 p-4">
+								<div className="relative flex h-64 items-center justify-center overflow-hidden rounded-xl border border-white/8 bg-background/90 p-4">
 									<div
 										aria-hidden="true"
-										className="booth-halftone pointer-events-none absolute inset-0 opacity-40"
+										className="booth-comic-halftone pointer-events-none absolute inset-0 opacity-45"
 									/>
 									<div className="relative z-10">
 										<FormatVisualMockup layoutId={preset.id} />
