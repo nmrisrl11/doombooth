@@ -78,10 +78,11 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 ## 3. Immediate Next Steps (Start Here in New Conversation)
 
 1. **Pre-Launch Ops:**
-   - GitHub Actions `CI & Deploy` (`doombooth.vercel.app`) and Vercel Web Analytics are live and verified working.
+   - GitHub Actions `CI & Deploy` (`doombooth.vercel.app`), Vercel Web Analytics, and Incognito Mobile Lighthouse (`ard-schema`, `cache-insight`, `label-content-name-mismatch`) are all verified passing.
    - Verify Google Search Console ownership + submit `/sitemap.xml` (scheduled Dec 11 after quota reset).
-2. **Mobile HTTPS Hardware QA:**
-   - Test on real iOS Safari + Android Chrome: front/rear camera switching, mirror parity, Web Audio SFX unlock, touch gestures, 8-suit Multi-Suit Switcher, 1:1 pan inspect, GIF export, History Back/Forward, Web Share API, and OG card unfurl.
+2. **Final Mobile QA Verification:**
+   - iPhone installed PWA core flows (camera switch/mirror, Web Audio SFX, 8-suit switcher, sticker/ticket touch, 100% pan inspect, PNG/GIF export, Web Share API) are verified working; 6 follow-up polish fixes shipped (iOS safe-area top clearance, unified navbar height without top green hairline, crisp `/icons/icon-192.png` `BrandLogo`, zero-CLS strip preview, native 2-finger pinch-zoom & twist-tilt in Suit Up, balanced mobile Studio stage header).
+   - Quick re-check of those 6 fixes on iPhone PWA + OG card unfurl (`og-image.jpg`) on X/Facebook/Messenger/Discord (and Android Chrome if available).
 
 ---
 

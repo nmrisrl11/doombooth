@@ -87,12 +87,12 @@ DOOMBOOTH should feel:
 
 | Path                                 | Size / Format                 | Usage                                            |
 | :----------------------------------- | :---------------------------- | :----------------------------------------------- |
-| `public/favicon.svg`                 | `256×256` SVG                 | Primary browser favicon & navbar `<BrandLogo />` |
+| `public/favicon.svg`                 | `256×256` SVG                 | Primary browser favicon                          |
 | `public/favicon.ico`                 | `16 / 32 / 48` multi-size ICO | Legacy browser & Windows tab favicon             |
 | `public/apple-touch-icon.png`        | `180×180` PNG (full-bleed)    | iOS Home Screen icon                             |
 | `public/site.webmanifest`            | Web App Manifest              | PWA install metadata & icon declarations         |
 | `public/icons/favicon-16x16.png`     | `16×16` PNG                   | Small PNG favicon fallback                       |
 | `public/icons/favicon-32x32.png`     | `32×32` PNG                   | Standard PNG favicon fallback                    |
-| `public/icons/icon-192.png`          | `192×192` PNG                 | Android / manifest standard icon                 |
+| `public/icons/icon-192.png`          | `192×192` PNG                 | Navbar `<BrandLogo />` & Android / manifest icon |
 | `public/icons/icon-512.png`          | `512×512` PNG                 | High-res PWA / splash icon                       |
 | `public/icons/icon-maskable-512.png` | `512×512` PNG (80% safe-zone) | Full-bleed maskable Android adaptive icon        |

@@ -100,7 +100,7 @@ doombooth/
 │   ├── hooks/
 │   │   ├── use-camera.ts           # getUserMedia lifecycle, facingMode, mirror, frame snapshot
 │   │   ├── use-capture-sequence.ts # Countdown timer, shutter flash & Web Audio SFX, Manual/Auto sequencing
-│   │   ├── use-face-drag.ts        # rAF-throttled Pointer Events face pan for Suit Up mode
+│   │   ├── use-face-drag.ts        # rAF-throttled Pointer Events face pan, pinch-zoom & twist-tilt for Suit Up mode
 │   │   ├── use-history-routing.ts  # Two-way Zustand step <-> History API (/ /capture /studio) sync
 │   │   ├── use-pan-inspect.ts      # Direct-DOM 1:1 drag-to-pan for 100% print preview inspection
 │   │   └── use-share.ts            # PNG/GIF download + mobile navigator.share fallback
