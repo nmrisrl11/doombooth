@@ -5,7 +5,10 @@ import "@fontsource-variable/plus-jakarta-sans";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "@/App";
+import { registerOfflineApp } from "@/lib/offline-app";
 import "./index.css";
+
+registerOfflineApp();
 
 const rootElement = document.getElementById("root");
 
