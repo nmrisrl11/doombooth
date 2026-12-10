@@ -1,7 +1,7 @@
-import { AlertCircleIcon, ArrowLeftIcon, CheckIcon, ZoomInIcon, ZoomOutIcon } from "lucide-react";
+import { ArrowLeftIcon, CheckIcon, RefreshCwIcon, ZoomInIcon, ZoomOutIcon } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { ApertureSpinnerIcon, BoothShareIcon, ExportPrintIcon } from "@/components/icons";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { ErrorState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -54,6 +54,7 @@ export function ExportPreviewDialog({
 }: ExportPreviewDialogProps) {
 	const [snapshot, setSnapshot] = useState<RenderSnapshot | null>(null);
 	const [zoomed, setZoomed] = useState(false);
+	const [retryAttempt, setRetryAttempt] = useState(0);
 
 	const handleOpenChange = useCallback(
 		(nextOpen: boolean) => {
@@ -65,6 +66,11 @@ export function ExportPreviewDialog({
 		},
 		[onOpenChange],
 	);
+
+	const handleRetryRender = useCallback(() => {
+		setSnapshot(null);
+		setRetryAttempt((prev) => prev + 1);
+	}, []);
 
 	useEffect(() => {
 		if (!open) return;
@@ -104,7 +110,7 @@ export function ExportPreviewDialog({
 				URL.revokeObjectURL(createdUrl);
 			}
 		};
-	}, [open, exportParams]);
+	}, [open, exportParams, retryAttempt]);
 
 	const activeSnapshot = snapshot && snapshot.params === exportParams ? snapshot : null;
 	const previewUrl = activeSnapshot?.url ?? null;
@@ -128,12 +134,18 @@ export function ExportPreviewDialog({
 				{/* Matte Obsidian Proof Inspection Well */}
 				<div className="min-h-0 flex-1 bg-[#050807] p-4 sm:p-5">
 					{renderError ? (
-						<div className="flex min-h-64 items-center justify-center">
-							<Alert variant="destructive" className="max-w-md">
-								<AlertCircleIcon aria-hidden="true" />
-								<AlertDescription>{renderError}</AlertDescription>
-							</Alert>
-						</div>
+						<ErrorState
+							variant="panel"
+							caption="Glitch"
+							title="Couldn't Prepare Your Photo"
+							description="Something tripped up while getting your image ready. Give it another try."
+							primaryAction={{
+								label: "Try Again",
+								onClick: handleRetryRender,
+								icon: <RefreshCwIcon data-icon="inline-start" aria-hidden="true" />,
+							}}
+							className="min-h-64 rounded-xl border border-destructive/25"
+						/>
 					) : isRendering || !previewUrl ? (
 						<div className="flex min-h-72 flex-col items-center justify-center gap-3 text-center">
 							<ApertureSpinnerIcon

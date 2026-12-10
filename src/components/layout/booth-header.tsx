@@ -24,7 +24,7 @@ type ActiveSection = "" | LandingSectionId;
 type OpenMenu = "docked" | "floating" | null;
 
 const WORKFLOW_STEPS: readonly {
-	readonly id: Exclude<BoothStep, "hero">;
+	readonly id: "capture" | "studio";
 	readonly number: string;
 	readonly label: string;
 }[] = [
@@ -58,7 +58,7 @@ const LANDING_SECTION_LINKS: readonly {
 const FLOAT_SCROLL_THRESHOLD = 180;
 
 interface BoothStepperNavProps {
-	readonly step: Exclude<BoothStep, "hero">;
+	readonly step: "capture" | "studio";
 	readonly canEnterStudio: boolean;
 	readonly onNavigate: (step: BoothStep) => void;
 }
@@ -182,8 +182,10 @@ export const BoothHeader = memo(function BoothHeader({
 	const [activeSection, setActiveSection] = useState<ActiveSection>("");
 	const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
 
+	const isLandingNavbar = step === "hero" || step === "not-found";
+
 	useEffect(() => {
-		if (step !== "hero") return;
+		if (!isLandingNavbar) return;
 
 		const handleScroll = () => {
 			const shouldFloat = window.scrollY > FLOAT_SCROLL_THRESHOLD;
@@ -204,7 +206,7 @@ export const BoothHeader = memo(function BoothHeader({
 		window.addEventListener("scroll", handleScroll, { passive: true });
 		handleScroll();
 		return () => window.removeEventListener("scroll", handleScroll);
-	}, [step]);
+	}, [isLandingNavbar]);
 
 	useEffect(() => {
 		if (!openMenu) return;
@@ -244,16 +246,24 @@ export const BoothHeader = memo(function BoothHeader({
 
 	const handleScrollToSection = useCallback(
 		(event: React.MouseEvent<HTMLAnchorElement>, sectionId: LandingSectionId) => {
-			if (!scrollToSection(sectionId)) return;
+			if (scrollToSection(sectionId)) {
+				event.preventDefault();
+				setOpenMenu(null);
+				setActiveSection(sectionId);
+				return;
+			}
 			event.preventDefault();
 			setOpenMenu(null);
-			setActiveSection(sectionId);
+			onNavigate("hero");
+			requestAnimationFrame(() => {
+				scrollToSection(sectionId);
+			});
 		},
-		[],
+		[onNavigate],
 	);
 
 	// Capture & Studio steps: sleek, compact sticky header with 01 Capture / 02 Studio stepper
-	if (step !== "hero") {
+	if (!isLandingNavbar) {
 		return (
 			<header className="sticky top-0 z-30 border-b border-border/70 bg-background/85 backdrop-blur-md">
 				<div
@@ -303,7 +313,7 @@ export const BoothHeader = memo(function BoothHeader({
 					<button
 						type="button"
 						onClick={handleBrandTop}
-						aria-label="DOOMBOOTH — Scroll to top"
+						aria-label={step === "hero" ? "DOOMBOOTH — Scroll to top" : "Return to DOOMBOOTH home"}
 						className="booth-tactile shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 					>
 						<BrandLogo size="sm" />

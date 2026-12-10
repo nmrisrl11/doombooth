@@ -1,6 +1,13 @@
-import { AlertCircleIcon, ArrowLeftIcon, CheckIcon, RotateCcwIcon } from "lucide-react";
+import {
+	AlertCircleIcon,
+	ArrowLeftIcon,
+	CheckIcon,
+	RefreshCwIcon,
+	RotateCcwIcon,
+} from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { BoothShareIcon, PrintProofIcon } from "@/components/icons";
+import { BoothCameraIcon, BoothShareIcon, PrintProofIcon } from "@/components/icons";
+import { EmptyState, ErrorState } from "@/components/states";
 import { ExportPreviewDialog } from "@/components/studio/export-preview-dialog";
 import { StickerOverlay } from "@/components/studio/sticker-overlay";
 import { StudioToolDock } from "@/components/studio/studio-tool-dock";
@@ -60,6 +67,10 @@ export function StudioView() {
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
 	const share = useShare();
 	const [previewOpen, setPreviewOpen] = useState(false);
+	const [renderError, setRenderError] = useState<string | null>(null);
+	const [renderAttempt, setRenderAttempt] = useState(0);
+
+	const hasAnyPhoto = useMemo(() => slots.some(Boolean), [slots]);
 
 	const faceDragHandlers = useFaceDrag({
 		enabled: isSuitMode,
@@ -78,8 +89,9 @@ export function StudioView() {
 	// Render live preview base composite (stickers live in the interactive overlay above).
 	useEffect(() => {
 		const canvas = canvasRef.current;
-		if (!canvas) return;
+		if (!canvas || !hasAnyPhoto) return;
 
+		let cancelled = false;
 		const controller = new AbortController();
 		void renderBoothCanvas({
 			theme: DOOMSDAY_THEME,
@@ -95,14 +107,25 @@ export function StudioView() {
 			includeStickers: false,
 			targetCanvas: canvas,
 			signal: controller.signal,
-		}).catch((error: unknown) => {
-			if (error instanceof DOMException && error.name === "AbortError") return;
-		});
+		})
+			.then(() => {
+				if (!cancelled) {
+					setRenderError(null);
+				}
+			})
+			.catch((error: unknown) => {
+				if (cancelled || (error instanceof DOMException && error.name === "AbortError")) return;
+				setRenderError(
+					error instanceof Error ? error.message : "Could not render the live studio preview.",
+				);
+			});
 
 		return () => {
+			cancelled = true;
 			controller.abort();
 		};
 	}, [
+		hasAnyPhoto,
 		layoutId,
 		isSuitMode,
 		slots,
@@ -113,7 +136,13 @@ export function StudioView() {
 		showStamp,
 		suitId,
 		photoTransform,
+		renderAttempt,
 	]);
+
+	const handleRetryRender = useCallback(() => {
+		setRenderError(null);
+		setRenderAttempt((prev) => prev + 1);
+	}, []);
 
 	const handleAddSticker = useCallback(
 		(sticker: StickerDefinition) => {
@@ -151,10 +180,10 @@ export function StudioView() {
 		],
 	);
 
-	const handleOpenPreview = useCallback(() => {
+	const handleOpenPreview = () => {
 		selectSticker(null);
 		setPreviewOpen(true);
-	}, [selectSticker]);
+	};
 
 	const handleShare = useCallback(() => {
 		selectSticker(null);
@@ -200,6 +229,25 @@ export function StudioView() {
 			</Button>
 		</div>
 	);
+
+	if (!hasAnyPhoto) {
+		return (
+			<EmptyState
+				variant="page"
+				headingLevel="h1"
+				headingId="studio-empty-heading"
+				caption="Empty Roll"
+				icon={<BoothCameraIcon className="size-6" />}
+				title="No Photos Yet"
+				description="Your film roll is still empty. Snap a quick shot or drop in a photo to start customizing."
+				primaryAction={{
+					label: "Open Booth",
+					onClick: () => setStep("capture"),
+					icon: <BoothCameraIcon data-icon="inline-start" aria-hidden="true" />,
+				}}
+			/>
+		);
+	}
 
 	return (
 		<section
@@ -296,6 +344,25 @@ export function StudioView() {
 								/>
 							) : null}
 						</div>
+
+						{renderError ? (
+							<ErrorState
+								variant="panel"
+								caption="Glitch"
+								title="Couldn't Load Preview"
+								description="Give it another try or head back to retake your shots."
+								primaryAction={{
+									label: "Try Again",
+									onClick: handleRetryRender,
+									icon: <RefreshCwIcon data-icon="inline-start" aria-hidden="true" />,
+								}}
+								secondaryAction={{
+									label: "Back to Capture",
+									onClick: () => setStep("capture"),
+								}}
+								className="absolute inset-0 z-20"
+							/>
+						) : null}
 					</div>
 
 					{/* Minimal Proof Footer Bar (keeps Left Stage purely preview-focused) */}

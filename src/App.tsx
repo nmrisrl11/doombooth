@@ -5,6 +5,7 @@ import { BoothFooter } from "@/components/layout/booth-footer";
 import { BoothHeader } from "@/components/layout/booth-header";
 import { PrivacyDialog } from "@/components/layout/privacy-dialog";
 import { ViewFallback } from "@/components/layout/view-fallback";
+import { AppErrorBoundary, NotFoundView } from "@/components/states";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useHistoryRouting } from "@/hooks/use-history-routing";
 import { useBoothStore } from "@/store/booth-store";
@@ -62,6 +63,10 @@ export function App() {
 		setPrivacyOpen(true);
 	}, []);
 
+	const handleReturnHome = useCallback(() => {
+		setStep("hero");
+	}, [setStep]);
+
 	return (
 		<TooltipProvider delayDuration={250}>
 			<div className="relative flex min-h-dvh flex-col overflow-x-clip bg-background text-foreground">
@@ -86,21 +91,25 @@ export function App() {
 					tabIndex={-1}
 					className="relative z-10 flex flex-1 flex-col focus:outline-none"
 				>
-					{step === "hero" ? (
-						<LandingPage
-							onOpenCamera={handleOpenCamera}
-							onOpenUpload={handleOpenUpload}
-							onSelectFormat={handleSelectFormat}
-						/>
-					) : step === "capture" ? (
-						<Suspense fallback={<ViewFallback variant="capture" />}>
-							<LazyCaptureView key={captureMode} initialMode={captureMode} />
-						</Suspense>
-					) : (
-						<Suspense fallback={<ViewFallback variant="studio" />}>
-							<LazyStudioView />
-						</Suspense>
-					)}
+					<AppErrorBoundary key={step} onNavigateHome={handleReturnHome}>
+						{step === "hero" ? (
+							<LandingPage
+								onOpenCamera={handleOpenCamera}
+								onOpenUpload={handleOpenUpload}
+								onSelectFormat={handleSelectFormat}
+							/>
+						) : step === "capture" ? (
+							<Suspense fallback={<ViewFallback variant="capture" />}>
+								<LazyCaptureView key={captureMode} initialMode={captureMode} />
+							</Suspense>
+						) : step === "studio" ? (
+							<Suspense fallback={<ViewFallback variant="studio" />}>
+								<LazyStudioView />
+							</Suspense>
+						) : (
+							<NotFoundView onOpenCamera={handleOpenCamera} onReturnHome={handleReturnHome} />
+						)}
+					</AppErrorBoundary>
 				</main>
 
 				<BoothFooter

@@ -16,6 +16,26 @@
 	);
 }
 
+.booth-comic-speedlines-crimson {
+	background-image: repeating-conic-gradient(
+		from -12deg at 50% 42%,
+		rgba(239, 68, 68, 0.045) 0deg 2deg,
+		transparent 2deg 11deg
+	);
+}
+
+.booth-comic-ink-shadow {
+	text-shadow:
+		5px 5px 0 #000000,
+		9px 9px 0 rgba(22, 163, 74, 0.35);
+}
+
+.booth-comic-ink-shadow-crimson {
+	text-shadow:
+		5px 5px 0 #000000,
+		9px 9px 0 rgba(239, 68, 68, 0.35);
+}
+
 .booth-sticker-dots {
 	background-image: radial-gradient(rgba(203, 213, 225, 0.16) 1px, transparent 1px);
 	background-size: 10px 10px;

@@ -1,5 +1,7 @@
 import { Trash2Icon } from "lucide-react";
 import { memo, useMemo, useState } from "react";
+import { StudioRelicsIcon } from "@/components/icons";
+import { EmptyState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { APP_CONFIG } from "@/config/app";
@@ -83,40 +85,50 @@ export const StickersPanel = memo(function StickersPanel({
 				) : null}
 			</div>
 
-			<div className="grid grid-cols-3 gap-2">
-				{stickerCards.map(({ sticker, src }) => (
-					<button
-						key={sticker.id}
-						type="button"
-						disabled={isAtStickerCap}
-						onClick={() => onAddSticker(sticker)}
-						aria-label={`Add ${sticker.name} sticker`}
-						className="booth-tactile group relative flex aspect-square flex-col items-center justify-between overflow-hidden rounded-xl border border-border/75 bg-background/80 p-2 text-center hover:border-white/15 hover:bg-surface-elevated/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-45"
-					>
-						<span
-							aria-hidden="true"
-							className="booth-sticker-dots pointer-events-none absolute inset-0 opacity-85 transition-opacity duration-150 group-hover:opacity-100"
-						/>
-						<span className="relative z-10 flex w-full flex-1 items-center justify-center">
-							<img
-								src={src}
-								alt=""
+			{stickerCards.length === 0 ? (
+				<EmptyState
+					variant="inline"
+					headingLevel="h3"
+					icon={<StudioRelicsIcon className="size-4" />}
+					title="No Stickers Here"
+					description="This category does not have any stickers in the active pack yet."
+				/>
+			) : (
+				<div className="grid grid-cols-3 gap-2">
+					{stickerCards.map(({ sticker, src }) => (
+						<button
+							key={sticker.id}
+							type="button"
+							disabled={isAtStickerCap}
+							onClick={() => onAddSticker(sticker)}
+							aria-label={`Add ${sticker.name} sticker`}
+							className="booth-tactile group relative flex aspect-square flex-col items-center justify-between overflow-hidden rounded-xl border border-border/75 bg-background/80 p-2 text-center hover:border-white/15 hover:bg-surface-elevated/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-45"
+						>
+							<span
 								aria-hidden="true"
-								draggable={false}
-								loading="lazy"
-								decoding="async"
-								width={96}
-								height={Math.max(1, Math.round(96 / sticker.aspectRatio))}
-								style={{ aspectRatio: String(sticker.aspectRatio) }}
-								className="pointer-events-none max-h-12 w-full object-contain transition-transform duration-150 select-none group-hover:scale-105"
+								className="booth-sticker-dots pointer-events-none absolute inset-0 opacity-85 transition-opacity duration-150 group-hover:opacity-100"
 							/>
-						</span>
-						<span className="relative z-10 w-full truncate text-[11px] leading-tight text-accent-silver">
-							{sticker.name}
-						</span>
-					</button>
-				))}
-			</div>
+							<span className="relative z-10 flex w-full flex-1 items-center justify-center">
+								<img
+									src={src}
+									alt=""
+									aria-hidden="true"
+									draggable={false}
+									loading="lazy"
+									decoding="async"
+									width={96}
+									height={Math.max(1, Math.round(96 / sticker.aspectRatio))}
+									style={{ aspectRatio: String(sticker.aspectRatio) }}
+									className="pointer-events-none max-h-12 w-full object-contain transition-transform duration-150 select-none group-hover:scale-105"
+								/>
+							</span>
+							<span className="relative z-10 w-full truncate text-[11px] leading-tight text-accent-silver">
+								{sticker.name}
+							</span>
+						</button>
+					))}
+				</div>
+			)}
 		</div>
 	);
 });

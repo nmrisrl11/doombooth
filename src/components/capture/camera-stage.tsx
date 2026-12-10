@@ -8,6 +8,7 @@ import {
 	SwitchLensIcon,
 	UploadTrayIcon,
 } from "@/components/icons";
+import { ErrorState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -112,8 +113,8 @@ export const CameraStage = memo(function CameraStage({
 
 				{/* Loading / Error / Permission fallback overlay */}
 				{camera.status !== "ready" ? (
-					<div className="absolute inset-0 flex flex-col items-center justify-center bg-[#090d0b] p-6 text-center sm:p-8">
-						{camera.status === "requesting" ? (
+					camera.status === "requesting" ? (
+						<div className="absolute inset-0 flex flex-col items-center justify-center bg-[#090d0b] p-6 text-center sm:p-8">
 							<div className="flex max-w-xs flex-col items-center">
 								<div className="mb-4 flex size-12 items-center justify-center rounded-xl border border-white/10 bg-surface-elevated text-accent-glow">
 									<BoothCameraIcon aria-hidden="true" className="size-5 animate-pulse" />
@@ -125,46 +126,39 @@ export const CameraStage = memo(function CameraStage({
 									Allow camera access in your browser to snap photos directly.
 								</p>
 							</div>
-						) : (
-							<div className="flex max-w-xs flex-col items-center">
-								<div className="mb-4 flex size-12 items-center justify-center rounded-xl border border-white/10 bg-surface-elevated text-destructive">
-									<BoothCameraOffIcon aria-hidden="true" className="size-5" />
-								</div>
-								<h2 className="font-display text-xl font-bold tracking-wide text-foreground uppercase">
-									{camera.status === "denied"
-										? "Camera Blocked"
-										: camera.status === "unavailable"
-											? "No Camera Found"
-											: "Camera Unavailable"}
-								</h2>
-								<p className="mt-1.5 text-sm text-muted-foreground">
-									{camera.status === "denied"
-										? "Allow camera access in your browser bar, or upload a photo instead."
-										: camera.status === "unavailable"
-											? "Connect a camera and retry, or upload a photo from your device."
-											: (camera.errorMessage ??
-												"Unable to start camera. Retry or upload a photo instead.")}
-								</p>
-								<div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-									<Button
-										variant="outline"
-										onClick={camera.retry}
-										className="booth-tactile h-9 rounded-full px-4"
-									>
-										<RefreshCwIcon data-icon="inline-start" aria-hidden="true" />
-										Retry Camera
-									</Button>
-									<Button
-										onClick={onSwitchToUpload}
-										className="booth-tactile h-9 rounded-full px-4"
-									>
-										<UploadTrayIcon data-icon="inline-start" aria-hidden="true" />
-										Upload Photo
-									</Button>
-								</div>
-							</div>
-						)}
-					</div>
+						</div>
+					) : (
+						<ErrorState
+							variant="panel"
+							icon={<BoothCameraOffIcon className="size-5" />}
+							title={
+								camera.status === "denied"
+									? "Camera Blocked"
+									: camera.status === "unavailable"
+										? "No Camera Found"
+										: "Camera Unavailable"
+							}
+							description={
+								camera.status === "denied"
+									? "Allow camera access in your browser bar, or upload a photo instead."
+									: camera.status === "unavailable"
+										? "Connect a camera and retry, or upload a photo from your device."
+										: (camera.errorMessage ??
+											"Unable to start camera. Retry or upload a photo instead.")
+							}
+							secondaryAction={{
+								label: "Retry Camera",
+								onClick: camera.retry,
+								icon: <RefreshCwIcon data-icon="inline-start" aria-hidden="true" />,
+							}}
+							primaryAction={{
+								label: "Upload Photo",
+								onClick: onSwitchToUpload,
+								icon: <UploadTrayIcon data-icon="inline-start" aria-hidden="true" />,
+							}}
+							className="absolute inset-0"
+						/>
+					)
 				) : null}
 			</div>
 
