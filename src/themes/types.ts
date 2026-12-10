@@ -1,6 +1,6 @@
 export type LayoutId = "strip-4" | "story-9-16" | "poster-4-5" | "grid-2-2" | "suit-4-5";
 
-export type BoothStep = "hero" | "capture" | "studio";
+export type BoothStep = "hero" | "capture" | "studio" | "not-found";
 
 export type StickerCategory = "masks" | "arcane" | "stamps";
 

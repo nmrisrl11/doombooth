@@ -5,6 +5,7 @@ export const STEP_DOCUMENT_TITLES: Record<BoothStep, string> = {
 	hero: "DOOMBOOTH — Doomsday Photobooth, Filters & Stickers",
 	capture: "Capture · DOOMBOOTH",
 	studio: "Studio · DOOMBOOTH",
+	"not-found": "404 · Page Not Found · DOOMBOOTH",
 };
 
 /**
@@ -22,7 +23,7 @@ export function normalizePathname(pathname: string): string {
 
 /**
  * Maps a URL pathname (`/`, `/capture`, `/studio`) to a `BoothStep`.
- * Unknown paths fall back to `defaultEntryStep`.
+ * Unknown paths resolve to `"not-found"` so the dedicated 404 state renders.
  */
 export function parseStepFromPathname(
 	pathname: string,
@@ -32,7 +33,7 @@ export function parseStepFromPathname(
 	if (normalized === "/capture") return "capture";
 	if (normalized === "/studio") return "studio";
 	if (normalized === "/") return defaultEntryStep;
-	return defaultEntryStep;
+	return "not-found";
 }
 
 /**
@@ -51,11 +52,13 @@ export function resolveAccessibleStep(
 
 /**
  * Converts a `BoothStep` into its canonical browser pathname.
+ * Returns `null` for `"not-found"` so the unrecognized URL stays intact in the address bar.
  */
 export function stepToPathname(
 	step: BoothStep,
 	defaultEntryStep: EntryStep = DEFAULT_ENTRY_STEP,
-): string {
+): string | null {
+	if (step === "not-found") return null;
 	if (step === "hero") return "/";
 	if (step === "capture") return defaultEntryStep === "capture" ? "/" : "/capture";
 	return "/studio";

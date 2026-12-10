@@ -44,18 +44,20 @@ export function useHistoryRouting({
 
 		if (isPoppingRef.current) {
 			isPoppingRef.current = false;
-		} else if (!hasMountedRef.current) {
-			// Initial mount: normalize invalid/inaccessible paths (e.g. `/studio` with no photos)
-			// using replaceState so we never leave a broken entry in the Back stack.
-			if (currentPath !== targetPath) {
-				window.history.replaceState({ step }, "", targetPath + search);
+		} else if (targetPath !== null) {
+			if (!hasMountedRef.current) {
+				// Initial mount: normalize invalid/inaccessible paths (e.g. `/studio` with no photos)
+				// using replaceState so we never leave a broken entry in the Back stack.
+				if (currentPath !== targetPath) {
+					window.history.replaceState({ step }, "", targetPath + search);
+				} else if (step !== "hero" && window.location.hash) {
+					window.history.replaceState({ step }, "", targetPath + search);
+				}
+			} else if (currentPath !== targetPath) {
+				window.history.pushState({ step }, "", targetPath + search);
 			} else if (step !== "hero" && window.location.hash) {
 				window.history.replaceState({ step }, "", targetPath + search);
 			}
-		} else if (currentPath !== targetPath) {
-			window.history.pushState({ step }, "", targetPath + search);
-		} else if (step !== "hero" && window.location.hash) {
-			window.history.replaceState({ step }, "", targetPath + search);
 		}
 
 		// Reset viewport scroll on view changes; preserve hash jump on initial Hero load.
@@ -74,7 +76,7 @@ export function useHistoryRouting({
 			const accessiblePath = stepToPathname(accessibleStep);
 			const currentPath = normalizePathname(window.location.pathname);
 
-			if (currentPath !== accessiblePath) {
+			if (accessiblePath !== null && currentPath !== accessiblePath) {
 				window.history.replaceState(
 					{ step: accessibleStep },
 					"",
