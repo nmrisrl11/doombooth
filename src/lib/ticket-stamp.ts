@@ -5,8 +5,8 @@ import type { CinemaTicketStamp, LayoutPreset, Rect } from "@/themes/types";
 const FONT_DISPLAY = '"Oswald Variable", "Oswald", sans-serif';
 const FONT_MONO = '"JetBrains Mono Variable", "JetBrains Mono", monospace';
 
-export const TICKET_BASE_WIDTH = 400;
-export const TICKET_BASE_HEIGHT = 104;
+const TICKET_BASE_WIDTH = 400;
+const TICKET_BASE_HEIGHT = 104;
 export const TICKET_ASPECT_RATIO = TICKET_BASE_WIDTH / TICKET_BASE_HEIGHT;
 
 // Deterministic mini barcode bar weights (1 = narrow, 2 = medium, 3 = wide)

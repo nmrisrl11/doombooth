@@ -1,18 +1,12 @@
-import {
-	ArrowLeftRightIcon,
-	CheckIcon,
-	FilmIcon,
-	ImageIcon,
-	MoveIcon,
-	RefreshCwIcon,
-	RepeatIcon,
-	XIcon,
-	ZoomInIcon,
-	ZoomOutIcon,
-} from "lucide-react";
+import { MoveIcon, RefreshCwIcon, XIcon } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { ApertureSpinnerIcon, BoothShareIcon, ExportPrintIcon } from "@/components/icons";
+import { ApertureSpinnerIcon } from "@/components/icons";
 import { ErrorState } from "@/components/states";
+import {
+	type ExportFormat,
+	ExportInspectorPanel,
+	type PreviewZoomMode,
+} from "@/components/studio/export-inspector-panel";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -22,15 +16,12 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
-import { Separator } from "@/components/ui/separator";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { usePanInspect } from "@/hooks/use-pan-inspect";
 import type { ExportBlobOptions, ExportRenderParams, ExportStatus } from "@/hooks/use-share";
 import {
 	exportBoothGifBlob,
 	GIF_EXPORT_HEIGHT,
 	GIF_EXPORT_WIDTH,
-	GIF_PACE_OPTIONS,
 	type GifMotionMode,
 	type GifPaceId,
 	supportsAnimatedGif,
@@ -38,9 +29,6 @@ import {
 import { exportBoothPngBlob } from "@/lib/renderer";
 import { cn } from "@/lib/utils";
 import type { LayoutPreset } from "@/themes/types";
-
-type ExportFormat = "png" | "gif";
-type PreviewZoomMode = "fit" | "actual";
 
 interface ExportPreviewDialogProps {
 	readonly open: boolean;
@@ -192,11 +180,6 @@ export function ExportPreviewDialog({
 	const renderError = activeSnapshot?.error ?? null;
 	const isRendering = open && !activeSnapshot;
 
-	const exportOptions: ExportBlobOptions =
-		activeFormat === "gif"
-			? { extension: "gif", mimeType: "image/gif" }
-			: { extension: "png", mimeType: "image/png" };
-
 	const outputTitle = activeFormat === "gif" ? "4-Cut Flipbook" : layout.name;
 	const displayDimensions =
 		activeFormat === "gif"
@@ -208,6 +191,24 @@ export function ExportPreviewDialog({
 		enabled: isZoomed && Boolean(previewUrl),
 		resetKey: previewUrl,
 	});
+
+	const handleDownload = useCallback(() => {
+		if (!previewBlob) return;
+		onDownloadBlob(previewBlob, {
+			extension: activeFormat,
+			mimeType: activeFormat === "gif" ? "image/gif" : "image/png",
+			layoutId: layout.id,
+		});
+	}, [previewBlob, onDownloadBlob, activeFormat, layout.id]);
+
+	const handleShare = useCallback(() => {
+		if (!previewBlob) return;
+		onShareBlob(previewBlob, {
+			extension: activeFormat,
+			mimeType: activeFormat === "gif" ? "image/gif" : "image/png",
+			layoutId: layout.id,
+		});
+	}, [previewBlob, onShareBlob, activeFormat, layout.id]);
 
 	return (
 		<Dialog open={open} onOpenChange={handleOpenChange}>
@@ -325,251 +326,28 @@ export function ExportPreviewDialog({
 					</div>
 
 					{/* Right: Dedicated Export Controls, Spec Readout & Actions */}
-					<aside
-						aria-label="Export settings and actions"
-						className="flex flex-col gap-5 border-t border-border/80 bg-card p-5 md:border-t-0 md:border-l"
-					>
-						<div className="flex flex-col gap-4">
-							{canExportGif ? (
-								<div className="flex flex-col gap-2">
-									<span className="font-mono text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
-										Format
-									</span>
-									<div className="rounded-xl border border-border/75 bg-background/80 p-1">
-										<ToggleGroup
-											type="single"
-											size="sm"
-											spacing={1}
-											value={activeFormat}
-											aria-label="Export file format"
-											onValueChange={handleFormatChange}
-											className="grid w-full grid-cols-2"
-										>
-											<ToggleGroupItem
-												value="png"
-												className="booth-tactile h-8 w-full gap-1.5 rounded-lg border border-transparent px-2 text-xs font-medium text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground data-[state=on]:border-white/15 data-[state=on]:bg-surface-elevated data-[state=on]:text-foreground [&[data-state=on]_svg]:text-accent-glow"
-											>
-												<ImageIcon aria-hidden="true" className="size-3.5" />
-												<span>Static PNG</span>
-											</ToggleGroupItem>
-											<ToggleGroupItem
-												value="gif"
-												className="booth-tactile h-8 w-full gap-1.5 rounded-lg border border-transparent px-2 text-xs font-medium text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground data-[state=on]:border-white/15 data-[state=on]:bg-surface-elevated data-[state=on]:text-foreground [&[data-state=on]_svg]:text-accent-glow"
-											>
-												<FilmIcon aria-hidden="true" className="size-3.5" />
-												<span>Animated GIF</span>
-											</ToggleGroupItem>
-										</ToggleGroup>
-									</div>
-								</div>
-							) : null}
-
-							{activeFormat === "png" ? (
-								<div className="flex flex-col gap-2">
-									<span className="font-mono text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
-										Inspection View
-									</span>
-									<div className="rounded-xl border border-border/75 bg-background/80 p-1">
-										<ToggleGroup
-											type="single"
-											size="sm"
-											spacing={1}
-											value={zoomMode}
-											disabled={!previewUrl}
-											aria-label="Preview zoom level"
-											onValueChange={handleZoomChange}
-											className="grid w-full grid-cols-2"
-										>
-											<ToggleGroupItem
-												value="fit"
-												className="booth-tactile h-8 w-full gap-1.5 rounded-lg border border-transparent px-2 text-xs font-medium text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground data-[state=on]:border-white/15 data-[state=on]:bg-surface-elevated data-[state=on]:text-foreground [&[data-state=on]_svg]:text-accent-glow"
-											>
-												<ZoomOutIcon aria-hidden="true" className="size-3.5" />
-												<span>Fit View</span>
-											</ToggleGroupItem>
-											<ToggleGroupItem
-												value="actual"
-												className="booth-tactile h-8 w-full gap-1.5 rounded-lg border border-transparent px-2 text-xs font-medium text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground data-[state=on]:border-white/15 data-[state=on]:bg-surface-elevated data-[state=on]:text-foreground [&[data-state=on]_svg]:text-accent-glow"
-											>
-												<ZoomInIcon aria-hidden="true" className="size-3.5" />
-												<span>Inspect 100%</span>
-											</ToggleGroupItem>
-										</ToggleGroup>
-									</div>
-								</div>
-							) : (
-								<>
-									<div className="flex flex-col gap-2">
-										<span className="font-mono text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
-											Motion
-										</span>
-										<div className="rounded-xl border border-border/75 bg-background/80 p-1">
-											<ToggleGroup
-												type="single"
-												size="sm"
-												spacing={1}
-												value={gifMode}
-												aria-label="GIF playback motion"
-												onValueChange={(nextValue) => {
-													if (nextValue === "loop" || nextValue === "boomerang") {
-														setGifMode(nextValue);
-													}
-												}}
-												className="grid w-full grid-cols-2"
-											>
-												<ToggleGroupItem
-													value="loop"
-													className="booth-tactile h-8 w-full gap-1.5 rounded-lg border border-transparent px-2 text-xs font-medium text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground data-[state=on]:border-white/15 data-[state=on]:bg-surface-elevated data-[state=on]:text-foreground [&[data-state=on]_svg]:text-accent-glow"
-												>
-													<RepeatIcon aria-hidden="true" className="size-3.5" />
-													<span>Loop</span>
-												</ToggleGroupItem>
-												<ToggleGroupItem
-													value="boomerang"
-													className="booth-tactile h-8 w-full gap-1.5 rounded-lg border border-transparent px-2 text-xs font-medium text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground data-[state=on]:border-white/15 data-[state=on]:bg-surface-elevated data-[state=on]:text-foreground [&[data-state=on]_svg]:text-accent-glow"
-												>
-													<ArrowLeftRightIcon aria-hidden="true" className="size-3.5" />
-													<span>Boomerang</span>
-												</ToggleGroupItem>
-											</ToggleGroup>
-										</div>
-									</div>
-
-									<div className="flex flex-col gap-2">
-										<span className="font-mono text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
-											Speed
-										</span>
-										<div className="rounded-xl border border-border/75 bg-background/80 p-1">
-											<ToggleGroup
-												type="single"
-												size="sm"
-												spacing={1}
-												value={gifPace}
-												aria-label="GIF playback speed"
-												onValueChange={(nextValue) => {
-													if (
-														nextValue === "fast" ||
-														nextValue === "normal" ||
-														nextValue === "slow"
-													) {
-														setGifPace(nextValue);
-													}
-												}}
-												className="grid w-full grid-cols-3"
-											>
-												{GIF_PACE_OPTIONS.map((option) => (
-													<ToggleGroupItem
-														key={option.id}
-														value={option.id}
-														className="booth-tactile h-8 w-full rounded-lg border border-transparent px-2 font-mono text-xs text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground data-[state=on]:border-white/15 data-[state=on]:bg-surface-elevated data-[state=on]:text-foreground"
-													>
-														{option.label}
-													</ToggleGroupItem>
-												))}
-											</ToggleGroup>
-										</div>
-									</div>
-								</>
-							)}
-						</div>
-
-						{/* Output Spec & Primary Export Actions */}
-						<div className="flex flex-col gap-3.5 md:mt-auto">
-							<Separator />
-
-							<dl className="grid gap-1.5 rounded-xl border border-border/70 bg-background/60 px-3.5 py-2.5 font-mono text-xs">
-								<div className="flex items-center justify-between gap-2">
-									<dt className="text-muted-foreground">Output</dt>
-									<dd className="truncate text-foreground uppercase">{outputTitle}</dd>
-								</div>
-								<div className="flex items-center justify-between gap-2">
-									<dt className="text-muted-foreground">Dimensions</dt>
-									<dd className="text-accent-silver tabular-nums">{displayDimensions}</dd>
-								</div>
-								<div className="flex items-center justify-between gap-2">
-									<dt className="text-muted-foreground">File</dt>
-									<dd className="text-accent-silver tabular-nums">
-										{previewBlob
-											? `${formatFileSize(previewBlob.size)} ${formatLabel}`
-											: isRendering
-												? "Preparing..."
-												: "—"}
-									</dd>
-								</div>
-							</dl>
-
-							<div className="grid grid-cols-[auto_1fr] gap-2 md:flex md:flex-col">
-								<Button
-									type="button"
-									disabled={!previewBlob || isSharing}
-									onClick={() => {
-										if (previewBlob) {
-											onDownloadBlob(previewBlob, exportOptions);
-										}
-									}}
-									className="booth-tactile order-2 h-10 w-full px-4 font-semibold md:order-1"
-								>
-									<span className="inline-grid place-items-center">
-										<span
-											aria-hidden={shareStatus !== "saved"}
-											className={cn(
-												"col-start-1 row-start-1 inline-flex items-center gap-2",
-												shareStatus !== "saved" && "invisible",
-											)}
-										>
-											<CheckIcon aria-hidden="true" className="size-4" />
-											Saved {formatLabel}
-										</span>
-										<span
-											aria-hidden={shareStatus === "saved"}
-											className={cn(
-												"col-start-1 row-start-1 inline-flex items-center gap-2",
-												shareStatus === "saved" && "invisible",
-											)}
-										>
-											<ExportPrintIcon aria-hidden="true" className="size-4" />
-											Download {formatLabel}
-										</span>
-									</span>
-								</Button>
-
-								<Button
-									type="button"
-									variant="outline"
-									disabled={!previewBlob || isSharing}
-									onClick={() => {
-										if (previewBlob) {
-											onShareBlob(previewBlob, exportOptions);
-										}
-									}}
-									className="booth-tactile order-1 h-10 w-full px-4 md:order-2"
-								>
-									<span className="inline-grid place-items-center">
-										<span
-											aria-hidden={shareStatus !== "shared"}
-											className={cn(
-												"col-start-1 row-start-1 inline-flex items-center gap-2",
-												shareStatus !== "shared" && "invisible",
-											)}
-										>
-											<CheckIcon aria-hidden="true" className="size-4 text-accent-glow" />
-											Shared
-										</span>
-										<span
-											aria-hidden={shareStatus === "shared"}
-											className={cn(
-												"col-start-1 row-start-1 inline-flex items-center gap-2",
-												shareStatus === "shared" && "invisible",
-											)}
-										>
-											<BoothShareIcon aria-hidden="true" className="size-4" />
-											Share
-										</span>
-									</span>
-								</Button>
-							</div>
-						</div>
-					</aside>
+					<ExportInspectorPanel
+						canExportGif={canExportGif}
+						activeFormat={activeFormat}
+						zoomMode={zoomMode}
+						gifMode={gifMode}
+						gifPace={gifPace}
+						hasPreviewUrl={Boolean(previewUrl)}
+						hasPreviewBlob={Boolean(previewBlob)}
+						isRendering={isRendering}
+						isSharing={isSharing}
+						shareStatus={shareStatus}
+						outputTitle={outputTitle}
+						displayDimensions={displayDimensions}
+						fileSizeLabel={previewBlob ? `${formatFileSize(previewBlob.size)} ${formatLabel}` : "—"}
+						formatLabel={formatLabel}
+						onFormatChange={handleFormatChange}
+						onZoomChange={handleZoomChange}
+						onGifModeChange={setGifMode}
+						onGifPaceChange={setGifPace}
+						onDownload={handleDownload}
+						onShare={handleShare}
+					/>
 				</div>
 			</DialogContent>
 		</Dialog>

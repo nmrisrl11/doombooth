@@ -1,7 +1,7 @@
 import { DEFAULT_ENTRY_STEP, type EntryStep } from "@/config/app";
 import type { BoothStep } from "@/themes/types";
 
-export const STEP_DOCUMENT_TITLES: Record<BoothStep, string> = {
+const STEP_DOCUMENT_TITLES: Record<BoothStep, string> = {
 	hero: "DOOMBOOTH — Doomsday Photobooth, Filters & Stickers",
 	capture: "Capture · DOOMBOOTH",
 	studio: "Studio · DOOMBOOTH",

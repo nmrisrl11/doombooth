@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useRef } from "react";
+import { clamp } from "@/lib/utils";
 
 interface UsePanInspectOptions {
 	readonly enabled: boolean;
@@ -19,10 +20,6 @@ interface DragState {
 const PAN_PADDING_PX = 16;
 const KEYBOARD_PAN_STEP_PX = 48;
 const HINT_REAPPEAR_DELAY_MS = 1800;
-
-function clamp(value: number, min: number, max: number): number {
-	return Math.min(max, Math.max(min, value));
-}
 
 /**
  * High-performance 1:1 drag-to-pan controller for inspecting full-resolution images.

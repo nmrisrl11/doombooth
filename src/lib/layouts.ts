@@ -99,7 +99,7 @@ export const LAYOUT_PRESETS: readonly LayoutPreset[] = [
 	SUIT_4_5,
 ];
 
-export const LAYOUT_BY_ID: Readonly<Record<LayoutId, LayoutPreset>> = {
+const LAYOUT_BY_ID: Readonly<Record<LayoutId, LayoutPreset>> = {
 	"strip-4": STRIP_4,
 	"story-9-16": STORY_9_16,
 	"poster-4-5": POSTER_4_5,
@@ -171,9 +171,7 @@ export function computeStickerCanvasGeometry(
 /**
  * Clamps a numeric value to `[min, max]`.
  */
-export function clamp(value: number, min: number, max: number): number {
-	return Math.min(max, Math.max(min, value));
-}
+export { clamp } from "@/lib/utils";
 
 /**
  * Checks whether a rectangle lies completely inside `(width, height)`.

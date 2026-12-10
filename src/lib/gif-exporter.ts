@@ -1,4 +1,5 @@
 import { type RenderBoothOptions, renderBoothCanvas } from "@/lib/renderer";
+import { yieldToMain } from "@/lib/utils";
 import type { CapturedPhoto } from "@/themes/types";
 
 export const GIF_EXPORT_WIDTH = 540;
@@ -50,23 +51,6 @@ export function buildGifFrameOrder(frameCount: number, mode: GifMotionMode): num
 		reverse.push(i);
 	}
 	return [...forward, ...reverse];
-}
-
-interface SchedulerWithYield {
-	yield?: () => Promise<void>;
-}
-
-async function yieldToMain(): Promise<void> {
-	if (typeof globalThis !== "undefined" && "scheduler" in globalThis) {
-		const sched = (globalThis as unknown as { scheduler?: SchedulerWithYield }).scheduler;
-		if (typeof sched?.yield === "function") {
-			await sched.yield();
-			return;
-		}
-	}
-	await new Promise<void>((resolve) => {
-		setTimeout(resolve, 0);
-	});
 }
 
 export interface EncodeGifFramesOptions {

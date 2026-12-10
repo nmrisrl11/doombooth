@@ -6,14 +6,14 @@ const RAW_R2_BASE_URL = (import.meta.env.VITE_R2_ASSETS_URL ?? "").trim();
  * Normalized Cloudflare R2 public origin (no trailing slash), or empty string
  * when running strictly against local `public/images/*` assets.
  */
-export const R2_ASSETS_ORIGIN = RAW_R2_BASE_URL.replace(/\/+$/, "");
+const R2_ASSETS_ORIGIN = RAW_R2_BASE_URL.replace(/\/+$/, "");
 
 /**
  * Tiers under `public/images/` that are synced to and served from Cloudflare R2.
  * Local landing assets (`hero-backdrop.webp`, `sample-portrait.webp`) intentionally
  * remain same-origin in `public/images/` for fast LCP.
  */
-export const R2_ASSET_TIERS = ["frames", "stickers", "suits"] as const;
+const R2_ASSET_TIERS = ["frames", "stickers", "suits"] as const;
 
 export type R2AssetTier = (typeof R2_ASSET_TIERS)[number];
 

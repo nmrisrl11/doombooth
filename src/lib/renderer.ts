@@ -3,6 +3,7 @@ import { findFilterById } from "@/lib/filters";
 import { computeCoverCrop, computeStickerCanvasGeometry, getLayoutPreset } from "@/lib/layouts";
 import { loadSvgImage } from "@/lib/svg-loader";
 import { drawCinemaTicketStamp } from "@/lib/ticket-stamp";
+import { yieldToMain } from "@/lib/utils";
 import type {
 	CapturedPhoto,
 	CinemaTicketStamp,
@@ -43,23 +44,6 @@ export interface RenderBoothOptions {
 	readonly signal?: AbortSignal;
 	/** Yield to the main thread between slots to preserve INP during full-res export. */
 	readonly yieldBetweenSlots?: boolean;
-}
-
-interface SchedulerWithYield {
-	yield?: () => Promise<void>;
-}
-
-async function yieldToMain(): Promise<void> {
-	if (typeof globalThis !== "undefined" && "scheduler" in globalThis) {
-		const sched = (globalThis as unknown as { scheduler?: SchedulerWithYield }).scheduler;
-		if (typeof sched?.yield === "function") {
-			await sched.yield();
-			return;
-		}
-	}
-	await new Promise<void>((resolve) => {
-		setTimeout(resolve, 0);
-	});
 }
 
 async function waitForFonts(): Promise<void> {
