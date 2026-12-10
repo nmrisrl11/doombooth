@@ -24,6 +24,19 @@ Thumbs.db
 *.sln
 *.sw?
 
+# Env files (keep .env.example committed, never commit .env.local with R2 credentials)
+.env*
+!.env.example
+
+# Python bytecode from asset scripts
+__pycache__/
+*.py[cod]
+
+# Local R2-migrated assets (served from Cloudflare R2 in production; kept locally for offline dev fallback)
+/public/images/frames/
+/public/images/stickers/
+/public/images/suits/
+
 # Vercel & Temp
 .vercel
 temp

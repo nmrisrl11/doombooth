@@ -222,6 +222,7 @@ export const SuitUpInspector = memo(function SuitUpInspector({
 													src={thumbSrc}
 													alt=""
 													aria-hidden="true"
+													crossOrigin="anonymous"
 													draggable={false}
 													width={160}
 													height={100}

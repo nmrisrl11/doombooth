@@ -16,7 +16,10 @@
 		"lint:all": "npm run lint && npm run lint:tailwind",
 		"format": "oxfmt . --write",
 		"format:check": "oxfmt . --check",
-		"test": "vitest run"
+		"test": "vitest run",
+		"assets:optimize": "python scripts/optimize-assets.py",
+		"assets:sync-r2": "python scripts/sync-r2.py",
+		"assets:sync-versions": "python scripts/sync-r2.py --sync-versions"
 	},
 	"dependencies": {
 		"@fontsource-variable/cinzel": "^5.3.1",

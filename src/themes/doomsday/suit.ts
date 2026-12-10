@@ -1,3 +1,4 @@
+import { resolveAssetUrl } from "@/lib/assets";
 import type { SuitTemplateDefinition } from "@/themes/types";
 
 /**
@@ -15,7 +16,7 @@ export const DOOMSDAY_SUIT_TEMPLATE: SuitTemplateDefinition = {
 	name: "Armored Emerald Cloak",
 	description:
 		"Heavy Latverian emerald hood, brushed titanium pauldrons, and forged silver clasps.",
-	imageSrc: "/images/suits/monarch-suit.webp",
+	imageSrc: resolveAssetUrl("/images/suits/monarch-suit.webp"),
 	faceOpening: {
 		cx: 0.5,
 		cy: 0.326,
@@ -227,7 +228,7 @@ export const DOOMSDAY_SOVEREIGN_WHITE_SUIT: SuitTemplateDefinition = {
 	id: "sovereign-white-cloak",
 	name: "Sovereign White Cloak",
 	description: "Ivory woven hood, platinum-and-gold engraved armor, and forged gold clasps.",
-	imageSrc: "/images/suits/sovereign-white-suit.webp",
+	imageSrc: resolveAssetUrl("/images/suits/sovereign-white-suit.webp"),
 	faceOpening: {
 		cx: 0.5,
 		cy: 0.329,
@@ -245,7 +246,7 @@ export const DOOMSDAY_SANCTUM_MYSTIC_SUIT: SuitTemplateDefinition = {
 	id: "sanctum-mystic-cloak",
 	name: "Sanctum Mystic Cloak",
 	description: "Crimson high-collared hooded cloak, antique bronze amulet, and candlelit sanctum.",
-	imageSrc: "/images/suits/sanctum-mystic-suit.webp",
+	imageSrc: resolveAssetUrl("/images/suits/sanctum-mystic-suit.webp"),
 	faceOpening: {
 		cx: 0.498,
 		cy: 0.307,
@@ -263,7 +264,7 @@ export const DOOMSDAY_VIBRANIUM_STEALTH_SUIT: SuitTemplateDefinition = {
 	id: "vibranium-stealth-armor",
 	name: "Vibranium Stealth Armor",
 	description: "Matte-obsidian kinetic armor, forged silver claw collar, and violet seam glow.",
-	imageSrc: "/images/suits/vibranium-stealth-suit.webp",
+	imageSrc: resolveAssetUrl("/images/suits/vibranium-stealth-suit.webp"),
 	faceOpening: {
 		cx: 0.5,
 		cy: 0.322,
@@ -281,7 +282,7 @@ export const DOOMSDAY_MULTIVERSE_FLIGHT_SUIT: SuitTemplateDefinition = {
 	id: "multiverse-flight-suit",
 	name: "Multiverse Flight Suit",
 	description: "Cobalt and white ribbed flight suit, titanium collar ring, and cosmic observatory.",
-	imageSrc: "/images/suits/multiverse-flight-suit.webp",
+	imageSrc: resolveAssetUrl("/images/suits/multiverse-flight-suit.webp"),
 	faceOpening: {
 		cx: 0.498,
 		cy: 0.318,
@@ -299,7 +300,7 @@ export const DOOMSDAY_COVEN_CRIMSON_SUIT: SuitTemplateDefinition = {
 	id: "coven-crimson-cloak",
 	name: "Coven Crimson Cloak",
 	description: "Rust-crimson monastic hood, bronze radial clasps, and golden cathedral glass.",
-	imageSrc: "/images/suits/coven-crimson-suit.webp",
+	imageSrc: resolveAssetUrl("/images/suits/coven-crimson-suit.webp"),
 	faceOpening: {
 		cx: 0.496,
 		cy: 0.32,
@@ -317,7 +318,7 @@ export const DOOMSDAY_COVEN_INDIGO_SUIT: SuitTemplateDefinition = {
 	id: "coven-indigo-cloak",
 	name: "Coven Indigo Cloak",
 	description: "Midnight-indigo monastic hood, antique gold clasps, and amber stained glass.",
-	imageSrc: "/images/suits/coven-indigo-suit.webp",
+	imageSrc: resolveAssetUrl("/images/suits/coven-indigo-suit.webp"),
 	faceOpening: {
 		cx: 0.499,
 		cy: 0.319,
@@ -335,7 +336,7 @@ export const DOOMSDAY_COVEN_EMERALD_SUIT: SuitTemplateDefinition = {
 	id: "coven-emerald-cloak",
 	name: "Coven Emerald Cloak",
 	description: "Forest-emerald monastic hood, brushed silver chains, and emerald stained glass.",
-	imageSrc: "/images/suits/coven-emerald-suit.webp",
+	imageSrc: resolveAssetUrl("/images/suits/coven-emerald-suit.webp"),
 	faceOpening: {
 		cx: 0.498,
 		cy: 0.32,

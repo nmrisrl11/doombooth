@@ -288,6 +288,7 @@ const DraggableSticker = memo(function DraggableSticker({
 				src={src}
 				alt=""
 				aria-hidden="true"
+				crossOrigin="anonymous"
 				draggable={false}
 				loading="lazy"
 				decoding="async"

@@ -2,6 +2,7 @@ import { ArrowUpRightIcon } from "lucide-react";
 import { memo } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { resolveAssetUrl } from "@/lib/assets";
 import { LAYOUT_PRESETS } from "@/lib/layouts";
 import { svgToDataUrl } from "@/lib/svg-loader";
 import { DOOMSDAY_THEME } from "@/themes/doomsday";
@@ -140,6 +141,7 @@ function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 							src={SUIT_MOCKUP_URL}
 							alt=""
 							aria-hidden="true"
+							crossOrigin="anonymous"
 							draggable={false}
 							loading="lazy"
 							width={320}
@@ -187,9 +189,10 @@ export const FormatsSection = memo(function FormatsSection({
 		>
 			{/* Layered comic atmosphere (splash wash + Ben-Day halftone + radial speedlines) */}
 			<img
-				src="/images/frames/comic-splash-backdrop.webp"
+				src={resolveAssetUrl("/images/frames/comic-splash-backdrop.webp")}
 				alt=""
 				aria-hidden="true"
+				crossOrigin="anonymous"
 				draggable={false}
 				loading="lazy"
 				width={756}

@@ -1,4 +1,5 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { resolveAssetUrl } from "@/lib/assets";
 import { cn } from "@/lib/utils";
 
 interface ShowcaseLook {
@@ -28,7 +29,7 @@ const SHOWCASE_LOOKS: readonly ShowcaseLook[] = [
 		id: "doom-sovereign",
 		label: "Doom Sovereign",
 		shortLabel: "Sovereign",
-		backdropSrc: "/images/frames/doom-sovereign-backdrop.webp",
+		backdropSrc: resolveAssetUrl("/images/frames/doom-sovereign-backdrop.webp"),
 		backdropPosition: "object-top",
 		topTagline: "LATVERIAN SOVEREIGN",
 		stamp: "DOOMSDAY · DEC 2026",
@@ -64,7 +65,7 @@ const SHOWCASE_LOOKS: readonly ShowcaseLook[] = [
 		id: "comic-splash",
 		label: "Comic Splash #616",
 		shortLabel: "Comic",
-		backdropSrc: "/images/frames/comic-splash-backdrop.webp",
+		backdropSrc: resolveAssetUrl("/images/frames/comic-splash-backdrop.webp"),
 		backdropPosition: "object-top",
 		topTagline: "ISSUE #616 · COLLECTOR EDITION",
 		stamp: "EARTH-616 · DOOMSDAY",
@@ -101,7 +102,7 @@ const SHOWCASE_LOOKS: readonly ShowcaseLook[] = [
 		id: "star-steel",
 		label: "Star-Spangled Steel",
 		shortLabel: "Vibranium",
-		backdropSrc: "/images/frames/star-steel-backdrop.webp",
+		backdropSrc: resolveAssetUrl("/images/frames/star-steel-backdrop.webp"),
 		backdropPosition: "object-bottom",
 		topTagline: "FIRST AVENGER · VIBRANIUM",
 		stamp: "SHIELD PROTOCOL · DEC 2026",
@@ -137,7 +138,7 @@ const SHOWCASE_LOOKS: readonly ShowcaseLook[] = [
 		id: "imax-poster",
 		label: "IMAX Theatrical",
 		shortLabel: "IMAX",
-		backdropSrc: "/images/frames/imax-backdrop.webp",
+		backdropSrc: resolveAssetUrl("/images/frames/imax-backdrop.webp"),
 		backdropPosition: "object-bottom",
 		topTagline: "FILMED FOR IMAX · MULTIVERSE EVENT",
 		footerKicker: "STEP INTO THE INCURSION",
@@ -224,27 +225,30 @@ export const SampleStripPreview = memo(function SampleStripPreview() {
 
 				{/* Orbiting Die-Cut WebP Relics (responsive sizing across mobile, tablet, desktop) */}
 				<img
-					src="/images/stickers/monarch-mask.webp"
+					src={resolveAssetUrl("/images/stickers/monarch-mask.webp")}
 					alt=""
 					aria-hidden="true"
+					crossOrigin="anonymous"
 					draggable={false}
 					width={68}
 					height={90}
 					className="booth-relic-float pointer-events-none absolute -top-2 left-0 z-20 w-10 drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)] select-none sm:-top-3 sm:left-1 sm:w-13 lg:w-14"
 				/>
 				<img
-					src="/images/stickers/star-shield.webp"
+					src={resolveAssetUrl("/images/stickers/star-shield.webp")}
 					alt=""
 					aria-hidden="true"
+					crossOrigin="anonymous"
 					draggable={false}
 					width={64}
 					height={64}
 					className="booth-relic-float-delayed pointer-events-none absolute top-1/3 -right-1 z-20 w-10 drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)] select-none sm:right-0 sm:w-13 lg:w-14"
 				/>
 				<img
-					src="/images/stickers/time-amulet.webp"
+					src={resolveAssetUrl("/images/stickers/time-amulet.webp")}
 					alt=""
 					aria-hidden="true"
+					crossOrigin="anonymous"
 					draggable={false}
 					width={72}
 					height={57}
@@ -267,6 +271,7 @@ export const SampleStripPreview = memo(function SampleStripPreview() {
 						src={activeLook.backdropSrc}
 						alt=""
 						aria-hidden="true"
+						crossOrigin="anonymous"
 						draggable={false}
 						width={400}
 						height={400}

@@ -34,7 +34,9 @@ describe("doomsday theme pack", () => {
 			const dataUrl = svgToDataUrl(sticker.svg);
 			expect(dataUrl.startsWith("data:image/svg+xml;charset=utf-8,")).toBe(true);
 			if (sticker.imageSrc) {
-				expect(sticker.imageSrc.startsWith("/images/stickers/")).toBe(true);
+				expect(sticker.imageSrc).toMatch(
+					/^(?:\/images|https?:\/\/[^/]+)\/stickers\/[a-z0-9-]+\.webp(?:\?v=[a-f0-9]{8})?$/,
+				);
 			}
 		}
 	});
@@ -61,7 +63,9 @@ describe("doomsday theme pack", () => {
 			expect(item.faceOpening.cy).toBeGreaterThan(0);
 			expect(item.faceOpening.cy).toBeLessThan(1);
 			if (item.imageSrc) {
-				expect(item.imageSrc.startsWith("/images/suits/")).toBe(true);
+				expect(item.imageSrc).toMatch(
+					/^(?:\/images|https?:\/\/[^/]+)\/suits\/[a-z0-9-]+\.webp(?:\?v=[a-f0-9]{8})?$/,
+				);
 			}
 		}
 	});

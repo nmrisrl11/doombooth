@@ -8,6 +8,7 @@ import {
 	type StateHeadingLevel,
 	StatePanelShell,
 } from "@/components/states/state-primitives";
+import { resolveAssetUrl } from "@/lib/assets";
 import { cn } from "@/lib/utils";
 
 export interface ErrorStateProps {
@@ -54,8 +55,9 @@ export const ErrorState = memo(function ErrorState({
 					className="relative mb-5 flex items-center justify-center select-none"
 				>
 					<img
-						src="/images/stickers/crimson-hex.webp"
+						src={resolveAssetUrl("/images/stickers/crimson-hex.webp")}
 						alt=""
+						crossOrigin="anonymous"
 						draggable={false}
 						width={176}
 						height={176}

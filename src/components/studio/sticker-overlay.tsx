@@ -280,6 +280,7 @@ const StickerNode = memo(function StickerNode({
 			<img
 				src={dataUrl}
 				alt=""
+				crossOrigin="anonymous"
 				draggable={false}
 				className={cn(
 					"pointer-events-none size-full object-contain",

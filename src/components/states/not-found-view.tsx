@@ -5,6 +5,7 @@ import {
 	ComicSplashShell,
 	StateActionGroup,
 } from "@/components/states/state-primitives";
+import { resolveAssetUrl } from "@/lib/assets";
 
 interface NotFoundViewProps {
 	readonly onOpenCamera: () => void;
@@ -22,8 +23,9 @@ export const NotFoundView = memo(function NotFoundView({
 			{/* Giant comic splash 404 with incursion rift behind it */}
 			<div aria-hidden="true" className="relative flex items-center justify-center select-none">
 				<img
-					src="/images/stickers/incursion-rift.webp"
+					src={resolveAssetUrl("/images/stickers/incursion-rift.webp")}
 					alt=""
+					crossOrigin="anonymous"
 					draggable={false}
 					width={240}
 					height={240}

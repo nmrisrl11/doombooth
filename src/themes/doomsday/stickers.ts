@@ -1,3 +1,4 @@
+import { resolveAssetUrl } from "@/lib/assets";
 import type { StickerDefinition } from "@/themes/types";
 
 /**
@@ -16,7 +17,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 1,
 		defaultScale: 0.25,
-		imageSrc: "/images/stickers/star-shield.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/star-shield.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
     <radialGradient id="sh-red" cx="35%" cy="30%" r="75%">
@@ -48,7 +49,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 0.62,
 		defaultScale: 0.22,
-		imageSrc: "/images/stickers/storm-hammer.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/storm-hammer.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 120">
   <defs>
     <linearGradient id="hm-metal" x1="0" y1="0" x2="1" y2="1">
@@ -77,7 +78,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 1,
 		defaultScale: 0.22,
-		imageSrc: "/images/stickers/arc-core.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/arc-core.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
     <radialGradient id="ac-glow" cx="50%" cy="50%" r="50%">
@@ -100,7 +101,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 0.75,
 		defaultScale: 0.25,
-		imageSrc: "/images/stickers/monarch-mask.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/monarch-mask.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120">
   <defs>
     <linearGradient id="mm-steel" x1="0" y1="0" x2="1" y2="1">
@@ -130,7 +131,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 0.52,
 		defaultScale: 0.22,
-		imageSrc: "/images/stickers/cosmic-gauntlet.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/cosmic-gauntlet.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 120">
   <defs>
     <linearGradient id="cg-gold" x1="0" y1="0" x2="1" y2="1">
@@ -154,7 +155,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 1.27,
 		defaultScale: 0.26,
-		imageSrc: "/images/stickers/time-amulet.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/time-amulet.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 120">
   <defs>
     <linearGradient id="ta-gold" x1="0" y1="0" x2="1" y2="1">
@@ -181,7 +182,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 0.91,
 		defaultScale: 0.27,
-		imageSrc: "/images/stickers/vibranium-claws.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/vibranium-claws.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 120">
   <defs>
     <linearGradient id="vc-slash" x1="0" y1="0" x2="1" y2="1">
@@ -201,7 +202,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 0.72,
 		defaultScale: 0.23,
-		imageSrc: "/images/stickers/web-emblem.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/web-emblem.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 120">
   <defs>
     <radialGradient id="we-red" cx="40%" cy="30%" r="70%">
@@ -221,7 +222,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 0.9,
 		defaultScale: 0.34,
-		imageSrc: "/images/stickers/emerald-hood.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/emerald-hood.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 120">
   <defs>
     <linearGradient id="eh-cloth" x1="0" y1="0" x2="0" y2="1">
@@ -242,7 +243,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 0.82,
 		defaultScale: 0.23,
-		imageSrc: "/images/stickers/kinetic-ace.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/kinetic-ace.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 120">
   <defs>
     <radialGradient id="ka-aura" cx="50%" cy="50%" r="54%">
@@ -271,7 +272,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 1.06,
 		defaultScale: 0.27,
-		imageSrc: "/images/stickers/ten-rings-relic.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/ten-rings-relic.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 120">
   <defs>
     <linearGradient id="tr-gold" x1="0" y1="0" x2="1" y2="1">
@@ -299,7 +300,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 0.99,
 		defaultScale: 0.28,
-		imageSrc: "/images/stickers/adamantium-claws.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/adamantium-claws.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 120">
   <defs>
     <linearGradient id="ad-blade" x1="0" y1="0" x2="1" y2="1">
@@ -321,7 +322,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 1,
 		defaultScale: 0.28,
-		imageSrc: "/images/stickers/twin-katanas.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/twin-katanas.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
     <linearGradient id="tk-steel" x1="0" y1="0" x2="1" y2="1">
@@ -350,7 +351,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 0.57,
 		defaultScale: 0.22,
-		imageSrc: "/images/stickers/stormbreaker-axe.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/stormbreaker-axe.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 120">
   <defs>
     <linearGradient id="sb-uru" x1="0" y1="0" x2="1" y2="1">
@@ -376,7 +377,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 1,
 		defaultScale: 0.23,
-		imageSrc: "/images/stickers/fantastic-four-badge.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/fantastic-four-badge.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
     <radialGradient id="ff-blue" cx="35%" cy="30%" r="72%">
@@ -396,7 +397,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "masks",
 		aspectRatio: 0.79,
 		defaultScale: 0.27,
-		imageSrc: "/images/stickers/psychic-helm.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/psychic-helm.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 120">
   <defs>
     <linearGradient id="ph-red" x1="0" y1="0" x2="1" y2="1">
@@ -424,7 +425,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "arcane",
 		aspectRatio: 1.01,
 		defaultScale: 0.34,
-		imageSrc: "/images/stickers/sling-portal.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/sling-portal.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
     <radialGradient id="sp-ring" cx="50%" cy="50%" r="50%">
@@ -445,7 +446,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "arcane",
 		aspectRatio: 1,
 		defaultScale: 0.32,
-		imageSrc: "/images/stickers/emerald-runes.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/emerald-runes.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <circle cx="60" cy="60" r="50" fill="none" stroke="#4ade80" stroke-width="2.5"/>
   <circle cx="60" cy="60" r="40" fill="none" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="6 4"/>
@@ -460,7 +461,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "arcane",
 		aspectRatio: 1.11,
 		defaultScale: 0.28,
-		imageSrc: "/images/stickers/crimson-hex.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/crimson-hex.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
     <radialGradient id="ch-orb" cx="50%" cy="50%" r="50%">
@@ -481,7 +482,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "arcane",
 		aspectRatio: 0.92,
 		defaultScale: 0.25,
-		imageSrc: "/images/stickers/thunder-bolt.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/thunder-bolt.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 120">
   <defs>
     <linearGradient id="tb-grad" x1="0" y1="0" x2="1" y2="1">
@@ -499,7 +500,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "arcane",
 		aspectRatio: 0.97,
 		defaultScale: 0.3,
-		imageSrc: "/images/stickers/kirby-krackle.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/kirby-krackle.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 120">
   <circle cx="66" cy="60" r="32" fill="#22c55e" fill-opacity="0.35"/>
   <circle cx="66" cy="60" r="18" fill="#090b0a" stroke="#4ade80" stroke-width="3"/>
@@ -517,7 +518,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "arcane",
 		aspectRatio: 2.78,
 		defaultScale: 0.34,
-		imageSrc: "/images/stickers/arcane-gaze.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/arcane-gaze.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 80">
   <defs>
     <radialGradient id="ag-flare" cx="50%" cy="50%" r="50%">
@@ -537,7 +538,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "arcane",
 		aspectRatio: 1.74,
 		defaultScale: 0.4,
-		imageSrc: "/images/stickers/optic-beam.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/optic-beam.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100">
   <defs>
     <linearGradient id="ob-ray" x1="0" y1="0" x2="1" y2="0">
@@ -564,7 +565,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "arcane",
 		aspectRatio: 1,
 		defaultScale: 0.34,
-		imageSrc: "/images/stickers/spider-sense.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/spider-sense.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 100">
   <path d="M22 76L8 56L28 48L14 26L40 24" fill="none" stroke="#facc15" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M40 70L28 54L46 46L34 28L56 26" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -579,7 +580,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "arcane",
 		aspectRatio: 0.99,
 		defaultScale: 0.3,
-		imageSrc: "/images/stickers/kinetic-burst.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/kinetic-burst.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
     <radialGradient id="kb-glow" cx="50%" cy="50%" r="50%">
@@ -599,7 +600,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "arcane",
 		aspectRatio: 1,
 		defaultScale: 0.3,
-		imageSrc: "/images/stickers/bifrost-flare.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/bifrost-flare.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
     <linearGradient id="bf-prism" x1="0" y1="0" x2="1" y2="1">
@@ -620,7 +621,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "arcane",
 		aspectRatio: 1.02,
 		defaultScale: 0.28,
-		imageSrc: "/images/stickers/supernova-flame.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/supernova-flame.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 120">
   <defs>
     <linearGradient id="sf-fire" x1="0" y1="1" x2="0" y2="0">
@@ -639,7 +640,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		category: "arcane",
 		aspectRatio: 0.77,
 		defaultScale: 0.26,
-		imageSrc: "/images/stickers/incursion-rift.webp",
+		imageSrc: resolveAssetUrl("/images/stickers/incursion-rift.webp"),
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 120">
   <defs>
     <linearGradient id="ir-crack" x1="0" y1="0" x2="0" y2="1">

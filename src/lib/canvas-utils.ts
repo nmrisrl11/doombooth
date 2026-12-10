@@ -45,6 +45,9 @@ export function loadDecodedImage(
 ): Promise<HTMLImageElement> {
 	return new Promise<HTMLImageElement>((resolve, reject) => {
 		const img = new Image();
+		if (!src.startsWith("data:") && !src.startsWith("blob:")) {
+			img.crossOrigin = "anonymous";
+		}
 		img.decoding = "async";
 		img.onload = () => {
 			if (typeof img.decode === "function") {

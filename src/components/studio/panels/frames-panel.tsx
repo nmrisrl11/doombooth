@@ -26,6 +26,7 @@ function FramePreviewGlyph({ frame }: { readonly frame: FrameDefinition }) {
 					src={frame.backdropSrc}
 					alt=""
 					aria-hidden="true"
+					crossOrigin="anonymous"
 					draggable={false}
 					className={cn("pointer-events-none size-full object-cover select-none", positionClass)}
 				/>
