@@ -1,6 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { APP_CONFIG, DEFAULT_ENTRY_STEP } from "@/config/app";
-import { createBoothStore } from "@/store/booth-store";
+import {
+	createBoothStore,
+	DEFAULT_PHOTO_TRANSFORM,
+	PHOTO_TRANSFORM_BOUNDS,
+} from "@/store/booth-store";
 import { DOOMSDAY_THEME } from "@/themes/doomsday";
 import type { CapturedPhoto } from "@/themes/types";
 
@@ -99,5 +103,52 @@ describe("booth-store", () => {
 			store.getState().addSticker(sample);
 		}
 		expect(store.getState().stickers).toHaveLength(APP_CONFIG.maxStickers);
+
+		store.getState().clearStickers();
+		expect(store.getState().stickers).toHaveLength(0);
+		expect(store.getState().selectedStickerId).toBeNull();
+	});
+
+	it("clamps Suit Up photoTransform values and resets them on layout/clear actions", () => {
+		const revokeSpy = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+		const store = createBoothStore(DOOMSDAY_THEME);
+
+		store.getState().setLayoutId("suit-4-5");
+		store.getState().setSuitId("sovereign-white-cloak");
+		expect(store.getState().suitId).toBe("sovereign-white-cloak");
+
+		store.getState().setPhotoTransform({ offsetX: 5, offsetY: -5, scale: 9, rotation: 90 });
+		expect(store.getState().photoTransform).toEqual({
+			offsetX: PHOTO_TRANSFORM_BOUNDS.maxOffset,
+			offsetY: PHOTO_TRANSFORM_BOUNDS.minOffset,
+			scale: PHOTO_TRANSFORM_BOUNDS.maxScale,
+			rotation: PHOTO_TRANSFORM_BOUNDS.maxRotation,
+		});
+
+		store.getState().resetPhotoTransform();
+		expect(store.getState().photoTransform).toEqual(DEFAULT_PHOTO_TRANSFORM);
+
+		store.getState().setSlotPhoto(0, makePhoto("suit-shot"));
+		store.getState().setPhotoTransform({ scale: 1.5 });
+		store.getState().clearAllPhotos();
+		expect(revokeSpy).toHaveBeenCalledWith("blob:https://doombooth.local/suit-shot");
+		expect(store.getState().slots).toEqual([null]);
+		expect(store.getState().photoTransform).toEqual(DEFAULT_PHOTO_TRANSFORM);
+	});
+
+	it("enforces max lengths for title and stamp text and revokes out-of-bounds photos", () => {
+		const revokeSpy = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+		const store = createBoothStore(DOOMSDAY_THEME);
+
+		store.getState().setTitleText("X".repeat(APP_CONFIG.maxTitleLength + 20));
+		store.getState().setStampText("Y".repeat(APP_CONFIG.maxStampLength + 20));
+		store.getState().setShowStamp(false);
+
+		expect(store.getState().titleText).toHaveLength(APP_CONFIG.maxTitleLength);
+		expect(store.getState().stampText).toHaveLength(APP_CONFIG.maxStampLength);
+		expect(store.getState().showStamp).toBe(false);
+
+		store.getState().setSlotPhoto(99, makePhoto("oob-photo"));
+		expect(revokeSpy).toHaveBeenCalledWith("blob:https://doombooth.local/oob-photo");
 	});
 });
