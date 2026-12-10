@@ -77,9 +77,9 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 
 ## 3. Immediate Next Steps (Start Here in New Conversation)
 
-1. **Verify CI Deploy & Pre-Launch Ops:**
-   - Confirm the GitHub Actions `CI & Deploy` run on `main` deploys cleanly to `doombooth.vercel.app` with R2 assets (`doombooth-assets.nmrisrl.dev`) and `/sw.js`.
-   - Enable Vercel Web Analytics, verify Search Console ownership + submit `/sitemap.xml`.
+1. **Pre-Launch Ops:**
+   - GitHub Actions `CI & Deploy` (`doombooth.vercel.app`) and Vercel Web Analytics are live and verified working.
+   - Verify Google Search Console ownership + submit `/sitemap.xml` (scheduled Dec 11 after quota reset).
 2. **Mobile HTTPS Hardware QA:**
    - Test on real iOS Safari + Android Chrome: front/rear camera switching, mirror parity, Web Audio SFX unlock, touch gestures, 8-suit Multi-Suit Switcher, 1:1 pan inspect, GIF export, History Back/Forward, Web Share API, and OG card unfurl.
 

@@ -8,6 +8,15 @@
 	},
 	"headers": [
 		{
+			"source": "/(.*)",
+			"headers": [
+				{ "key": "X-Content-Type-Options", "value": "nosniff" },
+				{ "key": "X-Frame-Options", "value": "DENY" },
+				{ "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+				{ "key": "Cross-Origin-Opener-Policy", "value": "same-origin" }
+			]
+		},
+		{
 			"source": "/sw.js",
 			"headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
 		},
@@ -17,11 +26,21 @@
 		},
 		{
 			"source": "/images/(.*)",
-			"headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+			"headers": [
+				{
+					"key": "Cache-Control",
+					"value": "public, max-age=2592000, stale-while-revalidate=86400"
+				}
+			]
 		},
 		{
 			"source": "/icons/(.*)",
-			"headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+			"headers": [
+				{
+					"key": "Cache-Control",
+					"value": "public, max-age=2592000, stale-while-revalidate=86400"
+				}
+			]
 		},
 		{
 			"source": "/llms.txt",
@@ -38,7 +57,11 @@
 			]
 		},
 		{
-			"source": "/(og-image\\.jpg|site\\.webmanifest|favicon\\.svg|favicon\\.ico|apple-touch-icon\\.png|robots\\.txt)",
+			"source": "/(favicon\\.svg|favicon\\.ico|apple-touch-icon\\.png)",
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+		},
+		{
+			"source": "/(og-image\\.jpg|site\\.webmanifest|robots\\.txt)",
 			"headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
 		},
 		{

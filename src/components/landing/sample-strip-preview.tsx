@@ -272,6 +272,7 @@ export const SampleStripPreview = memo(function SampleStripPreview() {
 						alt=""
 						aria-hidden="true"
 						crossOrigin="anonymous"
+						fetchPriority="high"
 						draggable={false}
 						width={400}
 						height={400}

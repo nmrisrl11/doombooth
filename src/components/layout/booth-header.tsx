@@ -202,6 +202,12 @@ export const BoothHeader = memo(function BoothHeader({
 			setIsFloating(shouldFloat);
 			setOpenMenu((prev) => (prev === (shouldFloat ? "docked" : "floating") ? null : prev));
 
+			// Avoid forced layout reads (getBoundingClientRect) when at the top of the landing page.
+			if (!shouldFloat) {
+				setActiveSection("");
+				return;
+			}
+
 			const focalLine = window.innerHeight * 0.42;
 			let matched: ActiveSection = "";
 			for (const link of LANDING_SECTION_LINKS) {
@@ -214,7 +220,9 @@ export const BoothHeader = memo(function BoothHeader({
 		};
 
 		window.addEventListener("scroll", handleScroll, { passive: true });
-		handleScroll();
+		if (window.scrollY > FLOAT_SCROLL_THRESHOLD) {
+			handleScroll();
+		}
 		return () => window.removeEventListener("scroll", handleScroll);
 	}, [isLandingNavbar]);
 

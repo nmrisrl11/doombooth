@@ -2,8 +2,10 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Plugin } from "vite";
+import { ASSET_VERSIONS } from "../src/lib/asset-versions.ts";
 
 const R2_TIERS = ["frames", "stickers", "suits"] as const;
+const HERO_LCP_ASSET_KEY = "frames/doom-sovereign-backdrop.webp";
 
 const OFFLINE_ENTRIES = [
 	"/src/components/capture/capture-view.tsx",
@@ -40,10 +42,15 @@ export function offlineBuild(): Plugin {
 		transformIndexHtml: {
 			order: "post",
 			handler(html, { path }) {
-				if (path !== "/index.html" || !r2Origin) return;
-				if (html.includes(`href="${r2Origin}"`)) return;
-				return [
-					{
+				if (path !== "/index.html") return;
+				const tags: Array<{
+					tag: string;
+					attrs: Record<string, string>;
+					injectTo: "head";
+				}> = [];
+
+				if (r2Origin && !html.includes(`href="${r2Origin}"`)) {
+					tags.push({
 						tag: "link",
 						attrs: {
 							rel: "preconnect",
@@ -51,8 +58,29 @@ export function offlineBuild(): Plugin {
 							crossorigin: "",
 						},
 						injectTo: "head",
-					},
-				];
+					});
+				}
+
+				const lcpVersion = ASSET_VERSIONS[HERO_LCP_ASSET_KEY];
+				const lcpBase = r2Origin
+					? `${r2Origin}/${HERO_LCP_ASSET_KEY}`
+					: `/images/${HERO_LCP_ASSET_KEY}`;
+				const lcpHref = lcpVersion ? `${lcpBase}?v=${encodeURIComponent(lcpVersion)}` : lcpBase;
+				if (!html.includes(`href="${lcpHref}"`)) {
+					tags.push({
+						tag: "link",
+						attrs: {
+							rel: "preload",
+							as: "image",
+							href: lcpHref,
+							crossorigin: "",
+							fetchpriority: "high",
+						},
+						injectTo: "head",
+					});
+				}
+
+				return tags.length > 0 ? tags : undefined;
 			},
 		},
 		writeBundle: {
