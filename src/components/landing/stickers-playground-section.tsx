@@ -291,6 +291,9 @@ const DraggableSticker = memo(function DraggableSticker({
 				draggable={false}
 				loading="lazy"
 				decoding="async"
+				width={160}
+				height={Math.max(1, Math.round(160 / definition.aspectRatio))}
+				style={{ aspectRatio: String(definition.aspectRatio) }}
 				className={cn(
 					"pointer-events-none h-auto w-full object-contain select-none",
 					isDragging
@@ -356,6 +359,7 @@ export const StickersPlaygroundSection = memo(function StickersPlaygroundSection
 	return (
 		<section
 			id="stickers"
+			aria-labelledby="stickers-heading"
 			className="relative -mt-px flex min-h-dvh scroll-mt-16 flex-col justify-center overflow-hidden bg-background py-16 sm:py-24"
 		>
 			{/* Feathered top/bottom blend + subtle Latverian ambient glow */}
@@ -376,7 +380,10 @@ export const StickersPlaygroundSection = memo(function StickersPlaygroundSection
 				{/* Section Header */}
 				<div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
 					<div>
-						<h2 className="font-display text-4xl leading-none font-bold tracking-wide text-foreground uppercase sm:text-5xl">
+						<h2
+							id="stickers-heading"
+							className="font-display text-4xl leading-none font-bold tracking-wide text-foreground uppercase sm:text-5xl"
+						>
 							Drag. Layer. Suit Up<span className="text-primary">.</span>
 						</h2>
 						<p className="mt-2.5 max-w-xl text-sm text-muted-foreground sm:text-base">
@@ -414,6 +421,7 @@ export const StickersPlaygroundSection = memo(function StickersPlaygroundSection
 									<img
 										src="/images/sample-portrait.webp"
 										alt=""
+										aria-hidden="true"
 										draggable={false}
 										loading="lazy"
 										width={320}

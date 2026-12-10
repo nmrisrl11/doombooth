@@ -33,7 +33,7 @@ export const HeroSection = memo(function HeroSection({
 	}, []);
 
 	return (
-		<section id="hero" className="relative overflow-hidden">
+		<section id="hero" aria-labelledby="hero-heading" className="relative overflow-hidden">
 			{/* Optimized WebP Doomsday incursion backdrop */}
 			<img
 				src="/images/hero-backdrop.webp"
@@ -66,7 +66,10 @@ export const HeroSection = memo(function HeroSection({
 			<div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-6xl flex-col justify-between px-4 pt-20 pb-6 sm:px-6 sm:pt-24 sm:pb-8">
 				<div className="my-auto grid w-full items-center gap-8 py-4 lg:grid-cols-12 lg:gap-8">
 					<div className="order-2 flex flex-col items-start text-left lg:order-1 lg:col-span-7">
-						<h1 className="font-display text-4xl leading-[0.94] font-bold tracking-tight text-foreground uppercase sm:text-6xl lg:text-7xl">
+						<h1
+							id="hero-heading"
+							className="font-display text-4xl leading-[0.94] font-bold tracking-tight text-foreground uppercase sm:text-6xl lg:text-7xl"
+						>
 							Step into
 							<br />
 							the Incursion<span className="text-primary">.</span>
@@ -119,6 +122,7 @@ export const HeroSection = memo(function HeroSection({
 				>
 					<a
 						href="#formats"
+						title="Jump to photo formats"
 						onClick={handleScrollCue}
 						className="inline-flex flex-col items-center gap-1 rounded-full px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 					>

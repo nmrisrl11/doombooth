@@ -182,7 +182,13 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 	);
 
 	return (
-		<section className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-4 py-6 sm:px-6 lg:py-8">
+		<section
+			aria-labelledby="capture-heading"
+			className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-4 py-6 sm:px-6 lg:py-8"
+		>
+			<h1 id="capture-heading" className="sr-only">
+				DOOMBOOTH — Step 1: Capture or Upload Photos
+			</h1>
 			{/* Screen-reader live region for countdown & capture feedback */}
 			<div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
 				{statusAnnouncement}

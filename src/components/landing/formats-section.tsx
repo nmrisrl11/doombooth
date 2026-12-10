@@ -50,8 +50,11 @@ function MockupSampleImage({ positionClass, filter }: MockupTileSpec) {
 		<img
 			src="/images/sample-portrait.webp"
 			alt=""
+			aria-hidden="true"
 			draggable={false}
 			loading="lazy"
+			width={240}
+			height={300}
 			style={filter ? { filter } : undefined}
 			className={`pointer-events-none size-full object-cover select-none ${positionClass}`}
 		/>
@@ -136,8 +139,11 @@ function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 						<img
 							src={SUIT_MOCKUP_URL}
 							alt=""
+							aria-hidden="true"
 							draggable={false}
 							loading="lazy"
+							width={320}
+							height={400}
 							className="pointer-events-none relative z-10 size-full object-cover select-none"
 						/>
 					) : null}
@@ -176,6 +182,7 @@ export const FormatsSection = memo(function FormatsSection({
 	return (
 		<section
 			id="formats"
+			aria-labelledby="formats-heading"
 			className="relative -mt-px flex min-h-dvh scroll-mt-16 flex-col justify-center overflow-hidden bg-background py-16 sm:py-24"
 		>
 			{/* Layered comic atmosphere (splash wash + Ben-Day halftone + radial speedlines) */}
@@ -214,7 +221,10 @@ export const FormatsSection = memo(function FormatsSection({
 			<div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 sm:px-6">
 				<div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
 					<div>
-						<h2 className="font-display text-4xl leading-none font-bold tracking-wide text-foreground uppercase sm:text-5xl">
+						<h2
+							id="formats-heading"
+							className="font-display text-4xl leading-none font-bold tracking-wide text-foreground uppercase sm:text-5xl"
+						>
 							Pick Your Format<span className="text-primary">.</span>
 						</h2>
 						<p className="mt-2.5 text-sm text-muted-foreground sm:text-base">

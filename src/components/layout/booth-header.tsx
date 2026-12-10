@@ -35,11 +35,24 @@ const WORKFLOW_STEPS: readonly {
 const LANDING_SECTION_LINKS: readonly {
 	readonly id: LandingSectionId;
 	readonly label: string;
+	readonly title: string;
 	readonly href: `#${LandingSectionId}`;
 	readonly icon: typeof FormatsStripIcon;
 }[] = [
-	{ id: "formats", label: "Formats", href: "#formats", icon: FormatsStripIcon },
-	{ id: "stickers", label: "Stickers", href: "#stickers", icon: StudioRelicsIcon },
+	{
+		id: "formats",
+		label: "Formats",
+		title: "Jump to photo formats",
+		href: "#formats",
+		icon: FormatsStripIcon,
+	},
+	{
+		id: "stickers",
+		label: "Stickers",
+		title: "Jump to interactive sticker playground",
+		href: "#stickers",
+		icon: StudioRelicsIcon,
+	},
 ];
 
 const FLOAT_SCROLL_THRESHOLD = 180;
@@ -129,6 +142,7 @@ const MobileNavDropdown = memo(function MobileNavDropdown({
 					<a
 						key={link.id}
 						href={link.href}
+						title={link.title}
 						onClick={(event) => onSelectSection(event, link.id)}
 						className={cn(
 							"flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium transition-colors",
@@ -301,8 +315,9 @@ export const BoothHeader = memo(function BoothHeader({
 								<a
 									key={link.id}
 									href={link.href}
+									title={link.title}
 									onClick={(event) => handleScrollToSection(event, link.id)}
-									className="text-xs font-medium tracking-wide text-accent-silver/85 transition-colors hover:text-foreground"
+									className="rounded-sm text-xs font-medium tracking-wide text-accent-silver/85 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 								>
 									{link.label}
 								</a>
@@ -310,7 +325,7 @@ export const BoothHeader = memo(function BoothHeader({
 							<button
 								type="button"
 								onClick={onOpenPrivacy}
-								className="text-xs font-medium tracking-wide text-accent-silver/85 transition-colors hover:text-foreground"
+								className="rounded-sm text-xs font-medium tracking-wide text-accent-silver/85 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 							>
 								Privacy
 							</button>
@@ -394,11 +409,12 @@ export const BoothHeader = memo(function BoothHeader({
 								<a
 									key={link.id}
 									href={link.href}
+									title={link.title}
 									tabIndex={isFloating ? 0 : -1}
 									aria-current={isActive ? "location" : undefined}
 									onClick={(event) => handleScrollToSection(event, link.id)}
 									className={cn(
-										"rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
+										"rounded-full px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
 										isActive
 											? "border border-white/15 bg-surface-elevated text-foreground"
 											: "border border-transparent text-muted-foreground hover:text-foreground",
@@ -412,7 +428,7 @@ export const BoothHeader = memo(function BoothHeader({
 							type="button"
 							tabIndex={isFloating ? 0 : -1}
 							onClick={onOpenPrivacy}
-							className="rounded-full border border-transparent px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+							className="rounded-full border border-transparent px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 						>
 							Privacy
 						</button>

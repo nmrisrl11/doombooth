@@ -202,7 +202,13 @@ export function StudioView() {
 	);
 
 	return (
-		<section className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-5 sm:px-6 lg:py-6">
+		<section
+			aria-labelledby="studio-heading"
+			className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-5 sm:px-6 lg:py-6"
+		>
+			<h1 id="studio-heading" className="sr-only">
+				DOOMBOOTH — Step 2: Customize and Export in Studio
+			</h1>
 			{share.errorMessage ? (
 				<Alert variant="destructive">
 					<AlertCircleIcon aria-hidden="true" />

@@ -105,6 +105,9 @@ export const StickersPanel = memo(function StickersPanel({
 								draggable={false}
 								loading="lazy"
 								decoding="async"
+								width={96}
+								height={Math.max(1, Math.round(96 / sticker.aspectRatio))}
+								style={{ aspectRatio: String(sticker.aspectRatio) }}
 								className="pointer-events-none max-h-12 w-full object-contain transition-transform duration-150 select-none group-hover:scale-105"
 							/>
 						</span>

@@ -47,12 +47,14 @@ export const BoothFooter = memo(function BoothFooter({
 						</button>
 						<a
 							href="#formats"
+							title="Jump to photo formats"
 							className="transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 						>
 							Formats
 						</a>
 						<a
 							href="#stickers"
+							title="Jump to interactive sticker playground"
 							className="transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 						>
 							Stickers

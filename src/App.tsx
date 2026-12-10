@@ -65,6 +65,14 @@ export function App() {
 	return (
 		<TooltipProvider delayDuration={250}>
 			<div className="relative flex min-h-dvh flex-col overflow-x-clip bg-background text-foreground">
+				<a
+					href="#main-content"
+					title="Skip navigation and jump to main content"
+					className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:border focus:border-primary focus:bg-background focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-foreground focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-ring"
+				>
+					Skip to main content
+				</a>
+
 				<BoothHeader
 					step={step}
 					canEnterStudio={canEnterStudio}
@@ -73,7 +81,11 @@ export function App() {
 					onOpenPrivacy={handleOpenPrivacy}
 				/>
 
-				<main className="relative z-10 flex flex-1 flex-col">
+				<main
+					id="main-content"
+					tabIndex={-1}
+					className="relative z-10 flex flex-1 flex-col focus:outline-none"
+				>
 					{step === "hero" ? (
 						<LandingPage
 							onOpenCamera={handleOpenCamera}

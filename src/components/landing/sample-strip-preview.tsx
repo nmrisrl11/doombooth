@@ -314,6 +314,7 @@ export const SampleStripPreview = memo(function SampleStripPreview() {
 								<img
 									src="/images/sample-portrait.webp"
 									alt=""
+									aria-hidden="true"
 									draggable={false}
 									width={220}
 									height={220}

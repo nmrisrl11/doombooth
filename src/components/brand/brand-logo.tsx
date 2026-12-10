@@ -14,6 +14,12 @@ const iconSizes = {
 	lg: "size-11",
 } as const;
 
+const iconPixelSizes = {
+	sm: 28,
+	md: 32,
+	lg: 44,
+} as const;
+
 const wordmarkSizes = {
 	sm: "text-lg tracking-[0.12em]",
 	md: "text-xl tracking-[0.14em]",
@@ -32,6 +38,8 @@ export function BrandLogo({
 				src="/favicon.svg"
 				alt={showWordmark ? "" : APP_CONFIG.name}
 				aria-hidden={showWordmark}
+				width={iconPixelSizes[size]}
+				height={iconPixelSizes[size]}
 				className={cn("shrink-0", iconSizes[size])}
 			/>
 			{showWordmark ? (
