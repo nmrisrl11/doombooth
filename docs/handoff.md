@@ -10,7 +10,7 @@
 
 ## 1. Completed & Verified (Phases 0–5 + Landing, Capture & Studio Redesigns)
 
-All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cmd run lint:all`, `npm.cmd run format:check`, `npm.cmd run test` — `33/33` tests across 7 test files, `npm.cmd run build`):
+All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cmd run lint:all`, `npm.cmd run format:check`, `npm.cmd run test` — `46/46` tests across 9 test files, `npm.cmd run build`):
 
 - **Core Engine & `ThemePack` (`src/lib/`, `src/store/`, `src/themes/`):**
   - `src/themes/types.ts` + `src/lib/layouts.ts` (`strip-4` `600×1800`, `story-9-16` `1080×1920`, `poster-4-5` `1080×1350`, `grid-2-2` `1080×1080`, `suit-4-5` **Suit Up** `1080×1350` face-in-hole standee, `computeCoverCrop`, normalized `0..1` sticker geometry, and `PhotoTransform` face-fit clamping).
@@ -23,6 +23,10 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
   - `src/lib/assets.ts` + `src/lib/asset-versions.ts` + `src/vite-env.d.ts`: Routes all 52 R2-managed WebPs (`frames/`, `stickers/`, `suits/`) to `VITE_R2_ASSETS_URL` (`https://doombooth-assets.nmrisrl.dev`) with `?v=<sha256-8>` cache busting and automatic local `/images/*` fallback when unset; keeps `hero-backdrop.webp` and `sample-portrait.webp` same-origin local for fast LCP.
   - `scripts/optimize-assets.py` + `scripts/sync-r2.py` (`assets:optimize`, `assets:sync-r2`, `assets:sync-versions`): Optimized 51/52 WebPs (`4,228 KB → 3,615 KB`), synced all 52 to `doombooth-assets` with `Cache-Control: public, max-age=31536000, immutable`, verified byte-for-byte via `--verify-cdn`, and untracked migrated tiers from Git (`.gitignore`) while stripping them from `dist/` when `VITE_R2_ASSETS_URL` is configured.
   - `vite.config.ts` + `scripts/offline-build.ts` + `scripts/offline-worker.js` + `src/lib/offline-app.ts`: Vendor `codeSplitting` (`react`, `radix`, `icons`, `state`), automatic `<link rel="preconnect">` to R2, and production `/sw.js` precaching the app shell, chunks, bundled `@fontsource-variable` `.woff2` fonts, local landing images, and icons plus Cache-First CORS runtime caching for immutable R2 assets.
+- **CI/CD, Git Hooks & Core Unit Test Suite:**
+  - `.github/workflows/ci.yml`: Parallel GitHub Actions workflow (`lint`, `format`, `typecheck`, `test`, `build`) with Node 24 npm caching and a gated `deploy` job that ships the prebuilt `.vercel/output` artifact to `doombooth.vercel.app` on `main` pushes (`vercel.json` sets `git.deploymentEnabled.main: false` to prevent duplicate deploys).
+  - `lefthook.yml` + `scripts/install-git-hooks.mjs`: Parallel `pre-commit` (`oxlint`, `tailwind-lint`, `oxfmt` on staged files) and `pre-push` (`typecheck`, `test`) Git hooks.
+  - Expanded Vitest suite to **46 tests across 9 files**, adding `tests/filters.test.ts` (all 10 filters + Glitch RGB shift + tainted-canvas fallback), `tests/canvas-utils.test.ts` (`traceRoundedRect`, watermark, `crossOrigin="anonymous"` CORS invariant, SVG cache deduplication/eviction), and Suit Up/stamp coverage in `tests/booth-store.test.ts`.
 - **Capture, Upload & Export Hooks (`src/hooks/`, `src/lib/`):**
   - `src/hooks/use-camera.ts` (`getUserMedia`, facingMode, mirror parity on capture, request-ID race protection, strict track cleanup).
   - `src/hooks/use-capture-sequence.ts` (countdown timer, cancellation, Escape key, shutter flash, Manual/Auto multi-slot sequencing).
@@ -71,8 +75,8 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 
 ## 3. Immediate Next Steps (Start Here in New Conversation)
 
-1. **Manual Vercel Redeploy & Mobile HTTPS Hardware QA:**
-   - Trigger a manual production redeploy on Vercel (`doombooth.vercel.app`, where Wave 1 is live and JSON-LD is validated, with auto-deploy paused) to ship the Google Search Console verification tag, the 6 new Suit Up standees (8 total), and the refined Formats card hover.
+1. **Verify CI Deploy & Mobile HTTPS Hardware QA:**
+   - Confirm the GitHub Actions `CI & Deploy` run on `main` deploys cleanly to `doombooth.vercel.app` with R2 assets (`doombooth-assets.nmrisrl.dev`) and `/sw.js`.
    - Verify Search Console ownership + submit `/sitemap.xml`.
    - Run **Mobile HTTPS Hardware QA** (iOS Safari + Android Chrome camera, mirror parity, touch gestures, 8-suit Multi-Suit Switcher, History Back/Forward, Web Share API, and OG card unfurl).
 2. **Wave 2 Polish (`docs/implementation-plan.md`, Dec 12–15):**

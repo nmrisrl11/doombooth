@@ -11,7 +11,7 @@
 - **Typography:** Bundled local fonts via `@fontsource-variable/*` (`oswald`, `cinzel`, `plus-jakarta-sans`, `jetbrains-mono`) so fonts are guaranteed loaded before `<canvas>` export
 - **State:** `zustand` (client-only session state: step, layout, captured photos, frame, filter, stickers, stamp)
 - **Capture & Rendering:** Native `navigator.mediaDevices.getUserMedia` + HTML5 `<canvas>` 2D API + Pointer Events sticker overlay
-- **Tooling & Quality:** `oxlint`, `oxfmt` (with `sortTailwindcss`), `tailwind-lint`, `vitest`, `.vscode/settings.json` (`oxc.oxc-vscode`)
+- **Tooling & Quality:** `oxlint`, `oxfmt` (with `sortTailwindcss`), `tailwind-lint`, `vitest`, `lefthook` (`pre-commit` / `pre-push`), GitHub Actions CI/Deploy (`.github/workflows/ci.yml`), `.vscode/settings.json` (`oxc.oxc-vscode`)
 - **Hosting:** Vercel (static SPA over HTTPS — required for mobile camera access)
 
 ---
@@ -58,6 +58,9 @@ DOOMBOOTH synchronizes Zustand's `step` with the browser History API using two l
 
 ```text
 doombooth/
+├── .github/
+│   └── workflows/
+│       └── ci.yml              # Parallel lint, format, typecheck, test, build & gated Vercel deploy
 ├── .vscode/
 │   ├── extensions.json         # Recommended OXC & Tailwind CSS extensions
 │   └── settings.json           # oxc.oxc-vscode formatter, Tailwind IntelliSense, non-relative imports
@@ -73,6 +76,7 @@ doombooth/
 │   ├── implementation-plan.md
 │   └── r2-storage.md           # Cloudflare R2 asset migration, CORS & caching guide
 ├── scripts/
+│   ├── install-git-hooks.mjs   # Safe Lefthook installer invoked by npm prepare
 │   ├── offline-build.ts        # Vite plugin generating dist/sw.js + R2 preconnect hint
 │   ├── offline-worker.js       # Service Worker (app shell precache + R2 CORS runtime cache)
 │   ├── optimize-assets.py      # Pillow/NumPy WebP optimizer (alpha noise cleanup, method=6)
@@ -130,6 +134,7 @@ doombooth/
 ├── .oxfmtrc.json
 ├── .oxlintrc.json
 ├── components.json
+├── lefthook.yml
 ├── package.json
 ├── tsconfig.json
 ├── tsconfig.app.json
