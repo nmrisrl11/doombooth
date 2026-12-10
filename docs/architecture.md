@@ -32,8 +32,25 @@ DOOMBOOTH uses a clean **2-step booth flow** with a short cinematic entry screen
 
 ### Entry Mode Toggle (`Direct to Booth` Fallback)
 
-- **Default (`v1.0`):** Short Cinematic Hero with obsidian/emerald visual stage, sample 4-cut strip preview, and `Open Booth` / `Upload Photo` CTAs.
+- **Default (`v1.0`):** Short Cinematic Hero with obsidian/emerald visual stage, sample 2×2 preview, and `Open Booth` / `Upload Photo` CTAs.
 - **Documented Alternative (`Direct to Booth`):** The entry step is controlled by a single config flag (`DEFAULT_ENTRY_STEP: "hero" | "capture"` in `src/config/app.ts`) so switching `/` directly to Step 1 (`Capture`) requires a one-line change with zero architectural refactor.
+
+### Client-Side Routing & Decision Record (History API vs. React Router / `nuqs`)
+
+DOOMBOOTH synchronizes Zustand's `step` with the browser History API using two lightweight modules (`src/lib/routing.ts` and `src/hooks/use-history-routing.ts`), backed by the SPA rewrite in `vercel.json`:
+
+- **Route map:** `/` → `hero` (or `capture` when `DEFAULT_ENTRY_STEP === "capture"`), `/capture` → `capture`, `/studio` → `studio`.
+- **Zero-flash initial hydration:** `createBoothStore()` resolves the initial step synchronously via `getInitialBoothStep()` so deep links like `/capture` render immediately without flashing Hero.
+- **In-memory Studio guard:** Because photos stay strictly client-side in browser memory, direct visits/reloads to `/studio` or Forward navigation after clearing photos automatically fall back to `/capture` via `history.replaceState`.
+- **Back/Forward & hash safety:** Programmatic step transitions call `history.pushState` and update `document.title`; `popstate` updates Zustand without pushing duplicate entries (preserving the Forward stack), while landing-page hashes (`/#formats`, `/#stickers`) remain intact on `/`.
+
+#### Why Custom History API Instead of React Router or `nuqs`?
+
+| Option                                                                   | Fit for DOOMBOOTH                                                                                                                                                                                                                                                                                                                          |
+| :----------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Custom History API (`src/lib/routing.ts` + `use-history-routing.ts`)** | **Chosen for v1.0.** ~0.5 KB with zero dependencies, keeps Zustand (`step`) as the single source of truth across all views, guards `/studio` cleanly, and avoids router peer-dependency churn on React 19 / Vite 8 / TypeScript 7.                                                                                                         |
+| **React Router (`react-router`)**                                        | **Deferred.** Adds ~15–25 KB gzipped and introduces a second navigation/state layer when v1.0 only has 3 flat views with no nested layouts, dynamic params, or data loaders. **Revisit trigger:** adopt React Router if Wave 2+ expands to 6+ routes or nested/dynamic paths (e.g., `/drops/:themeSlug`, `/changelog`, `/gallery/:id`).    |
+| **`nuqs`**                                                               | **Complementary, not a replacement.** `nuqs` manages type-safe URL query-string state (`?layout=suit-4-5&filter=noir`), not pathname routing (`/capture`, `/studio`). **Revisit trigger:** use `URLSearchParams` for 1–2 optional deep-link presets, or adopt `nuqs` if the booth ever gains multi-parameter shareable filter/preset URLs. |
 
 ---
 
@@ -48,6 +65,7 @@ doombooth/
 ├── docs/
 │   ├── brand.md
 │   ├── design-system.md
+│   ├── handoff.md
 │   ├── mvp.md
 │   ├── roadmap.md
 │   ├── references.md
@@ -69,14 +87,17 @@ doombooth/
 │   ├── hooks/
 │   │   ├── use-camera.ts           # getUserMedia lifecycle, facingMode, mirror, frame snapshot
 │   │   ├── use-capture-sequence.ts # Countdown timer, shutter flash, Manual/Auto slot sequencing
+│   │   ├── use-face-drag.ts        # rAF-throttled Pointer Events face pan for Suit Up mode
+│   │   ├── use-history-routing.ts  # Two-way Zustand step <-> History API (/ /capture /studio) sync
 │   │   └── use-share.ts            # PNG download + mobile navigator.share fallback
 │   ├── lib/
 │   │   ├── utils.ts            # cn(), createUniqueId(), and reduced-motion-aware scroll helpers
 │   │   ├── canvas-utils.ts     # Shared traceRoundedRect() and loadDecodedImage() Canvas 2D helpers
 │   │   ├── image-upload.ts     # Client-side File -> CapturedPhoto decoder with Object URL cleanup
-│   │   ├── layouts.ts          # Pixel geometry for 4-Cut, 9:16, 4:5, 2×2 (slot rects + safe zones)
+│   │   ├── layouts.ts          # Pixel geometry for 4-Cut, 9:16, 4:5, 2×2, Suit Up (slot rects + safe zones)
 │   │   ├── filters.ts          # CSS preview filter strings + Canvas 2D pixel/filter pipelines
 │   │   ├── renderer.ts         # Deterministic high-res HTML5 <canvas> compositor (photos + frame + stickers + stamp)
+│   │   ├── routing.ts          # Pure pathname <-> BoothStep mapping, Studio guard, and document titles
 │   │   └── svg-loader.ts       # Cached SVG string -> HTMLImageElement loader for crisp canvas drawing
 │   ├── store/
 │   │   └── booth-store.ts      # Zustand store for step, layout, slots, frame, filter, stickers, stamp

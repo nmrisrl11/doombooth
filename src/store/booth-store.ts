@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { APP_CONFIG, DEFAULT_ENTRY_STEP, STICKER_BOUNDS } from "@/config/app";
 import { clamp, DEFAULT_LAYOUT_ID, getLayoutPreset } from "@/lib/layouts";
+import { getInitialBoothStep } from "@/lib/routing";
 import { createUniqueId } from "@/lib/utils";
 import { DOOMSDAY_THEME } from "@/themes/doomsday";
 import type {
@@ -94,7 +95,7 @@ export interface BoothState {
 
 export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 	return create<BoothState>((set, get) => ({
-		step: DEFAULT_ENTRY_STEP,
+		step: getInitialBoothStep(),
 		layoutId: DEFAULT_LAYOUT_ID,
 		slots: createEmptySlots(DEFAULT_LAYOUT_ID),
 		frameId: theme.defaultFrameId,

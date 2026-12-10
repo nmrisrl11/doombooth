@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useState } from "react";
 import type { CaptureInputMode } from "@/components/capture/capture-view";
 import { LandingPage } from "@/components/landing/landing-page";
 import { BoothFooter } from "@/components/layout/booth-footer";
@@ -6,6 +6,7 @@ import { BoothHeader } from "@/components/layout/booth-header";
 import { PrivacyDialog } from "@/components/layout/privacy-dialog";
 import { ViewFallback } from "@/components/layout/view-fallback";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { useHistoryRouting } from "@/hooks/use-history-routing";
 import { useBoothStore } from "@/store/booth-store";
 import type { BoothStep, LayoutId } from "@/themes/types";
 
@@ -28,13 +29,7 @@ export function App() {
 	const [captureMode, setCaptureMode] = useState<CaptureInputMode>("camera");
 	const [privacyOpen, setPrivacyOpen] = useState(false);
 
-	// Always start each view at the top of the viewport and clear stale section hashes.
-	useEffect(() => {
-		window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-		if (step !== "hero" && window.location.hash) {
-			window.history.replaceState(null, "", window.location.pathname + window.location.search);
-		}
-	}, [step]);
+	useHistoryRouting({ step, canEnterStudio, setStep });
 
 	const handleOpenCamera = useCallback(() => {
 		setCaptureMode("camera");
