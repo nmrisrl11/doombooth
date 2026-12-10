@@ -1,6 +1,6 @@
 # DOOMBOOTH — Session Handoff
 
-> Context snapshot for starting a fresh conversation focused on **Social Share OG Card**, **Optional Multi-Suit Switcher**, **Borderless Sticker Consistency Pass**, and **Wave 1 Vercel Deploy**.
+> Context snapshot for starting a fresh conversation focused on **Optional Multi-Suit Switcher**, **Borderless Sticker Consistency Pass**, and **Wave 1 Vercel Deploy**.
 >
 > **Updated:** 2026-12-10  
 > **Repository:** `https://github.com/nmrisrl11/doombooth` (`main`)  
@@ -30,7 +30,7 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
   - Installed & configured `shadcn/ui` (`radix-nova`): `alert`, `badge`, `button` (with `icon-sm`), `card`, `dialog`, `input`, `label`, `scroll-area`, `separator`, `slider`, `switch`, `tabs` (dark-only specificity cleaned up), `toggle`, `toggle-group`, `tooltip` (with `<TooltipProvider>` in `src/App.tsx`). _(Unused `sheet.tsx` removed.)_
   - Mobile-native CSS baseline + `scroll-behavior: smooth` + emerald `::selection` in `src/styles/base.css` and `src/styles/booth.css`.
 - **Redesigned Landing Page, Navbar & Footer (Approved & Verified):**
-  - Optimized WebP artwork in `public/images/` (`hero-backdrop.webp`, `sample-portrait.webp`).
+  - Optimized WebP artwork in `public/images/` (`hero-backdrop.webp`, `sample-portrait.webp`) and optimized `1200×630` OpenGraph / Twitter social share card (`public/og-image.jpg`, `131.7 KB` progressive JPEG) wired with absolute HTTPS `og:image` / `twitter:image` meta tags in `index.html`.
   - `src/components/layout/booth-header.tsx` (docked transparent top bar on Hero morphing smoothly into a centered frosted floating capsule on scroll with `Formats · Stickers · Privacy` + `Open Booth` CTA, inspired by `nmrisrl-v4`/`threadfx`, with compact mobile dropdown and `01 CAPTURE / 02 STUDIO` stepper inside Booth steps), `privacy-dialog.tsx`, and `booth-footer.tsx` (compact 2-row colophon with Back-to-Top button).
   - `src/components/landing/` (`landing-page.tsx`, full-bleed `hero-section.tsx` with bottom scroll cue, interactive 2×2 Grid `sample-strip-preview.tsx` with manual frame switching, shutter flash & orbiting die-cut Relic stickers, `formats-section.tsx` with layered comic atmosphere, elevated `#1a221f` cards & pure-CSS `:has()` sibling hover dimming, and `stickers-playground-section.tsx` full-width bounded 1:1 Pointer Events draggable Relics & Stamps playground).
   - Plain low-opacity dark backdrops (zero `backdrop-blur`) across `dialog.tsx` and mobile menu overlays; geometry-matched darkroom skeletons in `src/components/layout/view-fallback.tsx` for zero-CLS lazy transitions into Capture and Studio.
@@ -63,19 +63,17 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 
 ## 3. Immediate Next Steps (Start Here in New Conversation)
 
-1. **Social Share Card (`public/og-image.jpg`, `1200×630`):**
-   - Generate or compose `public/og-image.jpg` and wire `og:image` + `twitter:image` in `index.html` so shared launch links render a crisp preview card across X, Discord, Messenger, and iMessage.
+1. **Wave 1 Final Verification & Vercel Deploy:**
+   - Run full quality gate (`typecheck`, `lint:all`, `format:check`, `test`, `build`).
+   - Deploy to Vercel (`doombooth.vercel.app`) and test live on mobile HTTPS hardware (iOS Safari + Android Chrome camera, touch gestures, History Back/Forward, Web Share API, and OG card unfurl).
 2. **Optional Post-MVP Artwork & Polish:**
    - **Suit Up Signature Standee (1/1 complete):** Cinema-grade transparent WebP cutout (`public/images/suits/monarch-suit.webp`, `1080×1350`, `186.6 KB`, chroma-keyed face opening + feathered inner-hood shadow) is live and wired in `src/themes/doomsday/suit.ts`, `src/lib/layouts.ts`, `src/lib/renderer.ts`, `src/components/studio/suit-up-inspector.tsx`, and `src/components/landing/formats-section.tsx`. _(Optional: add extra Suit Up outfits + a suit switcher in `SuitUpInspector`.)_
    - **Frame Backdrops (16/16 complete):** All 16 theatrical/comic frames backed by optimized WebP artwork in `public/images/frames/`.
    - **Relic Stickers (16/16 complete) & Arcane FX Stickers (10/12 WebP, 2 SVG):** All 26 raster stickers are live as transparent WebPs in `public/images/stickers/*.webp` (Typographic **Stamps** (18) remain crisp inline SVGs).
    - **Optional Borderless Consistency Pass:** Regenerate 2 borderless `2×2` sheets to replace the 8 stickers currently using white vinyl borders (`adamantium-claws`, `twin-katanas`, `arc-core`, `cosmic-gauntlet`, `thunder-bolt`, `kinetic-burst`, `spider-sense`, `bifrost-flare`) so all 26 match the borderless cutout style natively.
-3. **Wave 1 Final Verification & Vercel Deploy:**
-   - Run full quality gate (`typecheck`, `lint:all`, `format:check`, `test`, `build`).
-   - Deploy to Vercel (`doombooth.vercel.app`) and test live on mobile HTTPS hardware (iOS Safari + Android Chrome camera, touch gestures, History Back/Forward, and Web Share API).
 
 ---
 
 ## 4. Suggested First Prompt for the New Conversation
 
-> `/load-project-context` and read `docs/handoff.md`. History API routing, all 16 frames, 26 raster stickers, custom icon set, and signature Suit Up standee (`monarch-suit.webp`) are live and pushed — let's create `public/og-image.jpg` + wire OG image meta tags, optionally expand Suit Up / regenerate the 8 white-bordered stickers borderless, and deploy Wave 1 to Vercel.
+> `/load-project-context` and read `docs/handoff.md`. History API routing, `public/og-image.jpg` + OG meta tags, all 16 frames, 26 raster stickers, custom icon set, and signature Suit Up standee (`monarch-suit.webp`) are live and pushed — let's deploy Wave 1 to Vercel (and optionally add extra Suit Up outfits or regenerate the 8 white-bordered stickers borderless).

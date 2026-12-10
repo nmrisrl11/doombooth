@@ -73,8 +73,9 @@ doombooth/
 │   └── implementation-plan.md
 ├── public/
 │   ├── favicon.svg
+│   ├── og-image.jpg            # Optimized 1200×630 OpenGraph / Twitter social share card
 │   ├── icons/                  # Multi-size PNG & maskable PWA icons
-│   └── images/                 # Hero backdrop, sample portrait, 16 frame backdrops, die-cut stickers
+│   └── images/                 # Hero backdrop, sample portrait, 16 frame backdrops, die-cut stickers, Suit Up standee
 ├── src/
 │   ├── components/
 │   │   ├── ui/                 # shadcn/ui primitives (Button, Card, Dialog, Tabs, ToggleGroup, Tooltip, etc.)
