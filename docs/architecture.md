@@ -76,6 +76,7 @@ doombooth/
 │   ├── implementation-plan.md
 │   └── r2-storage.md           # Cloudflare R2 asset migration, CORS & caching guide
 ├── scripts/
+│   ├── html-inject.ts          # Vite plugin injecting JSON-LD & startup splash controller into index.html
 │   ├── install-git-hooks.mjs   # Safe Lefthook installer invoked by npm prepare
 │   ├── offline-build.ts        # Vite plugin generating dist/sw.js + R2 preconnect hint
 │   ├── offline-worker.js       # Service Worker (app shell precache + R2 CORS runtime cache)
@@ -114,6 +115,10 @@ doombooth/
 │   │   ├── renderer.ts         # Deterministic high-res HTML5 <canvas> compositor (photos + frame + stickers + stamp)
 │   │   ├── routing.ts          # Pure pathname <-> BoothStep mapping, Studio guard, and document titles
 │   │   └── svg-loader.ts       # Cached SVG string -> HTMLImageElement loader for crisp canvas drawing
+│   ├── seo/
+│   │   └── structured-data.json # Schema.org WebSite & WebApplication JSON-LD graph
+│   ├── startup/
+│   │   └── splash-controller.js # Once-per-session camera-snap splash screen controller
 │   ├── store/
 │   │   └── booth-store.ts      # Zustand store for step, layout, slots, frame, filter, stickers, stamp
 │   ├── themes/
