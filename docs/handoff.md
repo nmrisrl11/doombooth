@@ -1,6 +1,6 @@
 # DOOMBOOTH — Session Handoff
 
-> Context snapshot for starting a fresh conversation focused on **Optional Multi-Suit Switcher**, **Borderless Sticker Consistency Pass**, and **Wave 1 Vercel Deploy**.
+> Context snapshot for starting a fresh conversation focused on **Wave 1 Vercel Deploy**, **Mobile HTTPS Hardware QA**, and optional **Wave 2 Polish** (3rd Suit Up standee _Sanctum Mystic Cloak_, Cinema Ticket Stamp, GIF export).
 >
 > **Updated:** 2026-12-10  
 > **Repository:** `https://github.com/nmrisrl11/doombooth` (`main`)  
@@ -14,10 +14,10 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 
 - **Core Engine & `ThemePack` (`src/lib/`, `src/store/`, `src/themes/`):**
   - `src/themes/types.ts` + `src/lib/layouts.ts` (`strip-4` `600×1800`, `story-9-16` `1080×1920`, `poster-4-5` `1080×1350`, `grid-2-2` `1080×1080`, `suit-4-5` **Suit Up** `1080×1350` face-in-hole standee, `computeCoverCrop`, normalized `0..1` sticker geometry, and `PhotoTransform` face-fit clamping).
-  - `src/store/booth-store.ts` (Zustand store with synchronous initial route hydration via `getInitialBoothStep()`, automatic `URL.revokeObjectURL` cleanup, `photoTransform` pan/zoom/tilt state for Suit Up mode, and sticker clamping/z-order).
+  - `src/store/booth-store.ts` (Zustand store with synchronous initial route hydration via `getInitialBoothStep()`, automatic `URL.revokeObjectURL` cleanup, `suitId` variant selection, `photoTransform` pan/zoom/tilt state for Suit Up mode, and sticker clamping/z-order).
   - `src/lib/routing.ts` + `src/hooks/use-history-routing.ts` (lightweight zero-dependency History API routing syncing Zustand `step` with `/`, `/capture`, `/studio`, `document.title`, Back/Forward `popstate`, landing hash preservation, and automatic `/studio` → `/capture` guard when photo slots are empty; architectural rationale vs. React Router / `nuqs` documented in `docs/architecture.md`).
   - `src/lib/filters.ts` (10 canvas filters: _Natural_, _Latverian Emerald_, _Brushed Chrome_, _Incursion Glitch_, _IMAX Noir_, _Halftone Ink_, _Quantum Realm_, _Asgard Gold_, _Crimson Hex_, _Silver Age '64_).
-  - `src/themes/doomsday/` (16 full-artwork Canvas 2D frames backed by optimized WebP artwork in `public/images/frames/` with adaptive footer legibility scrims + 46 original stickers across `Relics` (16), `Arcane FX` (12), and `Stamps` (18) — 26 upgraded to transparent die-cut WebP in `public/images/stickers/` (16 Relics + 10 Arcane FX) with hybrid `imageSrc` + SVG fallback support + `suit.ts` signature **Armored Emerald Cloak** cutout backed by `public/images/suits/monarch-suit.webp`).
+  - `src/themes/doomsday/` (16 full-artwork Canvas 2D frames backed by optimized WebP artwork in `public/images/frames/` with adaptive footer legibility scrims + 46 original stickers across `Relics` (16), `Arcane FX` (12), and `Stamps` (18) — all **28/28** Relic & Arcane FX stickers live as borderless transparent WebPs in `public/images/stickers/` with hybrid `imageSrc` + SVG fallback support + `suit.ts` with 2 cinema-grade Suit Up standees: **Armored Emerald Cloak** (`public/images/suits/monarch-suit.webp`) and **Sovereign White Cloak** (`public/images/suits/sovereign-white-suit.webp`) wired to a Multi-Suit Switcher in `SuitUpInspector`).
   - `src/lib/canvas-utils.ts` (shared `traceRoundedRect` & `loadDecodedImage`) + `src/lib/svg-loader.ts` (cached UTF-8 data-URL SVG loader) + `src/lib/renderer.ts` (deterministic HTML5 `<canvas>` 2D compositor & PNG exporter with cached backdrop loader, `slotRadiusOverride`, `document.fonts.ready`, `AbortSignal`, and `scheduler.yield()` fallback).
 - **Capture, Upload & Export Hooks (`src/hooks/`, `src/lib/`):**
   - `src/hooks/use-camera.ts` (`getUserMedia`, facingMode, mirror parity on capture, request-ID race protection, strict track cleanup).
@@ -64,16 +64,15 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 ## 3. Immediate Next Steps (Start Here in New Conversation)
 
 1. **Wave 1 Final Verification & Vercel Deploy:**
+   - Optional 2-minute SEO pass: add `public/robots.txt` + `<link rel="canonical" href="https://doombooth.vercel.app/" />` in `index.html`.
    - Run full quality gate (`typecheck`, `lint:all`, `format:check`, `test`, `build`).
-   - Deploy to Vercel (`doombooth.vercel.app`) and test live on mobile HTTPS hardware (iOS Safari + Android Chrome camera, touch gestures, History Back/Forward, Web Share API, and OG card unfurl).
-2. **Optional Post-MVP Artwork & Polish:**
-   - **Suit Up Signature Standee (1/1 complete):** Cinema-grade transparent WebP cutout (`public/images/suits/monarch-suit.webp`, `1080×1350`, `186.6 KB`, chroma-keyed face opening + feathered inner-hood shadow) is live and wired in `src/themes/doomsday/suit.ts`, `src/lib/layouts.ts`, `src/lib/renderer.ts`, `src/components/studio/suit-up-inspector.tsx`, and `src/components/landing/formats-section.tsx`. _(Optional: add extra Suit Up outfits + a suit switcher in `SuitUpInspector`.)_
-   - **Frame Backdrops (16/16 complete):** All 16 theatrical/comic frames backed by optimized WebP artwork in `public/images/frames/`.
-   - **Relic Stickers (16/16 complete) & Arcane FX Stickers (10/12 WebP, 2 SVG):** All 26 raster stickers are live as transparent WebPs in `public/images/stickers/*.webp` (Typographic **Stamps** (18) remain crisp inline SVGs).
-   - **Optional Borderless Consistency Pass:** Regenerate 2 borderless `2×2` sheets to replace the 8 stickers currently using white vinyl borders (`adamantium-claws`, `twin-katanas`, `arc-core`, `cosmic-gauntlet`, `thunder-bolt`, `kinetic-burst`, `spider-sense`, `bifrost-flare`) so all 26 match the borderless cutout style natively.
+   - Deploy to Vercel (`doombooth.vercel.app`) and test live on mobile HTTPS hardware (iOS Safari + Android Chrome camera, mirror parity, touch gestures, Multi-Suit Switcher, History Back/Forward, Web Share API, and OG card unfurl).
+2. **Optional Wave 2 Additions (Dec 12–15):**
+   - **3rd Suit Up Standee — Sanctum Mystic Cloak:** Drop in `public/images/suits/sanctum-mystic-suit.webp` + 1 entry in `DOOMSDAY_SUIT_TEMPLATES` (`src/themes/doomsday/suit.ts`) once image-gen quota resets (Multi-Suit Switcher is already live and supports 2+ suits automatically).
+   - **Wave 2 Features (`docs/implementation-plan.md`):** Cinema Ticket Stamp overlay (`IMAX · DEC 16 · ROW / SEAT`), animated 4-Cut GIF / Boomerang export (`gifenc`), muteable Web Audio countdown & shutter SFX, and PWA offline support.
 
 ---
 
 ## 4. Suggested First Prompt for the New Conversation
 
-> `/load-project-context` and read `docs/handoff.md`. History API routing, `public/og-image.jpg` + OG meta tags, all 16 frames, 26 raster stickers, custom icon set, and signature Suit Up standee (`monarch-suit.webp`) are live and pushed — let's deploy Wave 1 to Vercel (and optionally add extra Suit Up outfits or regenerate the 8 white-bordered stickers borderless).
+> `/load-project-context` and read `docs/handoff.md`. History API routing, `public/og-image.jpg`, all 16 frames, all 28/28 borderless WebP Relic & Arcane FX stickers, custom icon set, and Multi-Suit Switcher (**Armored Emerald Cloak** + **Sovereign White Cloak**) are live and pushed — let's deploy Wave 1 to Vercel and verify on mobile HTTPS (or drop in **Sanctum Mystic Cloak** as a 3rd suit).
