@@ -4,14 +4,27 @@ import { MirrorFlipIcon } from "@/components/icons";
 import { STICKER_BOUNDS } from "@/config/app";
 import { clamp } from "@/lib/layouts";
 import { svgToDataUrl } from "@/lib/svg-loader";
+import { buildCinemaTicketSvg, TICKET_ASPECT_RATIO } from "@/lib/ticket-stamp";
 import { cn } from "@/lib/utils";
 import type { StickerPatch } from "@/store/booth-store";
-import type { PlacedSticker, StickerDefinition } from "@/themes/types";
+import type { CinemaTicketStamp, PlacedSticker, StickerDefinition } from "@/themes/types";
+
+const TICKET_OVERLAY_ID = "__cinema-ticket__";
+const TICKET_DEFINITION: StickerDefinition = {
+	id: TICKET_OVERLAY_ID,
+	name: "Cinema Ticket",
+	category: "stamps",
+	aspectRatio: TICKET_ASPECT_RATIO,
+	defaultScale: 0.42,
+	svg: "",
+};
 
 interface StickerOverlayProps {
 	readonly stickers: readonly PlacedSticker[];
 	readonly definitions: readonly StickerDefinition[];
 	readonly selectedStickerId: string | null;
+	readonly ticketStamp?: CinemaTicketStamp;
+	readonly onUpdateTicketStamp?: (patch: Partial<CinemaTicketStamp>) => void;
 	readonly onSelect: (id: string | null) => void;
 	readonly onBringToFront: (id: string) => void;
 	readonly onUpdate: (id: string, patch: StickerPatch) => void;
@@ -24,6 +37,7 @@ interface StickerNodeProps {
 	readonly definition: StickerDefinition;
 	readonly dataUrl: string;
 	readonly isSelected: boolean;
+	readonly allowFlip?: boolean;
 	readonly stageRef: React.RefObject<HTMLDivElement | null>;
 	readonly onSelect: (id: string) => void;
 	readonly onBringToFront: (id: string) => void;
@@ -61,6 +75,7 @@ const StickerNode = memo(function StickerNode({
 	definition,
 	dataUrl,
 	isSelected,
+	allowFlip = true,
 	stageRef,
 	onSelect,
 	onBringToFront,
@@ -305,18 +320,20 @@ const StickerNode = memo(function StickerNode({
 					</button>
 
 					{/* Top-right Flip Horizontal button */}
-					<button
-						type="button"
-						data-sticker-control="flip"
-						aria-label={`Flip ${definition.name} sticker horizontally`}
-						onClick={(event) => {
-							event.stopPropagation();
-							onToggleFlipX(sticker.id);
-						}}
-						className="booth-tactile absolute -top-3.5 -right-3.5 flex size-7 items-center justify-center rounded-full border border-accent-silver/40 bg-surface text-foreground shadow-md before:absolute before:-inset-2 before:content-['']"
-					>
-						<MirrorFlipIcon aria-hidden="true" className="size-3.5" />
-					</button>
+					{allowFlip ? (
+						<button
+							type="button"
+							data-sticker-control="flip"
+							aria-label={`Flip ${definition.name} sticker horizontally`}
+							onClick={(event) => {
+								event.stopPropagation();
+								onToggleFlipX(sticker.id);
+							}}
+							className="booth-tactile absolute -top-3.5 -right-3.5 flex size-7 items-center justify-center rounded-full border border-accent-silver/40 bg-surface text-foreground shadow-md before:absolute before:-inset-2 before:content-['']"
+						>
+							<MirrorFlipIcon aria-hidden="true" className="size-3.5" />
+						</button>
+					) : null}
 
 					{/* Bottom-right Scale & Rotate drag handle */}
 					<button
@@ -342,6 +359,8 @@ export const StickerOverlay = memo(function StickerOverlay({
 	stickers,
 	definitions,
 	selectedStickerId,
+	ticketStamp,
+	onUpdateTicketStamp,
 	onSelect,
 	onBringToFront,
 	onUpdate,
@@ -358,6 +377,30 @@ export const StickerOverlay = memo(function StickerOverlay({
 		return map;
 	}, [definitions]);
 
+	const ticketDataUrl = useMemo(
+		() => (ticketStamp?.enabled ? svgToDataUrl(buildCinemaTicketSvg(ticketStamp)) : null),
+		[ticketStamp],
+	);
+
+	const handleTicketUpdate = useCallback(
+		(_id: string, patch: StickerPatch) => {
+			onUpdateTicketStamp?.({
+				x: patch.x,
+				y: patch.y,
+				scale: patch.scale,
+				rotation: patch.rotation,
+			});
+		},
+		[onUpdateTicketStamp],
+	);
+
+	const handleTicketRemove = useCallback(() => {
+		onUpdateTicketStamp?.({ enabled: false });
+		onSelect(null);
+	}, [onSelect, onUpdateTicketStamp]);
+
+	const noopTicketAction = useCallback(() => {}, []);
+
 	return (
 		<div
 			ref={stageRef}
@@ -368,6 +411,31 @@ export const StickerOverlay = memo(function StickerOverlay({
 			}}
 			className="absolute inset-0 overflow-hidden"
 		>
+			{ticketStamp?.enabled && ticketDataUrl ? (
+				<StickerNode
+					key={TICKET_OVERLAY_ID}
+					sticker={{
+						id: TICKET_OVERLAY_ID,
+						stickerId: TICKET_OVERLAY_ID,
+						x: ticketStamp.x,
+						y: ticketStamp.y,
+						scale: ticketStamp.scale,
+						rotation: ticketStamp.rotation,
+						flipX: false,
+					}}
+					definition={TICKET_DEFINITION}
+					dataUrl={ticketDataUrl}
+					isSelected={selectedStickerId === TICKET_OVERLAY_ID}
+					allowFlip={false}
+					stageRef={stageRef}
+					onSelect={onSelect}
+					onBringToFront={noopTicketAction}
+					onUpdate={handleTicketUpdate}
+					onToggleFlipX={noopTicketAction}
+					onRemove={handleTicketRemove}
+				/>
+			) : null}
+
 			{stickers.map((placed) => {
 				const entry = defMap.get(placed.stickerId);
 				if (!entry) return null;

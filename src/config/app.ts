@@ -23,6 +23,15 @@ export const STICKER_BOUNDS = {
 	maxScale: 0.9,
 } as const;
 
+export const TICKET_FORMATS = ["IMAX", "DOLBY", "3D", "SCREENX", "2D"] as const;
+
+export const TICKET_LIMITS = {
+	maxDateLength: 12,
+	maxRowLength: 4,
+	maxSeatLength: 4,
+	maxTheaterLength: 18,
+} as const;
+
 export function formatExportFilename(prefix = "doombooth", date = new Date()): string {
 	const pad = (value: number): string => String(value).padStart(2, "0");
 	const stamp = `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}-${pad(date.getHours())}${pad(date.getMinutes())}`;

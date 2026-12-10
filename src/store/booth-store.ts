@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { APP_CONFIG, DEFAULT_ENTRY_STEP, STICKER_BOUNDS } from "@/config/app";
+import { APP_CONFIG, DEFAULT_ENTRY_STEP, STICKER_BOUNDS, TICKET_LIMITS } from "@/config/app";
 import { clamp, DEFAULT_LAYOUT_ID, getLayoutPreset } from "@/lib/layouts";
 import { getInitialBoothStep } from "@/lib/routing";
 import { createUniqueId } from "@/lib/utils";
@@ -7,12 +7,26 @@ import { DOOMSDAY_THEME } from "@/themes/doomsday";
 import type {
 	BoothStep,
 	CapturedPhoto,
+	CinemaTicketStamp,
 	LayoutId,
 	PhotoTransform,
 	PlacedSticker,
 	StickerDefinition,
 	ThemePack,
 } from "@/themes/types";
+
+export const DEFAULT_TICKET_STAMP: CinemaTicketStamp = {
+	enabled: false,
+	format: "IMAX",
+	date: "DEC 16",
+	row: "H",
+	seat: "12",
+	theater: "SCREEN 01",
+	x: 0.72,
+	y: 0.78,
+	scale: 0.42,
+	rotation: -3,
+};
 
 export const DEFAULT_PHOTO_TRANSFORM: PhotoTransform = {
 	offsetX: 0,
@@ -67,6 +81,7 @@ export interface BoothState {
 	readonly titleText: string;
 	readonly stampText: string;
 	readonly showStamp: boolean;
+	readonly ticketStamp: CinemaTicketStamp;
 	readonly suitId: string;
 	readonly photoTransform: PhotoTransform;
 	readonly stickers: readonly PlacedSticker[];
@@ -82,6 +97,7 @@ export interface BoothState {
 	setTitleText: (text: string) => void;
 	setStampText: (text: string) => void;
 	setShowStamp: (show: boolean) => void;
+	setTicketStamp: (patch: Partial<CinemaTicketStamp>) => void;
 	setSuitId: (suitId: string) => void;
 	setPhotoTransform: (patch: Partial<PhotoTransform>) => void;
 	resetPhotoTransform: () => void;
@@ -107,6 +123,7 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 		titleText: theme.defaultTitleText,
 		stampText: theme.defaultStampText,
 		showStamp: true,
+		ticketStamp: DEFAULT_TICKET_STAMP,
 		suitId: defaultSuitId,
 		photoTransform: DEFAULT_PHOTO_TRANSFORM,
 		stickers: [],
@@ -179,6 +196,46 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 		setStampText: (text) => set({ stampText: text.slice(0, APP_CONFIG.maxStampLength) }),
 
 		setShowStamp: (showStamp) => set({ showStamp }),
+
+		setTicketStamp: (patch) =>
+			set((state) => ({
+				ticketStamp: {
+					enabled: patch.enabled !== undefined ? patch.enabled : state.ticketStamp.enabled,
+					format: patch.format !== undefined ? patch.format : state.ticketStamp.format,
+					date:
+						patch.date !== undefined
+							? patch.date.slice(0, TICKET_LIMITS.maxDateLength)
+							: state.ticketStamp.date,
+					row:
+						patch.row !== undefined
+							? patch.row.slice(0, TICKET_LIMITS.maxRowLength)
+							: state.ticketStamp.row,
+					seat:
+						patch.seat !== undefined
+							? patch.seat.slice(0, TICKET_LIMITS.maxSeatLength)
+							: state.ticketStamp.seat,
+					theater:
+						patch.theater !== undefined
+							? patch.theater.slice(0, TICKET_LIMITS.maxTheaterLength)
+							: state.ticketStamp.theater,
+					x:
+						patch.x !== undefined
+							? clamp(patch.x, STICKER_BOUNDS.minPos, STICKER_BOUNDS.maxPos)
+							: state.ticketStamp.x,
+					y:
+						patch.y !== undefined
+							? clamp(patch.y, STICKER_BOUNDS.minPos, STICKER_BOUNDS.maxPos)
+							: state.ticketStamp.y,
+					scale:
+						patch.scale !== undefined
+							? clamp(patch.scale, 0.18, STICKER_BOUNDS.maxScale)
+							: state.ticketStamp.scale,
+					rotation:
+						patch.rotation !== undefined
+							? normalizeRotation(patch.rotation)
+							: state.ticketStamp.rotation,
+				},
+			})),
 
 		setSuitId: (suitId) => set({ suitId }),
 
@@ -325,6 +382,7 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 				titleText: theme.defaultTitleText,
 				stampText: theme.defaultStampText,
 				showStamp: true,
+				ticketStamp: DEFAULT_TICKET_STAMP,
 				suitId: defaultSuitId,
 				photoTransform: DEFAULT_PHOTO_TRANSFORM,
 				stickers: [],

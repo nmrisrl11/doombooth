@@ -4,18 +4,20 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
-import { APP_CONFIG } from "@/config/app";
+import { APP_CONFIG, TICKET_FORMATS, TICKET_LIMITS } from "@/config/app";
 import { cn } from "@/lib/utils";
-import type { StampPreset } from "@/themes/types";
+import type { CinemaTicketStamp, StampPreset } from "@/themes/types";
 
 interface StampPanelProps {
 	readonly stamps: readonly StampPreset[];
 	readonly titleText: string;
 	readonly stampText: string;
 	readonly showStamp: boolean;
+	readonly ticketStamp: CinemaTicketStamp;
 	readonly onChangeTitleText: (text: string) => void;
 	readonly onChangeStampText: (text: string) => void;
 	readonly onToggleShowStamp: (show: boolean) => void;
+	readonly onUpdateTicketStamp: (patch: Partial<CinemaTicketStamp>) => void;
 }
 
 export const StampPanel = memo(function StampPanel({
@@ -23,13 +25,20 @@ export const StampPanel = memo(function StampPanel({
 	titleText,
 	stampText,
 	showStamp,
+	ticketStamp,
 	onChangeTitleText,
 	onChangeStampText,
 	onToggleShowStamp,
+	onUpdateTicketStamp,
 }: StampPanelProps) {
 	const titleInputId = useId();
 	const stampInputId = useId();
 	const stampSwitchId = useId();
+	const ticketSwitchId = useId();
+	const ticketDateId = useId();
+	const ticketRowId = useId();
+	const ticketSeatId = useId();
+	const ticketTheaterId = useId();
 
 	return (
 		<div className="flex flex-col gap-4">
@@ -108,6 +117,134 @@ export const StampPanel = memo(function StampPanel({
 							<XIcon aria-hidden="true" className="size-3.5" />
 						</button>
 					) : null}
+				</div>
+			</div>
+
+			<Separator />
+
+			{/* Cinema Ticket Stub Overlay */}
+			<div className="flex flex-col gap-3">
+				<div className="flex items-center justify-between gap-3 rounded-xl border border-border/75 bg-background/65 px-3.5 py-3">
+					<div className="flex flex-col gap-0.5">
+						<Label htmlFor={ticketSwitchId} className="cursor-pointer text-sm text-foreground">
+							Cinema ticket stub
+						</Label>
+						<span className="text-xs text-muted-foreground">
+							Add an IMAX · Date · Row/Seat admit-one ticket badge
+						</span>
+					</div>
+					<Switch
+						id={ticketSwitchId}
+						checked={ticketStamp.enabled}
+						onCheckedChange={(enabled) => onUpdateTicketStamp({ enabled })}
+					/>
+				</div>
+
+				<div
+					className={cn(
+						"flex flex-col gap-3 transition-opacity duration-150",
+						!ticketStamp.enabled && "opacity-45",
+					)}
+				>
+					<div className="grid grid-cols-5 gap-1.5" role="group" aria-label="Screening format">
+						{TICKET_FORMATS.map((fmt) => {
+							const isSelected = ticketStamp.format === fmt;
+							return (
+								<button
+									key={fmt}
+									type="button"
+									disabled={!ticketStamp.enabled}
+									aria-pressed={isSelected}
+									onClick={() => onUpdateTicketStamp({ format: fmt })}
+									className={cn(
+										"booth-tactile h-8 rounded-lg border px-1.5 font-mono text-[11px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none",
+										isSelected
+											? "border-white/15 bg-surface-elevated text-accent-glow"
+											: "border-border/75 bg-background/60 text-muted-foreground hover:border-white/15 hover:text-foreground",
+									)}
+								>
+									{fmt}
+								</button>
+							);
+						})}
+					</div>
+
+					<div className="grid grid-cols-4 gap-2">
+						<div className="col-span-2 flex flex-col gap-1">
+							<Label htmlFor={ticketDateId} className="text-[11px] text-accent-silver">
+								Date
+							</Label>
+							<Input
+								id={ticketDateId}
+								type="text"
+								maxLength={TICKET_LIMITS.maxDateLength}
+								disabled={!ticketStamp.enabled}
+								value={ticketStamp.date}
+								onChange={(event) => onUpdateTicketStamp({ date: event.target.value })}
+								placeholder="DEC 16"
+								className="h-9 rounded-lg border-border/80 bg-background/80 font-mono text-base uppercase focus-visible:border-white/25 focus-visible:ring-0 sm:text-xs"
+							/>
+						</div>
+						<div className="flex flex-col gap-1">
+							<Label htmlFor={ticketRowId} className="text-[11px] text-accent-silver">
+								Row
+							</Label>
+							<Input
+								id={ticketRowId}
+								type="text"
+								maxLength={TICKET_LIMITS.maxRowLength}
+								disabled={!ticketStamp.enabled}
+								value={ticketStamp.row}
+								onChange={(event) => onUpdateTicketStamp({ row: event.target.value })}
+								placeholder="H"
+								className="h-9 rounded-lg border-border/80 bg-background/80 text-center font-mono text-base uppercase focus-visible:border-white/25 focus-visible:ring-0 sm:text-xs"
+							/>
+						</div>
+						<div className="flex flex-col gap-1">
+							<Label htmlFor={ticketSeatId} className="text-[11px] text-accent-silver">
+								Seat
+							</Label>
+							<Input
+								id={ticketSeatId}
+								type="text"
+								maxLength={TICKET_LIMITS.maxSeatLength}
+								disabled={!ticketStamp.enabled}
+								value={ticketStamp.seat}
+								onChange={(event) => onUpdateTicketStamp({ seat: event.target.value })}
+								placeholder="12"
+								className="h-9 rounded-lg border-border/80 bg-background/80 text-center font-mono text-base uppercase focus-visible:border-white/25 focus-visible:ring-0 sm:text-xs"
+							/>
+						</div>
+					</div>
+
+					<div className="flex flex-col gap-1">
+						<div className="flex items-center justify-between gap-2">
+							<Label htmlFor={ticketTheaterId} className="text-[11px] text-accent-silver">
+								Cinema / Screen
+							</Label>
+							<button
+								type="button"
+								disabled={!ticketStamp.enabled}
+								onClick={() => onUpdateTicketStamp({ x: 0.72, y: 0.78, scale: 0.42, rotation: -3 })}
+								className="booth-tactile rounded px-1.5 py-0.5 text-[11px] text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none"
+							>
+								Reset position
+							</button>
+						</div>
+						<Input
+							id={ticketTheaterId}
+							type="text"
+							maxLength={TICKET_LIMITS.maxTheaterLength}
+							disabled={!ticketStamp.enabled}
+							value={ticketStamp.theater}
+							onChange={(event) => onUpdateTicketStamp({ theater: event.target.value })}
+							placeholder="SCREEN 01"
+							className="h-9 rounded-lg border-border/80 bg-background/80 font-mono text-base uppercase focus-visible:border-white/25 focus-visible:ring-0 sm:text-xs"
+						/>
+						<p className="text-[11px] text-muted-foreground">
+							Drag directly on the print to position · Use corner handle to resize &amp; tilt
+						</p>
+					</div>
 				</div>
 			</div>
 

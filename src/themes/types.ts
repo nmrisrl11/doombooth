@@ -4,6 +4,25 @@ export type BoothStep = "hero" | "capture" | "studio" | "not-found";
 
 export type StickerCategory = "masks" | "arcane" | "stamps";
 
+export type TicketFormat = "IMAX" | "DOLBY" | "3D" | "SCREENX" | "2D";
+
+export interface CinemaTicketStamp {
+	readonly enabled: boolean;
+	readonly format: TicketFormat;
+	readonly date: string;
+	readonly row: string;
+	readonly seat: string;
+	readonly theater: string;
+	/** Center X normalized to `[0, 1]` of canvas width. */
+	readonly x: number;
+	/** Center Y normalized to `[0, 1]` of canvas height. */
+	readonly y: number;
+	/** Stub width relative to canvas width (e.g. `0.42` = 42% of canvas width). */
+	readonly scale: number;
+	/** Clockwise rotation in degrees. */
+	readonly rotation: number;
+}
+
 export interface Rect {
 	readonly x: number;
 	readonly y: number;

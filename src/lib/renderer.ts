@@ -2,8 +2,10 @@ import { drawBottomWatermark, loadDecodedImage, traceRoundedRect } from "@/lib/c
 import { findFilterById } from "@/lib/filters";
 import { computeCoverCrop, computeStickerCanvasGeometry, getLayoutPreset } from "@/lib/layouts";
 import { loadSvgImage } from "@/lib/svg-loader";
+import { drawCinemaTicketStamp } from "@/lib/ticket-stamp";
 import type {
 	CapturedPhoto,
+	CinemaTicketStamp,
 	FrameDefinition,
 	LayoutId,
 	PhotoTransform,
@@ -23,6 +25,8 @@ export interface RenderBoothOptions {
 	readonly titleText?: string;
 	readonly stampText: string;
 	readonly showStamp: boolean;
+	/** Optional Cinema Ticket Stub overlay (`IMAX · DEC 16 · ROW / SEAT`). */
+	readonly ticketStamp?: CinemaTicketStamp;
 	/** Optional Suit Up template id (defaults to `theme.suitTemplate`). */
 	readonly suitId?: string;
 	/** Optional face/photo fit transform applied inside slots (used by Suit Up mode). */
@@ -188,6 +192,7 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 		titleText,
 		stampText,
 		showStamp,
+		ticketStamp,
 		suitId,
 		photoTransform,
 		stickers = [],
@@ -367,6 +372,11 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 		drawBottomWatermark(ctx, layout, theme.watermark);
 	} else {
 		frame.drawOverlay(frameContext);
+	}
+
+	// 3b. Optional Cinema Ticket Stub overlay (rendered on export; DOM overlay handles live drag/scale/rotate)
+	if (includeStickers && ticketStamp?.enabled) {
+		drawCinemaTicketStamp(ctx, layout, ticketStamp);
 	}
 
 	// 4. Placed vector stickers (standard formats only)

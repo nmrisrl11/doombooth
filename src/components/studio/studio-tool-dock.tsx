@@ -13,7 +13,7 @@ import { Card, CardFooter } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { StickerDefinition, ThemePack } from "@/themes/types";
+import type { CinemaTicketStamp, StickerDefinition, ThemePack } from "@/themes/types";
 
 type StudioTab = "frames" | "filters" | "stickers" | "stamp";
 
@@ -35,6 +35,7 @@ interface StudioToolDockProps {
 	readonly titleText: string;
 	readonly stampText: string;
 	readonly showStamp: boolean;
+	readonly ticketStamp: CinemaTicketStamp;
 	readonly stickerCount: number;
 	readonly previewPhotoSrc: string | null;
 	readonly onSelectFrame: (frameId: string) => void;
@@ -44,6 +45,7 @@ interface StudioToolDockProps {
 	readonly onChangeTitleText: (text: string) => void;
 	readonly onChangeStampText: (text: string) => void;
 	readonly onToggleShowStamp: (show: boolean) => void;
+	readonly onUpdateTicketStamp: (patch: Partial<CinemaTicketStamp>) => void;
 	readonly footer?: ReactNode;
 }
 
@@ -54,6 +56,7 @@ export const StudioToolDock = memo(function StudioToolDock({
 	titleText,
 	stampText,
 	showStamp,
+	ticketStamp,
 	stickerCount,
 	previewPhotoSrc,
 	onSelectFrame,
@@ -63,6 +66,7 @@ export const StudioToolDock = memo(function StudioToolDock({
 	onChangeTitleText,
 	onChangeStampText,
 	onToggleShowStamp,
+	onUpdateTicketStamp,
 	footer,
 }: StudioToolDockProps) {
 	const [activeTab, setActiveTab] = useState<StudioTab>("frames");
@@ -131,9 +135,11 @@ export const StudioToolDock = memo(function StudioToolDock({
 								titleText={titleText}
 								stampText={stampText}
 								showStamp={showStamp}
+								ticketStamp={ticketStamp}
 								onChangeTitleText={onChangeTitleText}
 								onChangeStampText={onChangeStampText}
 								onToggleShowStamp={onToggleShowStamp}
+								onUpdateTicketStamp={onUpdateTicketStamp}
 							/>
 						</TabsContent>
 					</div>

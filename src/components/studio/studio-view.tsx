@@ -34,6 +34,7 @@ export function StudioView() {
 	const titleText = useBoothStore((state) => state.titleText);
 	const stampText = useBoothStore((state) => state.stampText);
 	const showStamp = useBoothStore((state) => state.showStamp);
+	const ticketStamp = useBoothStore((state) => state.ticketStamp);
 	const suitId = useBoothStore((state) => state.suitId);
 	const photoTransform = useBoothStore((state) => state.photoTransform);
 	const stickers = useBoothStore((state) => state.stickers);
@@ -45,6 +46,7 @@ export function StudioView() {
 	const setTitleText = useBoothStore((state) => state.setTitleText);
 	const setStampText = useBoothStore((state) => state.setStampText);
 	const setShowStamp = useBoothStore((state) => state.setShowStamp);
+	const setTicketStamp = useBoothStore((state) => state.setTicketStamp);
 	const setSuitId = useBoothStore((state) => state.setSuitId);
 	const setPhotoTransform = useBoothStore((state) => state.setPhotoTransform);
 	const resetPhotoTransform = useBoothStore((state) => state.resetPhotoTransform);
@@ -103,6 +105,7 @@ export function StudioView() {
 			titleText,
 			stampText,
 			showStamp,
+			ticketStamp,
 			suitId: isSuitMode ? suitId : undefined,
 			photoTransform: isSuitMode ? photoTransform : undefined,
 			includeStickers: false,
@@ -135,6 +138,7 @@ export function StudioView() {
 		titleText,
 		stampText,
 		showStamp,
+		ticketStamp,
 		suitId,
 		photoTransform,
 		renderAttempt,
@@ -162,6 +166,7 @@ export function StudioView() {
 			titleText,
 			stampText,
 			showStamp,
+			ticketStamp,
 			suitId: isSuitMode ? suitId : undefined,
 			photoTransform: isSuitMode ? photoTransform : undefined,
 			stickers,
@@ -175,6 +180,7 @@ export function StudioView() {
 			titleText,
 			stampText,
 			showStamp,
+			ticketStamp,
 			suitId,
 			photoTransform,
 			stickers,
@@ -348,6 +354,8 @@ export function StudioView() {
 									stickers={stickers}
 									definitions={DOOMSDAY_THEME.stickers}
 									selectedStickerId={selectedStickerId}
+									ticketStamp={ticketStamp}
+									onUpdateTicketStamp={setTicketStamp}
 									onSelect={selectSticker}
 									onBringToFront={bringStickerToFront}
 									onUpdate={updateSticker}
@@ -382,8 +390,8 @@ export function StudioView() {
 						<span className="truncate">
 							{isSuitMode
 								? "Drag face directly on the proof to align inside the hood"
-								: stickers.length > 0
-									? "Drag stickers to move · Corner handle to scale & rotate"
+								: stickers.length > 0 || ticketStamp.enabled
+									? "Drag stickers or ticket to move · Corner handle to scale & rotate"
 									: "Exact print proof — exports at full resolution"}
 						</span>
 						<span className="shrink-0 font-mono text-[11px] text-accent-silver/80">
@@ -414,6 +422,7 @@ export function StudioView() {
 							titleText={titleText}
 							stampText={stampText}
 							showStamp={showStamp}
+							ticketStamp={ticketStamp}
 							stickerCount={stickers.length}
 							previewPhotoSrc={previewPhotoSrc}
 							onSelectFrame={setFrameId}
@@ -423,6 +432,7 @@ export function StudioView() {
 							onChangeTitleText={setTitleText}
 							onChangeStampText={setStampText}
 							onToggleShowStamp={setShowStamp}
+							onUpdateTicketStamp={setTicketStamp}
 							footer={exportFooter}
 						/>
 					)}

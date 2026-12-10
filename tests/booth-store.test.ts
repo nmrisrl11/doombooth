@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { APP_CONFIG, DEFAULT_ENTRY_STEP } from "@/config/app";
+import { APP_CONFIG, DEFAULT_ENTRY_STEP, TICKET_LIMITS } from "@/config/app";
 import {
 	createBoothStore,
 	DEFAULT_PHOTO_TRANSFORM,
+	DEFAULT_TICKET_STAMP,
 	PHOTO_TRANSFORM_BOUNDS,
 } from "@/store/booth-store";
 import { DOOMSDAY_THEME } from "@/themes/doomsday";
@@ -150,5 +151,30 @@ describe("booth-store", () => {
 
 		store.getState().setSlotPhoto(99, makePhoto("oob-photo"));
 		expect(revokeSpy).toHaveBeenCalledWith("blob:https://doombooth.local/oob-photo");
+	});
+
+	it("updates and clamps Cinema Ticket Stamp fields and resets them on session reset", () => {
+		const store = createBoothStore(DOOMSDAY_THEME);
+		expect(store.getState().ticketStamp).toEqual(DEFAULT_TICKET_STAMP);
+
+		store.getState().setTicketStamp({
+			enabled: true,
+			format: "DOLBY",
+			date: "DEC 18 2026 EXTRA",
+			row: "ABCDEF",
+			seat: "123456",
+			theater: "SCREEN 01 VERY LONG THEATER NAME",
+		});
+
+		const ticket = store.getState().ticketStamp;
+		expect(ticket.enabled).toBe(true);
+		expect(ticket.format).toBe("DOLBY");
+		expect(ticket.date).toHaveLength(TICKET_LIMITS.maxDateLength);
+		expect(ticket.row).toHaveLength(TICKET_LIMITS.maxRowLength);
+		expect(ticket.seat).toHaveLength(TICKET_LIMITS.maxSeatLength);
+		expect(ticket.theater).toHaveLength(TICKET_LIMITS.maxTheaterLength);
+
+		store.getState().resetSession("capture");
+		expect(store.getState().ticketStamp).toEqual(DEFAULT_TICKET_STAMP);
 	});
 });
