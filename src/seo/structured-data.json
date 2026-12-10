@@ -1,0 +1,50 @@
+{
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "WebSite",
+			"@id": "https://doombooth.vercel.app/#website",
+			"name": "DOOMBOOTH",
+			"alternateName": "Doomsday Photobooth",
+			"url": "https://doombooth.vercel.app/",
+			"description": "A 100% client-side, Doomsday-inspired browser photobooth for 4-cut strips, vertical stories, posters, 2x2 grids, and Suit Up standees.",
+			"inLanguage": "en",
+			"about": { "@id": "https://doombooth.vercel.app/#app" },
+			"author": {
+				"@type": "Person",
+				"name": "Nomer Israel",
+				"url": "https://github.com/nmrisrl11"
+			}
+		},
+		{
+			"@type": "WebApplication",
+			"@id": "https://doombooth.vercel.app/#app",
+			"name": "DOOMBOOTH",
+			"url": "https://doombooth.vercel.app/",
+			"description": "Snap or upload photos into 4-cut strips, 9:16 stories, 4:5 posters, 2x2 grids, and Suit Up standees with 16 cinematic frames, 10 filters, and 46 original stickers — 100% local in your browser.",
+			"applicationCategory": "MultimediaApplication",
+			"operatingSystem": "Any",
+			"browserRequirements": "Requires JavaScript and HTML5 Canvas 2D support.",
+			"inLanguage": "en",
+			"isAccessibleForFree": true,
+			"image": "https://doombooth.vercel.app/og-image.jpg",
+			"offers": {
+				"@type": "Offer",
+				"price": 0,
+				"priceCurrency": "USD"
+			},
+			"author": {
+				"@type": "Person",
+				"name": "Nomer Israel",
+				"url": "https://github.com/nmrisrl11"
+			},
+			"featureList": [
+				"5 export formats: 4-Cut Strip, 9:16 Story, 4:5 Poster, 2x2 Grid, and Suit Up standees",
+				"16 original cinematic and comic-splash artwork frames",
+				"10 deterministic Canvas 2D color-grade filters",
+				"46 original Relics, Arcane FX, and Stamp stickers",
+				"100% local in-browser processing with zero accounts and zero uploads"
+			]
+		}
+	]
+}

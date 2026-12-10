@@ -1,21 +1,107 @@
+@font-face {
+	font-family: "Oswald Variable";
+	font-style: normal;
+	font-display: block;
+	font-weight: 200 700;
+	src: url("@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2")
+		format("woff2-variations");
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 .startup-screen {
+	--startup-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--startup-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 	position: fixed;
 	inset: 0;
 	z-index: 9999;
 	display: grid;
-	grid-template-rows: auto auto auto;
-	align-content: center;
-	justify-items: center;
+	place-items: center;
 	box-sizing: border-box;
 	padding: max(1rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px))
 		max(1rem, env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
-	background: var(--background, #070a09);
 	color: var(--foreground, #f8fafc);
 	text-align: center;
 	pointer-events: none;
 	transition:
-		opacity 150ms cubic-bezier(0.23, 1, 0.32, 1),
-		visibility 0s linear 150ms;
+		opacity 160ms var(--startup-ease-out),
+		visibility 0s linear 160ms;
+}
+
+.startup-screen[data-startup="snap"] {
+	pointer-events: auto;
+	cursor: pointer;
+}
+
+.startup-backdrop {
+	position: absolute;
+	inset: 0;
+	background: var(--background, #070a09);
+	transition: opacity 260ms var(--startup-ease-out);
+}
+
+.startup-stage {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-rows: auto auto auto;
+	align-content: center;
+	justify-items: center;
+	min-width: min(17.5rem, calc(100vw - 2rem));
+	padding: 2.25rem 2.75rem;
+	transition:
+		opacity 220ms var(--startup-ease-out),
+		transform 260ms var(--startup-ease-out);
+}
+
+/* Viewfinder corner brackets that lock in around the camera logo */
+.startup-viewfinder {
+	position: absolute;
+	inset: 0;
+	display: none;
+	pointer-events: none;
+}
+
+.startup-corner {
+	position: absolute;
+	width: 16px;
+	height: 16px;
+	border-color: rgba(34, 197, 94, 0.65);
+	border-style: solid;
+	border-width: 0;
+}
+
+.startup-corner-tl {
+	top: 0;
+	left: 0;
+	border-top-width: 2px;
+	border-left-width: 2px;
+	border-top-left-radius: 3px;
+}
+
+.startup-corner-tr {
+	top: 0;
+	right: 0;
+	border-top-width: 2px;
+	border-right-width: 2px;
+	border-top-right-radius: 3px;
+}
+
+.startup-corner-bl {
+	bottom: 0;
+	left: 0;
+	border-bottom-width: 2px;
+	border-left-width: 2px;
+	border-bottom-left-radius: 3px;
+}
+
+.startup-corner-br {
+	right: 0;
+	bottom: 0;
+	border-right-width: 2px;
+	border-bottom-width: 2px;
+	border-bottom-right-radius: 3px;
 }
 
 .startup-brand {
@@ -30,22 +116,48 @@
 	text-transform: uppercase;
 }
 
+.startup-camera {
+	overflow: visible;
+	transform-origin: 50% 50%;
+}
+
+.startup-shutter-btn {
+	transform-origin: 48.5px 13px;
+}
+
+.startup-lens-ring,
+.startup-lens-pupil {
+	transform-origin: 32px 35px;
+}
+
+.startup-flash-bulb {
+	transform-origin: 15px 24px;
+}
+
 .startup-status {
+	position: absolute;
+	top: calc(100% + 0.75rem);
+	left: 50%;
 	margin: 0;
+	transform: translateX(-50%);
 	color: var(--muted-foreground, #94a3b8);
 	font:
 		400 0.875rem / 1.5 "Plus Jakarta Sans Variable",
 		system-ui,
 		sans-serif;
+	white-space: nowrap;
 }
 
 .startup-progress {
+	position: absolute;
+	top: calc(100% + 2.5rem);
+	left: 50%;
 	display: none;
 	width: 5.5rem;
 	height: 2px;
-	margin-block-start: 1rem;
 	overflow: hidden;
 	border-radius: 999px;
+	transform: translateX(-50%);
 	background: var(--border, #1e2924);
 }
 
@@ -59,28 +171,89 @@
 	content: "";
 }
 
-:is([data-startup="branded"], [data-startup="failed"]) .startup-brand {
-	display: grid;
+/* Full-screen camera flash veil */
+.startup-flash {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	opacity: 0;
+	pointer-events: none;
+	background: radial-gradient(
+		circle at 50% 46%,
+		rgba(255, 255, 255, 0.98) 0%,
+		rgba(236, 253, 245, 0.92) 48%,
+		rgba(187, 247, 208, 0.78) 100%
+	);
 }
 
-:is([data-startup="branded"], [data-startup="failed"]) .startup-status {
-	margin-block-start: 0.75rem;
+/* Active states */
+:is([data-startup="snap"], [data-startup="branded"], [data-startup="failed"]) .startup-brand {
+	display: grid;
 }
 
 [data-startup="branded"] .startup-progress {
 	display: block;
 }
 
-[data-startup-complete] {
-	visibility: hidden;
+/* Playful camera-snap choreography (~920ms total, GPU transform + opacity only) */
+[data-startup="snap"] .startup-viewfinder {
+	display: block;
+	animation: startup-viewfinder-lock 320ms var(--startup-ease-out) both;
+}
+
+[data-startup="snap"] .startup-camera {
+	animation:
+		startup-camera-aim 320ms var(--startup-ease-out) both,
+		startup-camera-snap 280ms var(--startup-ease-in-out) 390ms both;
+}
+
+[data-startup="snap"] .startup-shutter-btn {
+	animation: startup-shutter-press 220ms var(--startup-ease-out) 380ms both;
+}
+
+[data-startup="snap"] .startup-lens-pupil {
+	animation: startup-pupil-blink 240ms var(--startup-ease-out) 400ms both;
+}
+
+[data-startup="snap"] .startup-flash-bulb {
+	animation: startup-bulb-pop 240ms var(--startup-ease-out) 430ms both;
+}
+
+[data-startup="snap"] .startup-wordmark {
+	animation: startup-wordmark-in 300ms var(--startup-ease-out) 80ms both;
+}
+
+[data-startup="snap"] .startup-flash {
+	animation: startup-flash-burst 440ms var(--startup-ease-out) 450ms both;
+}
+
+/* Reveal landing page directly underneath the fading flash */
+[data-startup-revealing] {
+	pointer-events: none;
+}
+
+[data-startup-revealing] .startup-backdrop {
 	opacity: 0;
 }
 
-[data-startup-complete]:not([data-startup="branded"]) {
+[data-startup-revealing] .startup-stage {
+	opacity: 0;
+	transform: scale(1.04);
+}
+
+[data-startup-complete] {
+	visibility: hidden;
+	opacity: 0;
+	pointer-events: none;
+}
+
+[data-startup-complete]:not([data-startup="branded"]):not([data-startup="snap"]) {
 	transition: none;
 }
 
-[data-startup-complete] .startup-progress::before {
+[data-startup-complete] .startup-progress::before,
+[data-startup-complete] .startup-flash,
+[data-startup-complete] .startup-camera {
 	animation-play-state: paused;
 }
 
@@ -110,8 +283,137 @@
 }
 
 @media (scripting: none) {
+	@font-face {
+		font-family: "Oswald Variable";
+		font-style: normal;
+		font-display: block;
+		font-weight: 200 700;
+		src: url("@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2")
+			format("woff2-variations");
+		unicode-range:
+			U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+			U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	}
+
 	.startup-screen {
 		display: none;
+	}
+}
+
+@keyframes startup-viewfinder-lock {
+	from {
+		opacity: 0;
+		transform: scale(1.14);
+	}
+
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes startup-camera-aim {
+	0% {
+		opacity: 0;
+		transform: scale(0.92) rotate(-5deg);
+	}
+
+	100% {
+		opacity: 1;
+		transform: scale(1) rotate(0deg);
+	}
+}
+
+@keyframes startup-camera-snap {
+	0% {
+		transform: scale(1) rotate(0deg);
+	}
+
+	38% {
+		transform: scale(0.91) rotate(2.5deg);
+	}
+
+	76% {
+		transform: scale(1.03) rotate(-1deg);
+	}
+
+	100% {
+		transform: scale(1) rotate(0deg);
+	}
+}
+
+@keyframes startup-shutter-press {
+	0% {
+		transform: translateY(0);
+	}
+
+	45% {
+		transform: translateY(2.8px);
+	}
+
+	100% {
+		transform: translateY(0);
+	}
+}
+
+@keyframes startup-pupil-blink {
+	0% {
+		transform: scale(1);
+	}
+
+	42% {
+		transform: scale(0.32);
+	}
+
+	78% {
+		transform: scale(1.16);
+	}
+
+	100% {
+		transform: scale(1);
+	}
+}
+
+@keyframes startup-bulb-pop {
+	0% {
+		opacity: 0.85;
+		transform: scale(1);
+	}
+
+	40% {
+		opacity: 1;
+		transform: scale(1.9);
+	}
+
+	100% {
+		opacity: 0.85;
+		transform: scale(1);
+	}
+}
+
+@keyframes startup-wordmark-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes startup-flash-burst {
+	0% {
+		opacity: 0;
+	}
+
+	18% {
+		opacity: 0.92;
+	}
+
+	100% {
+		opacity: 0;
 	}
 }
 
@@ -126,11 +428,21 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.startup-screen {
+	.startup-screen,
+	.startup-backdrop,
+	.startup-stage {
 		transition: none;
 	}
 
+	[data-startup="snap"] .startup-viewfinder,
+	[data-startup="snap"] .startup-camera,
+	[data-startup="snap"] .startup-shutter-btn,
+	[data-startup="snap"] .startup-lens-pupil,
+	[data-startup="snap"] .startup-flash-bulb,
+	[data-startup="snap"] .startup-wordmark,
+	[data-startup="snap"] .startup-flash,
 	[data-startup="branded"] .startup-progress {
 		display: none;
+		animation: none;
 	}
 }

@@ -2,10 +2,11 @@ import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { htmlInject } from "./scripts/html-inject.ts";
 import { offlineBuild } from "./scripts/offline-build.ts";
 
 export default defineConfig({
-	plugins: [react(), tailwindcss(), offlineBuild()],
+	plugins: [react(), tailwindcss(), htmlInject(), offlineBuild()],
 	build: {
 		rolldownOptions: {
 			output: {
