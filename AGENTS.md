@@ -15,6 +15,7 @@ Read the relevant doc before scaffolding or implementing any feature:
 | `docs/brand.md`               | Brand identity, naming, voice, microcopy, fan-made legal notice, and icon asset inventory                                             |
 | `docs/design-system.md`       | Dark-first Obsidian/Emerald palette tokens, typography (`Oswald`, `Cinzel`, `Plus Jakarta Sans`, `JetBrains Mono`), canvas presets    |
 | `docs/architecture.md`        | Tech stack, 2-step flow (+ `DEFAULT_ENTRY_STEP` toggle), folder structure, `ThemePack` contract, Canvas 2D & sticker coordinate model |
+| `docs/r2-storage.md`          | Cloudflare R2 bucket setup (`doombooth-assets.nmrisrl.dev`), CORS policy for Canvas 2D, asset sync scripts, and SW caching            |
 | `docs/mvp.md`                 | Wave 1 MVP scope, capture/upload modes, starter frames & SVG stickers, out-of-scope boundaries, and acceptance criteria               |
 | `docs/implementation-plan.md` | Phased implementation checklist for Wave 1 (Launch MVP) and Wave 2 (Pre-Showing Polish)                                               |
 | `docs/roadmap.md`             | Post-MVP roadmap (opening-weekend extras, GIF/Reels export, face landmarks, multi-theme drop engine)                                  |

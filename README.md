@@ -51,18 +51,21 @@ Open [localhost:5173](http://localhost:5173) or the address printed by Vite. No 
 
 ### Development commands
 
-| Command                 | Purpose                                               |
-| ----------------------- | ----------------------------------------------------- |
-| `npm run dev`           | Start the Vite dev server with hot module replacement |
-| `npm run typecheck`     | Run TypeScript project checks (`tsc -b --noEmit`)     |
-| `npm run lint`          | Run Oxlint with `--deny-warnings`                     |
-| `npm run lint:tailwind` | Lint Tailwind CSS v4 classes with `tailwind-lint`     |
-| `npm run lint:all`      | Run both Oxlint and Tailwind Lint                     |
-| `npm run format`        | Format source and docs with Oxfmt                     |
-| `npm run format:check`  | Check formatting with Oxfmt                           |
-| `npm run test`          | Run the Vitest unit test suite                        |
-| `npm run build`         | Type-check and build the static bundle into `dist/`   |
-| `npm run preview`       | Serve the production build locally                    |
+| Command                        | Purpose                                                            |
+| ------------------------------ | ------------------------------------------------------------------ |
+| `npm run dev`                  | Start the Vite dev server with hot module replacement              |
+| `npm run typecheck`            | Run TypeScript project checks (`tsc -b --noEmit`)                  |
+| `npm run lint`                 | Run Oxlint with `--deny-warnings`                                  |
+| `npm run lint:tailwind`        | Lint Tailwind CSS v4 classes with `tailwind-lint`                  |
+| `npm run lint:all`             | Run both Oxlint and Tailwind Lint                                  |
+| `npm run format`               | Format source and docs with Oxfmt                                  |
+| `npm run format:check`         | Check formatting with Oxfmt                                        |
+| `npm run test`                 | Run the Vitest unit test suite                                     |
+| `npm run build`                | Type-check and build the static bundle + `/sw.js` into `dist/`     |
+| `npm run preview`              | Serve the production build locally                                 |
+| `npm run assets:optimize`      | Optimize `frames/`, `stickers/`, and `suits/` WebPs locally        |
+| `npm run assets:sync-r2`       | Parallel-upload WebPs to Cloudflare R2 (`--check`, `--verify-cdn`) |
+| `npm run assets:sync-versions` | Recompute 8-char SHA-256 hashes in `src/lib/asset-versions.ts`     |
 
 ## Tech stack
 
@@ -73,7 +76,7 @@ Open [localhost:5173](http://localhost:5173) or the address printed by Vite. No 
 | State management      | Zustand (with automatic Object URL lifecycle cleanup)                                                                                                                                                     |
 | Rendering and export  | HTML5 Canvas 2D API (`src/lib/renderer.ts`), WebRTC `getUserMedia`, Web Share API                                                                                                                         |
 | Quality and testing   | Oxlint, Oxfmt, `tailwind-lint`, Vitest                                                                                                                                                                    |
-| Hosting               | Vercel static deployment (`vercel.json` SPA rewrites)                                                                                                                                                     |
+| Hosting & asset CDN   | Vercel static deployment (`vercel.json` headers & SPA rewrites), Cloudflare R2 (`doombooth-assets.nmrisrl.dev`, immutable CDN + `?v=<hash>`), and production offline Service Worker (`/sw.js`)            |
 
 ## Documentation
 
@@ -82,6 +85,7 @@ Open [localhost:5173](http://localhost:5173) or the address printed by Vite. No 
 | [Brand foundation](docs/brand.md)                  | Naming, voice, microcopy, icon asset inventory, and fan-made disclaimer           |
 | [Design system](docs/design-system.md)             | Obsidian/Emerald palette tokens, typography scale, and canvas format specs        |
 | [Architecture](docs/architecture.md)               | Stack, 2-step flow, `ThemePack` contract, and normalized sticker coordinate math  |
+| [Cloudflare R2 & Caching](docs/r2-storage.md)      | R2 bucket setup, CORS policy for Canvas 2D export, asset scripts, and SW caching  |
 | [MVP specification](docs/mvp.md)                   | Wave 1 scope, capture/upload flows, asset packs, and acceptance criteria          |
 | [Implementation plan](docs/implementation-plan.md) | Phased build checklist for Wave 1 (Launch MVP) and Wave 2 (Pre-Showing Polish)    |
 | [Post-MVP roadmap](docs/roadmap.md)                | Opening-weekend extras, GIF/Reels export, face landmarks, and multi-theme drops   |

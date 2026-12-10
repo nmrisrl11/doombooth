@@ -1,6 +1,6 @@
 # DOOMBOOTH — Session Handoff
 
-> Context snapshot for starting a fresh conversation focused on **Mobile HTTPS Hardware QA** and **Wave 2 Polish** (Cinema Ticket Stamp, animated 4-Cut GIF/Boomerang export, Web Audio SFX, and PWA offline caching).
+> Context snapshot for starting a fresh conversation focused on **Mobile HTTPS Hardware QA** and **Wave 2 Polish** (Cinema Ticket Stamp, animated 4-Cut GIF/Boomerang export, and Web Audio SFX).
 >
 > **Updated:** 2026-12-10  
 > **Repository:** `https://github.com/nmrisrl11/doombooth` (`main`)  
@@ -10,15 +10,19 @@
 
 ## 1. Completed & Verified (Phases 0–5 + Landing, Capture & Studio Redesigns)
 
-All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cmd run lint:all`, `npm.cmd run format:check`, `npm.cmd run test` — `28/28` tests across 6 test files, `npm.cmd run build`):
+All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cmd run lint:all`, `npm.cmd run format:check`, `npm.cmd run test` — `33/33` tests across 7 test files, `npm.cmd run build`):
 
 - **Core Engine & `ThemePack` (`src/lib/`, `src/store/`, `src/themes/`):**
   - `src/themes/types.ts` + `src/lib/layouts.ts` (`strip-4` `600×1800`, `story-9-16` `1080×1920`, `poster-4-5` `1080×1350`, `grid-2-2` `1080×1080`, `suit-4-5` **Suit Up** `1080×1350` face-in-hole standee, `computeCoverCrop`, normalized `0..1` sticker geometry, and `PhotoTransform` face-fit clamping).
   - `src/store/booth-store.ts` (Zustand store with synchronous initial route hydration via `getInitialBoothStep()`, automatic `URL.revokeObjectURL` cleanup, `suitId` variant selection, `photoTransform` pan/zoom/tilt state for Suit Up mode, and sticker clamping/z-order).
   - `src/lib/routing.ts` + `src/hooks/use-history-routing.ts` (lightweight zero-dependency History API routing syncing Zustand `step` with `/`, `/capture`, `/studio`, and unknown paths → `not-found` while preserving the URL bar, `document.title`, Back/Forward `popstate`, landing hash preservation, and automatic `/studio` → `/capture` guard when photo slots are empty; architectural rationale vs. React Router / `nuqs` documented in `docs/architecture.md`).
   - `src/lib/filters.ts` (10 canvas filters: _Natural_, _Latverian Emerald_, _Brushed Chrome_, _Incursion Glitch_, _IMAX Noir_, _Halftone Ink_, _Quantum Realm_, _Asgard Gold_, _Crimson Hex_, _Silver Age '64_).
-  - `src/themes/doomsday/` (16 full-artwork Canvas 2D frames backed by optimized WebP artwork in `public/images/frames/` with adaptive footer legibility scrims + 46 original stickers across `Relics` (16), `Arcane FX` (12), and `Stamps` (18) — all **28/28** Relic & Arcane FX stickers live as borderless transparent WebPs in `public/images/stickers/` with hybrid `imageSrc` + SVG fallback support + `suit.ts` with **8 cinema-grade `1080×1350` Suit Up standees** ordered as 6 hooded cloaks + 2 open-neck hero suits: **Armored Emerald Cloak**, **Sovereign White Cloak**, **Sanctum Mystic Cloak**, **Coven Crimson Cloak**, **Coven Indigo Cloak**, **Coven Emerald Cloak**, **Vibranium Stealth Armor**, and **Multiverse Flight Suit**, wired to a scrollable `2×4` Multi-Suit Switcher in `SuitUpInspector`).
-  - `src/lib/canvas-utils.ts` (shared `traceRoundedRect` & `loadDecodedImage`) + `src/lib/svg-loader.ts` (cached UTF-8 data-URL SVG loader) + `src/lib/renderer.ts` (deterministic HTML5 `<canvas>` 2D compositor & PNG exporter with cached backdrop loader, `slotRadiusOverride`, `document.fonts.ready`, `AbortSignal`, and `scheduler.yield()` fallback).
+  - `src/themes/doomsday/` (16 full-artwork Canvas 2D frames backed by optimized WebP artwork on Cloudflare R2 with adaptive footer legibility scrims + 46 original stickers across `Relics` (16), `Arcane FX` (12), and `Stamps` (18) — all **28/28** Relic & Arcane FX stickers live as borderless transparent WebPs on R2 with hybrid `imageSrc` + SVG fallback support + `suit.ts` with **8 cinema-grade `1080×1350` Suit Up standees** ordered as 6 hooded cloaks + 2 open-neck hero suits: **Armored Emerald Cloak**, **Sovereign White Cloak**, **Sanctum Mystic Cloak**, **Coven Crimson Cloak**, **Coven Indigo Cloak**, **Coven Emerald Cloak**, **Vibranium Stealth Armor**, and **Multiverse Flight Suit**, wired to a scrollable `2×4` Multi-Suit Switcher in `SuitUpInspector`).
+  - `src/lib/canvas-utils.ts` (shared `traceRoundedRect` & CORS-safe `loadDecodedImage` with `crossOrigin = "anonymous"`) + `src/lib/svg-loader.ts` (cached UTF-8 data-URL SVG loader) + `src/lib/renderer.ts` (deterministic HTML5 `<canvas>` 2D compositor & PNG exporter with cached backdrop loader, `slotRadiusOverride`, `document.fonts.ready`, `AbortSignal`, and `scheduler.yield()` fallback).
+- **Cloudflare R2 Asset Delivery, Code Splitting & Offline PWA Caching (`docs/r2-storage.md`):**
+  - `src/lib/assets.ts` + `src/lib/asset-versions.ts` + `src/vite-env.d.ts`: Routes all 52 R2-managed WebPs (`frames/`, `stickers/`, `suits/`) to `VITE_R2_ASSETS_URL` (`https://doombooth-assets.nmrisrl.dev`) with `?v=<sha256-8>` cache busting and automatic local `/images/*` fallback when unset; keeps `hero-backdrop.webp` and `sample-portrait.webp` same-origin local for fast LCP.
+  - `scripts/optimize-assets.py` + `scripts/sync-r2.py` (`assets:optimize`, `assets:sync-r2`, `assets:sync-versions`): Optimized 51/52 WebPs (`4,228 KB → 3,615 KB`), synced all 52 to `doombooth-assets` with `Cache-Control: public, max-age=31536000, immutable`, verified byte-for-byte via `--verify-cdn`, and untracked migrated tiers from Git (`.gitignore`) while stripping them from `dist/` when `VITE_R2_ASSETS_URL` is configured.
+  - `vite.config.ts` + `scripts/offline-build.ts` + `scripts/offline-worker.js` + `src/lib/offline-app.ts`: Vendor `codeSplitting` (`react`, `radix`, `icons`, `state`), automatic `<link rel="preconnect">` to R2, and production `/sw.js` precaching the app shell, chunks, bundled `@fontsource-variable` `.woff2` fonts, local landing images, and icons plus Cache-First CORS runtime caching for immutable R2 assets.
 - **Capture, Upload & Export Hooks (`src/hooks/`, `src/lib/`):**
   - `src/hooks/use-camera.ts` (`getUserMedia`, facingMode, mirror parity on capture, request-ID race protection, strict track cleanup).
   - `src/hooks/use-capture-sequence.ts` (countdown timer, cancellation, Escape key, shutter flash, Manual/Auto multi-slot sequencing).
@@ -75,10 +79,9 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
    - **Cinema Ticket Stamp overlay** (`IMAX · DEC 16 · ROW / SEAT`).
    - **Animated 4-Cut GIF / Boomerang export** (`gifenc`).
    - **Muteable Web Audio API SFX** (countdown ticks & camera shutter sound).
-   - **PWA offline support** (service worker & offline caching for weak cinema lobby signal).
 
 ---
 
 ## 4. Suggested First Prompt for the New Conversation
 
-> `/load-project-context` and read `docs/handoff.md`. Wave 1 is live on `doombooth.vercel.app` with full SEO/JSON-LD/GSC, WCAG/A11Y polish, startup intro, and all 8 Suit Up standees — let's start on Wave 2 (**Cinema Ticket Stamp**, **Animated 4-Cut GIF export**, **Web Audio SFX**, or **PWA offline caching**).
+> `/load-project-context` and read `docs/handoff.md`. Wave 1 + Cloudflare R2 CDN delivery (`doombooth-assets.nmrisrl.dev`) + offline Service Worker caching are live — let's start on the remaining Wave 2 polish (**Cinema Ticket Stamp**, **Animated 4-Cut GIF export**, or **Web Audio SFX**).

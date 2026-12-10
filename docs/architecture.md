@@ -70,7 +70,13 @@ doombooth/
 │   ├── roadmap.md
 │   ├── references.md
 │   ├── architecture.md
-│   └── implementation-plan.md
+│   ├── implementation-plan.md
+│   └── r2-storage.md           # Cloudflare R2 asset migration, CORS & caching guide
+├── scripts/
+│   ├── offline-build.ts        # Vite plugin generating dist/sw.js + R2 preconnect hint
+│   ├── offline-worker.js       # Service Worker (app shell precache + R2 CORS runtime cache)
+│   ├── optimize-assets.py      # Pillow/NumPy WebP optimizer (alpha noise cleanup, method=6)
+│   └── sync-r2.py              # boto3 parallel R2 sync, SHA-256 versioning & CDN verification
 ├── public/
 │   ├── favicon.svg
 │   ├── og-image.jpg            # Optimized 1200×630 OpenGraph / Twitter social share card
@@ -93,6 +99,9 @@ doombooth/
 │   │   ├── use-history-routing.ts  # Two-way Zustand step <-> History API (/ /capture /studio) sync
 │   │   └── use-share.ts            # PNG download + mobile navigator.share fallback
 │   ├── lib/
+│   │   ├── assets.ts           # R2 URL resolver (?v=<hash>) with local /images/* fallback
+│   │   ├── asset-versions.ts   # Generated 8-char SHA-256 content hashes for R2 assets
+│   │   ├── offline-app.ts      # Production Service Worker (/sw.js) registration
 │   │   ├── utils.ts            # cn(), createUniqueId(), and reduced-motion-aware scroll helpers
 │   │   ├── canvas-utils.ts     # Shared traceRoundedRect() and loadDecodedImage() Canvas 2D helpers
 │   │   ├── image-upload.ts     # Client-side File -> CapturedPhoto decoder with Object URL cleanup
