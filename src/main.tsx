@@ -2,6 +2,7 @@ import "@fontsource-variable/cinzel";
 import "@fontsource-variable/jetbrains-mono";
 import "@fontsource-variable/oswald";
 import "@fontsource-variable/plus-jakarta-sans";
+import { Analytics } from "@vercel/analytics/react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "@/App";
@@ -19,5 +20,6 @@ if (!rootElement) {
 createRoot(rootElement).render(
 	<StrictMode>
 		<App />
+		<Analytics />
 	</StrictMode>,
 );
