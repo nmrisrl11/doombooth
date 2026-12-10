@@ -237,17 +237,17 @@ export const FormatsSection = memo(function FormatsSection({
 					</span>
 				</div>
 
-				<div className="booth-formats-grid flex flex-col gap-5">
+				<div className="flex flex-col gap-5">
 					<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
 						{STANDARD_FORMATS.map((preset) => (
 							<button
 								key={preset.id}
 								type="button"
 								onClick={() => onSelectFormat(preset.id)}
-								className="booth-format-card group text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98]"
+								className="group text-left transition-transform duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98]"
 							>
 								{/* Concentric radius: outer rounded-2xl (16px) with p-2 (8px) -> inner rounded-xl (12px) */}
-								<Card className="flex h-full flex-col gap-0 rounded-2xl border border-white/16 bg-[#1a221f] p-2 shadow-[0_14px_34px_rgba(0,0,0,0.55),4px_4px_0_rgba(0,0,0,0.45)] ring-0 transition-[border-color,box-shadow] duration-200 group-hover:border-white/28 group-hover:shadow-[0_20px_44px_rgba(0,0,0,0.75)]">
+								<Card className="flex h-full flex-col gap-0 rounded-2xl border border-white/16 bg-[#1a221f] p-2 ring-0 transition-colors duration-200 group-hover:border-white/28">
 									{/* Flush concentric visual mockup stage */}
 									<div className="relative flex h-64 items-center justify-center overflow-hidden rounded-xl border border-white/8 bg-background/90 p-4">
 										<div
@@ -290,9 +290,9 @@ export const FormatsSection = memo(function FormatsSection({
 						<button
 							type="button"
 							onClick={() => onSelectFormat(SUIT_UP_FORMAT.id)}
-							className="booth-format-card group w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98]"
+							className="group w-full text-left transition-transform duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98]"
 						>
-							<Card className="flex flex-col gap-0 rounded-2xl border border-white/16 bg-[#1a221f] p-2 shadow-[0_14px_34px_rgba(0,0,0,0.55),4px_4px_0_rgba(0,0,0,0.45)] ring-0 transition-[border-color,box-shadow] duration-200 group-hover:border-white/28 group-hover:shadow-[0_20px_44px_rgba(0,0,0,0.75)] sm:flex-row sm:items-stretch">
+							<Card className="flex flex-col gap-0 rounded-2xl border border-white/16 bg-[#1a221f] p-2 ring-0 transition-colors duration-200 group-hover:border-white/28 sm:flex-row sm:items-stretch">
 								<div className="relative flex h-56 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/8 bg-background/90 p-4 sm:h-auto sm:w-64 lg:w-72">
 									<div
 										aria-hidden="true"
