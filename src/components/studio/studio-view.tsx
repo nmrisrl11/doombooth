@@ -36,6 +36,7 @@ export function StudioView() {
 	const showStamp = useBoothStore((state) => state.showStamp);
 	const ticketStamp = useBoothStore((state) => state.ticketStamp);
 	const suitId = useBoothStore((state) => state.suitId);
+	const suitBadge = useBoothStore((state) => state.suitBadge);
 	const photoTransform = useBoothStore((state) => state.photoTransform);
 	const stickers = useBoothStore((state) => state.stickers);
 	const selectedStickerId = useBoothStore((state) => state.selectedStickerId);
@@ -48,6 +49,7 @@ export function StudioView() {
 	const setShowStamp = useBoothStore((state) => state.setShowStamp);
 	const setTicketStamp = useBoothStore((state) => state.setTicketStamp);
 	const setSuitId = useBoothStore((state) => state.setSuitId);
+	const setSuitBadge = useBoothStore((state) => state.setSuitBadge);
 	const setPhotoTransform = useBoothStore((state) => state.setPhotoTransform);
 	const resetPhotoTransform = useBoothStore((state) => state.resetPhotoTransform);
 	const addSticker = useBoothStore((state) => state.addSticker);
@@ -107,6 +109,7 @@ export function StudioView() {
 			showStamp,
 			ticketStamp,
 			suitId: isSuitMode ? suitId : undefined,
+			suitBadge: isSuitMode ? suitBadge : undefined,
 			photoTransform: isSuitMode ? photoTransform : undefined,
 			includeStickers: false,
 			targetCanvas: canvas,
@@ -140,6 +143,7 @@ export function StudioView() {
 		showStamp,
 		ticketStamp,
 		suitId,
+		suitBadge,
 		photoTransform,
 		renderAttempt,
 	]);
@@ -168,6 +172,7 @@ export function StudioView() {
 			showStamp,
 			ticketStamp,
 			suitId: isSuitMode ? suitId : undefined,
+			suitBadge: isSuitMode ? suitBadge : undefined,
 			photoTransform: isSuitMode ? photoTransform : undefined,
 			stickers,
 		}),
@@ -182,6 +187,7 @@ export function StudioView() {
 			showStamp,
 			ticketStamp,
 			suitId,
+			suitBadge,
 			photoTransform,
 			stickers,
 		],
@@ -408,7 +414,9 @@ export function StudioView() {
 						<SuitUpInspector
 							suitTemplate={activeSuitTemplate}
 							suitTemplates={DOOMSDAY_THEME.suitTemplates}
+							suitBadge={suitBadge}
 							onSelectSuit={setSuitId}
+							onSelectSuitBadge={setSuitBadge}
 							photoTransform={photoTransform}
 							onUpdateTransform={setPhotoTransform}
 							onResetTransform={resetPhotoTransform}

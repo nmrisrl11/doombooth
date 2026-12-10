@@ -12,6 +12,7 @@ import type {
 	PlacedSticker,
 	Rect,
 	StickerDefinition,
+	SuitBadgeMode,
 	SuitTemplateDefinition,
 	ThemePack,
 } from "@/themes/types";
@@ -29,6 +30,8 @@ export interface RenderBoothOptions {
 	readonly ticketStamp?: CinemaTicketStamp;
 	/** Optional Suit Up template id (defaults to `theme.suitTemplate`). */
 	readonly suitId?: string;
+	/** Optional centered theatrical badge above the Suit Up watermark (`title` | `emblem` | `none`). */
+	readonly suitBadge?: SuitBadgeMode;
 	/** Optional face/photo fit transform applied inside slots (used by Suit Up mode). */
 	readonly photoTransform?: PhotoTransform;
 	readonly stickers?: readonly PlacedSticker[];
@@ -194,6 +197,7 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 		showStamp,
 		ticketStamp,
 		suitId,
+		suitBadge = "title",
 		photoTransform,
 		stickers = [],
 		includeStickers = true,
@@ -222,6 +226,11 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 	});
 
 	const stickerMap = buildStickerMap(theme.stickers);
+	const suitBadgeStickerId =
+		isSuitMode && suitBadge !== "none" ? theme.suitBadgeStickerIds?.[suitBadge] : undefined;
+	const suitBadgeDef = suitBadgeStickerId ? stickerMap.get(suitBadgeStickerId) : undefined;
+	const suitBadgePromise = suitBadgeDef ? loadStickerAsset(suitBadgeDef) : Promise.resolve(null);
+
 	const stickerImagePromises =
 		includeStickers && !isSuitMode
 			? stickers.map((placed) => {
@@ -231,13 +240,15 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 				})
 			: [];
 
-	const [, loadedBackdrop, loadedSuitOverlay, loadedPhotos, loadedStickers] = await Promise.all([
-		fontsPromise,
-		backdropPromise,
-		suitOverlayPromise,
-		Promise.all(photoPromises),
-		Promise.all(stickerImagePromises),
-	]);
+	const [, loadedBackdrop, loadedSuitOverlay, loadedSuitBadge, loadedPhotos, loadedStickers] =
+		await Promise.all([
+			fontsPromise,
+			backdropPromise,
+			suitOverlayPromise,
+			suitBadgePromise,
+			Promise.all(photoPromises),
+			Promise.all(stickerImagePromises),
+		]);
 
 	if (signal?.aborted) {
 		throw new DOMException("Canvas render aborted", "AbortError");
@@ -367,8 +378,22 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 		ctx.restore();
 	}
 
-	// 3. Frame overlay (standard formats) OR subtle bottom watermark only (Suit Up mode)
+	// 3. Frame overlay (standard formats) OR Suit Up badge + subtle bottom watermark
 	if (isSuitMode) {
+		if (loadedSuitBadge && suitBadgeDef) {
+			const targetWidth =
+				suitBadge === "emblem" ? Math.round(layout.width * 0.16) : Math.round(layout.width * 0.56);
+			const targetHeight = Math.round(targetWidth / suitBadgeDef.aspectRatio);
+			const badgeX = Math.round((layout.width - targetWidth) / 2);
+			const badgeY = layout.footerRect.y + layout.footerRect.height - targetHeight - 16;
+
+			ctx.save();
+			ctx.shadowColor = "rgba(0, 0, 0, 0.82)";
+			ctx.shadowBlur = 18;
+			ctx.shadowOffsetY = 6;
+			ctx.drawImage(loadedSuitBadge, badgeX, badgeY, targetWidth, targetHeight);
+			ctx.restore();
+		}
 		drawBottomWatermark(ctx, layout, theme.watermark);
 	} else {
 		frame.drawOverlay(frameContext);

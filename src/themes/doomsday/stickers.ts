@@ -2,15 +2,54 @@ import { resolveAssetUrl } from "@/lib/assets";
 import type { StickerDefinition } from "@/themes/types";
 
 /**
- * 46 original, fan-made, lightweight vector SVG stickers across 3 categories:
- * - `masks` (UI label: Relics) — 16 iconic hero/villain signature items
+ * 54 original, fan-made stickers across 3 categories:
+ * - `masks` (UI label: Relics) — 19 iconic hero/villain signature items & wearable props
  * - `arcane` (UI label: Arcane FX) — 12 comic & cosmic energy effects
- * - `stamps` (UI label: Stamps) — 18 comic callouts, iconic character lines & hashtags
+ * - `stamps` (UI label: Stamps) — 23 theatrical badges, comic callouts & hashtags
  */
 export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 	/* ======================================================================== */
-	/* RELICS (16)                                                              */
+	/* RELICS (19)                                                              */
 	/* ======================================================================== */
+	{
+		id: "doomsday-emblem",
+		name: "Doomsday Emblem",
+		category: "masks",
+		aspectRatio: 1,
+		defaultScale: 0.28,
+		imageSrc: resolveAssetUrl("/images/stickers/doomsday-emblem.webp"),
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="52" fill="#0b100e" stroke="#cbd5e1" stroke-width="6"/>
+  <circle cx="60" cy="60" r="44" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+  <path d="M60 18L88 94H74L67 74H53L46 94H32L60 18ZM57 62H63L60 46Z" fill="#cbd5e1" stroke="#070a09" stroke-width="2"/>
+</svg>`,
+	},
+	{
+		id: "tactical-visor",
+		name: "Tactical Visor",
+		category: "masks",
+		aspectRatio: 3.88,
+		defaultScale: 0.42,
+		imageSrc: resolveAssetUrl("/images/stickers/tactical-visor.webp"),
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 62">
+  <path d="M8 14L46 8H106L120 20L134 8H194L232 14L224 44L192 54H138L120 34L102 54H48L16 44Z" fill="#1e293b" stroke="#cbd5e1" stroke-width="3"/>
+  <path d="M22 18H104L96 46H46L26 38Z" fill="#16a34a"/>
+  <path d="M136 18H218L214 38L194 46H144Z" fill="#16a34a"/>
+</svg>`,
+	},
+	{
+		id: "cinema-3d-glasses",
+		name: "3D Cinema Glasses",
+		category: "masks",
+		aspectRatio: 3.03,
+		defaultScale: 0.42,
+		imageSrc: resolveAssetUrl("/images/stickers/cinema-3d-glasses.webp"),
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 70">
+  <rect x="10" y="12" width="84" height="46" rx="12" fill="#cbd5e1" fill-opacity="0.35" stroke="#0b100e" stroke-width="8"/>
+  <rect x="118" y="12" width="84" height="46" rx="12" fill="#cbd5e1" fill-opacity="0.35" stroke="#0b100e" stroke-width="8"/>
+  <path d="M94 26H118" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
+</svg>`,
+	},
 	{
 		id: "star-shield",
 		name: "Star Shield",
@@ -655,8 +694,71 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 	},
 
 	/* ======================================================================== */
-	/* COMIC & MOVIE STAMPS (18)                                                */
+	/* COMIC & MOVIE STAMPS (23)                                                */
 	/* ======================================================================== */
+	{
+		id: "doomsday-title-badge",
+		name: "DOOMSDAY Title",
+		category: "stamps",
+		aspectRatio: 6.56,
+		defaultScale: 0.62,
+		imageSrc: resolveAssetUrl("/images/stickers/doomsday-title-badge.webp"),
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 50">
+  <text x="164" y="38" text-anchor="middle" fill="#cbd5e1" stroke="#070a09" stroke-width="3" paint-order="stroke" font-family="Impact, Oswald, sans-serif" font-weight="900" font-size="38" letter-spacing="4">DOOMSDAY</text>
+</svg>`,
+	},
+	{
+		id: "opening-night",
+		name: "Opening Night '26",
+		category: "stamps",
+		aspectRatio: 0.98,
+		defaultScale: 0.3,
+		imageSrc: resolveAssetUrl("/images/stickers/opening-night.webp"),
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="52" fill="#0b100e" stroke="#cbd5e1" stroke-width="5"/>
+  <circle cx="60" cy="60" r="45" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+  <text x="60" y="56" text-anchor="middle" fill="#f8fafc" font-family="Impact, Oswald, sans-serif" font-size="16" font-weight="800">OPENING NIGHT</text>
+  <text x="60" y="76" text-anchor="middle" fill="#4ade80" font-family="monospace" font-size="12" font-weight="700">DEC 2026</text>
+</svg>`,
+	},
+	{
+		id: "no-spoilers",
+		name: "No Spoilers",
+		category: "stamps",
+		aspectRatio: 3.39,
+		defaultScale: 0.48,
+		imageSrc: resolveAssetUrl("/images/stickers/no-spoilers.webp"),
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238 70">
+  <rect x="4" y="4" width="230" height="62" rx="8" fill="#070a09" stroke="#22c55e" stroke-width="4"/>
+  <text x="119" y="46" text-anchor="middle" fill="#cbd5e1" font-family="Impact, Oswald, sans-serif" font-size="32" font-weight="900" letter-spacing="2">NO SPOILERS</text>
+</svg>`,
+	},
+	{
+		id: "survived-incursion",
+		name: "Survived Incursion",
+		category: "stamps",
+		aspectRatio: 2.26,
+		defaultScale: 0.48,
+		imageSrc: resolveAssetUrl("/images/stickers/survived-incursion.webp"),
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 100">
+  <rect x="4" y="4" width="218" height="92" rx="8" fill="#070a09" stroke="#22c55e" stroke-width="4"/>
+  <text x="113" y="44" text-anchor="middle" fill="#e2e8f0" font-family="Impact, Oswald, sans-serif" font-size="24" font-weight="900">SURVIVED THE</text>
+  <text x="113" y="78" text-anchor="middle" fill="#cbd5e1" font-family="Impact, Oswald, sans-serif" font-size="30" font-weight="900">INCURSION</text>
+</svg>`,
+	},
+	{
+		id: "earth-616-variant",
+		name: "Earth-616 Variant",
+		category: "stamps",
+		aspectRatio: 2.99,
+		defaultScale: 0.46,
+		imageSrc: resolveAssetUrl("/images/stickers/earth-616-variant.webp"),
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80">
+  <rect x="4" y="4" width="232" height="72" rx="10" fill="#0b100e" stroke="#22c55e" stroke-width="3.5"/>
+  <text x="120" y="38" text-anchor="middle" fill="#f8fafc" font-family="Impact, Oswald, sans-serif" font-size="24" font-weight="800" letter-spacing="2">EARTH-616</text>
+  <text x="120" y="60" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="13" font-weight="700" letter-spacing="4">VARIANT</text>
+</svg>`,
+	},
 	{
 		id: "comic-doom",
 		name: "DOOM!",

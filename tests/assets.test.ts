@@ -43,9 +43,9 @@ describe("R2 asset URL resolution", () => {
 		);
 	});
 
-	it("has a valid 8-char SHA-256 version hash for all 52 R2-managed assets", () => {
+	it("has a valid 8-char SHA-256 version hash for all 60 R2-managed assets", () => {
 		const entries = Object.entries(ASSET_VERSIONS);
-		expect(entries.length).toBe(52);
+		expect(entries.length).toBe(60);
 		for (const [key, hash] of entries) {
 			expect(key).toMatch(/^(frames|stickers|suits)\/[a-z0-9-]+\.webp$/);
 			expect(hash).toMatch(/^[a-f0-9]{8}$/);

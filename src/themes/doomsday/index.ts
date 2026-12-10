@@ -52,4 +52,8 @@ export const DOOMSDAY_THEME: ThemePack = {
 	stamps: DOOMSDAY_STAMPS,
 	suitTemplate: DOOMSDAY_SUIT_TEMPLATE,
 	suitTemplates: DOOMSDAY_SUIT_TEMPLATES,
+	suitBadgeStickerIds: {
+		title: "doomsday-title-badge",
+		emblem: "doomsday-emblem",
+	},
 };

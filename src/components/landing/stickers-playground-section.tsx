@@ -73,11 +73,11 @@ const PLAYGROUND_SEEDS: readonly PlaygroundSeed[] = [
 		sizeClass: "w-18 sm:w-24 lg:w-26",
 	},
 	{
-		stickerId: "comic-doom",
+		stickerId: "no-spoilers",
 		x: 0.27,
 		y: 0.15,
 		rotation: -6,
-		sizeClass: "w-18 sm:w-26 lg:w-30",
+		sizeClass: "w-24 sm:w-32 lg:w-36",
 	},
 	// Right flank
 	{
@@ -95,11 +95,11 @@ const PLAYGROUND_SEEDS: readonly PlaygroundSeed[] = [
 		sizeClass: "w-13 sm:w-18 lg:w-20",
 	},
 	{
-		stickerId: "kinetic-ace",
+		stickerId: "doomsday-emblem",
 		x: 0.86,
 		y: 0.8,
-		rotation: -9,
-		sizeClass: "w-14 sm:w-20 lg:w-22",
+		rotation: -6,
+		sizeClass: "w-16 sm:w-22 lg:w-24",
 	},
 	{
 		stickerId: "ten-rings-relic",

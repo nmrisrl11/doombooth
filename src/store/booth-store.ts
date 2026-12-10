@@ -12,6 +12,7 @@ import type {
 	PhotoTransform,
 	PlacedSticker,
 	StickerDefinition,
+	SuitBadgeMode,
 	ThemePack,
 } from "@/themes/types";
 
@@ -83,6 +84,7 @@ export interface BoothState {
 	readonly showStamp: boolean;
 	readonly ticketStamp: CinemaTicketStamp;
 	readonly suitId: string;
+	readonly suitBadge: SuitBadgeMode;
 	readonly photoTransform: PhotoTransform;
 	readonly stickers: readonly PlacedSticker[];
 	readonly selectedStickerId: string | null;
@@ -99,6 +101,7 @@ export interface BoothState {
 	setShowStamp: (show: boolean) => void;
 	setTicketStamp: (patch: Partial<CinemaTicketStamp>) => void;
 	setSuitId: (suitId: string) => void;
+	setSuitBadge: (badge: SuitBadgeMode) => void;
 	setPhotoTransform: (patch: Partial<PhotoTransform>) => void;
 	resetPhotoTransform: () => void;
 	addSticker: (sticker: Pick<StickerDefinition, "id" | "defaultScale">) => string | null;
@@ -125,6 +128,7 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 		showStamp: true,
 		ticketStamp: DEFAULT_TICKET_STAMP,
 		suitId: defaultSuitId,
+		suitBadge: "title",
 		photoTransform: DEFAULT_PHOTO_TRANSFORM,
 		stickers: [],
 		selectedStickerId: null,
@@ -238,6 +242,8 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 			})),
 
 		setSuitId: (suitId) => set({ suitId }),
+
+		setSuitBadge: (suitBadge) => set({ suitBadge }),
 
 		setPhotoTransform: (patch) =>
 			set((state) => ({
@@ -384,6 +390,7 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 				showStamp: true,
 				ticketStamp: DEFAULT_TICKET_STAMP,
 				suitId: defaultSuitId,
+				suitBadge: "title",
 				photoTransform: DEFAULT_PHOTO_TRANSFORM,
 				stickers: [],
 				selectedStickerId: null,

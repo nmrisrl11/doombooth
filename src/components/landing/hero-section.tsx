@@ -127,10 +127,7 @@ export const HeroSection = memo(function HeroSection({
 						className="inline-flex flex-col items-center gap-1 rounded-full px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 					>
 						<span>Formats</span>
-						<ChevronDownIcon
-							aria-hidden="true"
-							className="booth-scroll-bob size-3.5 text-primary"
-						/>
+						<ChevronDownIcon aria-hidden="true" className="size-3.5 text-primary" />
 					</a>
 				</div>
 			</div>

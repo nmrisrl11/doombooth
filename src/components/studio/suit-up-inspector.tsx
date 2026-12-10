@@ -9,7 +9,13 @@ import { Slider } from "@/components/ui/slider";
 import { svgToDataUrl } from "@/lib/svg-loader";
 import { cn } from "@/lib/utils";
 import { PHOTO_TRANSFORM_BOUNDS } from "@/store/booth-store";
-import type { PhotoTransform, SuitTemplateDefinition } from "@/themes/types";
+import type { PhotoTransform, SuitBadgeMode, SuitTemplateDefinition } from "@/themes/types";
+
+const SUIT_BADGE_OPTIONS: readonly { readonly id: SuitBadgeMode; readonly label: string }[] = [
+	{ id: "title", label: "Title" },
+	{ id: "emblem", label: "Emblem" },
+	{ id: "none", label: "Off" },
+];
 
 interface TransformControlRowProps {
 	readonly id: string;
@@ -93,7 +99,9 @@ const TransformControlRow = memo(function TransformControlRow({
 interface SuitUpInspectorProps {
 	readonly suitTemplate?: SuitTemplateDefinition;
 	readonly suitTemplates?: readonly SuitTemplateDefinition[];
+	readonly suitBadge: SuitBadgeMode;
 	readonly onSelectSuit?: (suitId: string) => void;
+	readonly onSelectSuitBadge: (badge: SuitBadgeMode) => void;
 	readonly photoTransform: PhotoTransform;
 	readonly onUpdateTransform: (patch: Partial<PhotoTransform>) => void;
 	readonly onResetTransform: () => void;
@@ -103,7 +111,9 @@ interface SuitUpInspectorProps {
 export const SuitUpInspector = memo(function SuitUpInspector({
 	suitTemplate,
 	suitTemplates,
+	suitBadge,
 	onSelectSuit,
+	onSelectSuitBadge,
 	photoTransform,
 	onUpdateTransform,
 	onResetTransform,
@@ -296,9 +306,34 @@ export const SuitUpInspector = memo(function SuitUpInspector({
 					Reset Face Fit
 				</Button>
 
-				<div className="mt-auto rounded-lg border border-border/70 bg-background/60 p-3.5 text-xs leading-relaxed text-muted-foreground">
-					Suit Up exports cleanly with only the subtle site watermark — no extra frames, filters,
-					stickers, or stamps.
+				<Separator />
+
+				<div className="flex flex-col gap-2">
+					<div className="flex items-center justify-between gap-2">
+						<span className="text-xs font-medium text-accent-silver">Poster Badge</span>
+						<span className="font-mono text-[11px] text-muted-foreground">Above watermark</span>
+					</div>
+					<div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Suit Up poster badge">
+						{SUIT_BADGE_OPTIONS.map((option) => {
+							const isSelected = suitBadge === option.id;
+							return (
+								<button
+									key={option.id}
+									type="button"
+									aria-pressed={isSelected}
+									onClick={() => onSelectSuitBadge(option.id)}
+									className={cn(
+										"booth-tactile h-8 rounded-lg border px-2 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+										isSelected
+											? "border-white/15 bg-surface-elevated text-accent-glow"
+											: "border-border/75 bg-background/60 text-muted-foreground hover:border-white/15 hover:text-foreground",
+									)}
+								>
+									{option.label}
+								</button>
+							);
+						})}
+					</div>
 				</div>
 			</div>
 

@@ -4,10 +4,10 @@ import { svgToDataUrl } from "@/lib/svg-loader";
 import { DOOMSDAY_THEME } from "@/themes/doomsday";
 
 describe("doomsday theme pack", () => {
-	it("provides 10 filters, 16 frames, and 46 original stickers", () => {
+	it("provides 10 filters, 16 frames, and 54 original stickers", () => {
 		expect(DOOMSDAY_THEME.filters).toHaveLength(10);
 		expect(DOOMSDAY_THEME.frames).toHaveLength(16);
-		expect(DOOMSDAY_THEME.stickers).toHaveLength(46);
+		expect(DOOMSDAY_THEME.stickers).toHaveLength(54);
 
 		const categories = new Set(DOOMSDAY_THEME.stickers.map((s) => s.category));
 		expect(categories).toEqual(new Set(["masks", "arcane", "stamps"]));

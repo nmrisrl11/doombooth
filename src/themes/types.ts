@@ -4,6 +4,8 @@ export type BoothStep = "hero" | "capture" | "studio" | "not-found";
 
 export type StickerCategory = "masks" | "arcane" | "stamps";
 
+export type SuitBadgeMode = "title" | "emblem" | "none";
+
 export type TicketFormat = "IMAX" | "DOLBY" | "3D" | "SCREENX" | "2D";
 
 export interface CinemaTicketStamp {
@@ -199,4 +201,9 @@ export interface ThemePack {
 	readonly stamps: readonly StampPreset[];
 	readonly suitTemplate?: SuitTemplateDefinition;
 	readonly suitTemplates?: readonly SuitTemplateDefinition[];
+	/** Optional sticker IDs rendered as centered theatrical poster badges above the Suit Up watermark. */
+	readonly suitBadgeStickerIds?: Readonly<{
+		readonly title?: string;
+		readonly emblem?: string;
+	}>;
 }
