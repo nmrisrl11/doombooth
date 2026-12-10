@@ -69,14 +69,14 @@ Open [localhost:5173](http://localhost:5173) or the address printed by Vite. No 
 
 ## Tech stack
 
-| Layer                 | Technology                                                                                                                                                                                                                                    |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Application and build | React 19, TypeScript 7, Vite 8                                                                                                                                                                                                                |
-| UI and styling        | Tailwind CSS v4, shadcn/ui (`radix-nova`), Radix UI, custom DOOMBOOTH SVG icons + Lucide utility icons, self-hosted Fontsource variable fonts (`Oswald`, `Cinzel`, `Plus Jakarta Sans`, `JetBrains Mono`)                                     |
-| State management      | Zustand (with automatic Object URL lifecycle cleanup)                                                                                                                                                                                         |
-| Rendering and export  | HTML5 Canvas 2D API (`src/lib/renderer.ts`), WebRTC `getUserMedia`, Web Share API                                                                                                                                                             |
-| Quality and testing   | Oxlint, Oxfmt, `tailwind-lint`, Vitest, Lefthook (`pre-commit` / `pre-push`), and parallel GitHub Actions CI (`.github/workflows/ci.yml`)                                                                                                     |
-| Hosting & asset CDN   | Vercel static deployment (automated via GitHub Actions prebuilt deploy + `vercel.json` headers & SPA rewrites), Cloudflare R2 (`doombooth-assets.nmrisrl.dev`, immutable CDN + `?v=<hash>`), and production offline Service Worker (`/sw.js`) |
+| Layer                 | Technology                                                                                                                                                                                                                                                        |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Application and build | React 19, TypeScript 7, Vite 8                                                                                                                                                                                                                                    |
+| UI and styling        | Tailwind CSS v4, shadcn/ui (`radix-nova`), Radix UI, custom DOOMBOOTH SVG icons + Lucide utility icons, self-hosted Fontsource variable fonts (`Oswald`, `Cinzel`, `Plus Jakarta Sans`, `JetBrains Mono`)                                                         |
+| State management      | Zustand (with automatic Object URL lifecycle cleanup)                                                                                                                                                                                                             |
+| Rendering and export  | HTML5 Canvas 2D API (`src/lib/renderer.ts`), WebRTC `getUserMedia`, Web Share API                                                                                                                                                                                 |
+| Quality and testing   | Oxlint, Oxfmt, `tailwind-lint`, Vitest, Lefthook (`pre-commit` / `pre-push`), and parallel GitHub Actions CI (`.github/workflows/ci.yml`)                                                                                                                         |
+| Hosting & asset CDN   | Vercel static deployment (automated via GitHub Actions prebuilt deploy, `vercel.json` headers & SPA rewrites, `@vercel/analytics`), Cloudflare R2 (`doombooth-assets.nmrisrl.dev`, immutable CDN + `?v=<hash>`), and production offline Service Worker (`/sw.js`) |
 
 ## Documentation
 
@@ -97,4 +97,4 @@ Open [localhost:5173](http://localhost:5173) or the address printed by Vite. No 
 
 DOOMBOOTH is created and maintained by [Nomer Israel (`nmrisrl11`)](https://github.com/nmrisrl11).
 
-Source code is licensed under the MIT License (`package.json`). Third-party packages and fonts are governed by their respective upstream licenses.
+Source code is licensed under the [MIT License](LICENSE). Third-party packages and fonts are governed by their respective upstream licenses.

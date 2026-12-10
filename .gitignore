@@ -28,6 +28,9 @@ Thumbs.db
 .env*
 !.env.example
 
+# Local-only personal notes & strategy docs (never committed to public repo)
+/docs/*.local.md
+
 # Python bytecode from asset scripts
 __pycache__/
 *.py[cod]
