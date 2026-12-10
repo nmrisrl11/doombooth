@@ -81,6 +81,8 @@ export function StudioView() {
 		enabled: isSuitMode,
 		offsetX: photoTransform.offsetX,
 		offsetY: photoTransform.offsetY,
+		scale: photoTransform.scale,
+		rotation: photoTransform.rotation,
 		onUpdate: setPhotoTransform,
 	});
 
@@ -293,8 +295,8 @@ export function StudioView() {
 				{/* Left: Clean Darkroom Proof Stage Card */}
 				<Card className="flex h-full flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card/85 p-2 shadow-2xl ring-0 lg:col-span-7">
 					{/* Stage Header: Recessed Session Actions left, Live Format Spec right */}
-					<div className="flex flex-wrap items-center justify-between gap-2 px-0.5 pb-2">
-						<div className="inline-flex h-10 items-center gap-1 rounded-xl border border-border/75 bg-background/80 p-1">
+					<div className="flex items-center justify-between gap-2 px-0.5 pb-2">
+						<div className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl border border-border/75 bg-background/80 p-1">
 							<Tooltip>
 								<TooltipTrigger asChild>
 									<button
@@ -330,12 +332,14 @@ export function StudioView() {
 							</Tooltip>
 						</div>
 
-						<div className="inline-flex items-center gap-2 pr-1.5 font-mono text-xs">
-							<span className="text-foreground uppercase">{layout.name}</span>
-							<span aria-hidden="true" className="text-border">
+						<div className="flex min-w-0 flex-col items-end pr-1 text-right font-mono leading-tight sm:flex-row sm:items-center sm:gap-2 sm:pr-1.5 sm:text-xs">
+							<span className="truncate text-[11px] text-foreground uppercase sm:text-xs">
+								{layout.name}
+							</span>
+							<span aria-hidden="true" className="hidden text-border sm:inline">
 								/
 							</span>
-							<span className="text-muted-foreground">
+							<span className="text-[10px] text-muted-foreground sm:text-xs">
 								{layout.width}×{layout.height} px
 							</span>
 						</div>
@@ -395,7 +399,7 @@ export function StudioView() {
 					<div className="flex h-10 items-center justify-between gap-2 px-1.5 pt-2 text-xs text-muted-foreground">
 						<span className="truncate">
 							{isSuitMode
-								? "Drag face directly on the proof to align inside the hood"
+								? "Drag to align · Pinch to zoom & tilt"
 								: stickers.length > 0 || ticketStamp.enabled
 									? "Drag stickers or ticket to move · Corner handle to scale & rotate"
 									: "Exact print proof — exports at full resolution"}
