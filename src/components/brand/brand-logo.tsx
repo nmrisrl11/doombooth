@@ -35,9 +35,10 @@ export function BrandLogo({
 	return (
 		<div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
 			<img
-				src="/favicon.svg"
+				src="/icons/icon-192.png"
 				alt={showWordmark ? "" : APP_CONFIG.name}
 				aria-hidden={showWordmark}
+				decoding="async"
 				width={iconPixelSizes[size]}
 				height={iconPixelSizes[size]}
 				className={cn("shrink-0", iconSizes[size])}

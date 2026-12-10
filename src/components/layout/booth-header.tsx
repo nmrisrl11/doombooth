@@ -287,12 +287,8 @@ export const BoothHeader = memo(function BoothHeader({
 	// Capture & Studio steps: sleek, compact sticky header with 01 Capture / 02 Studio stepper
 	if (!isLandingNavbar) {
 		return (
-			<header className="sticky top-0 z-30 border-b border-border/70 bg-background/85 backdrop-blur-md">
-				<div
-					aria-hidden="true"
-					className="h-px w-full bg-linear-to-r from-transparent via-primary/65 to-transparent"
-				/>
-				<div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+			<header className="booth-safe-top sticky top-0 z-30 border-b border-border/70 bg-background/85 backdrop-blur-md">
+				<div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:h-18 sm:px-6">
 					<button
 						type="button"
 						onClick={handleBrandTop}
@@ -327,7 +323,7 @@ export const BoothHeader = memo(function BoothHeader({
 			{/* Docked transparent header overlaying top of full-bleed Hero */}
 			<header
 				className={cn(
-					"booth-capsule-motion absolute inset-x-0 top-0 z-40",
+					"booth-safe-top booth-capsule-motion absolute inset-x-0 top-0 z-40",
 					isFloating ? "pointer-events-none opacity-0" : "opacity-100",
 				)}
 			>
@@ -414,7 +410,7 @@ export const BoothHeader = memo(function BoothHeader({
 			<div
 				aria-hidden={!isFloating}
 				className={cn(
-					"booth-capsule-motion fixed inset-x-0 top-3.5 z-50 flex flex-col items-center px-3 sm:top-5",
+					"booth-safe-float-top booth-capsule-motion fixed inset-x-0 z-50 flex flex-col items-center px-3",
 					isFloating
 						? "pointer-events-auto translate-y-0 opacity-100"
 						: "pointer-events-none -translate-y-4 opacity-0",

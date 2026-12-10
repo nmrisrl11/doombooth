@@ -9,7 +9,6 @@ interface ShowcaseLook {
 	readonly backdropSrc: string;
 	readonly backdropPosition: string;
 	readonly topTagline: string;
-	readonly footerKicker?: string;
 	readonly stamp: string;
 	readonly titleFontClass: string;
 	readonly accentBarClass: string;
@@ -141,7 +140,6 @@ const SHOWCASE_LOOKS: readonly ShowcaseLook[] = [
 		backdropSrc: resolveAssetUrl("/images/frames/imax-backdrop.webp"),
 		backdropPosition: "object-bottom",
 		topTagline: "FILMED FOR IMAX · MULTIVERSE EVENT",
-		footerKicker: "STEP INTO THE INCURSION",
 		stamp: "ONLY IN THEATERS · DEC 2026",
 		titleFontClass: "font-regal",
 		accentBarClass: "bg-accent-glow",
@@ -316,7 +314,7 @@ export const SampleStripPreview = memo(function SampleStripPreview() {
 								className={cn(
 									"relative aspect-square overflow-hidden border bg-surface",
 									activeLook.isComic
-										? "rounded-none border-2 border-[#090b0a] shadow-[3px_3px_0_#090b0a]"
+										? "rounded-none border-[#090b0a] shadow-[3px_3px_0_#090b0a] ring-1 ring-[#090b0a]"
 										: cn("rounded-md", activeLook.slotBorderClass),
 								)}
 							>
@@ -340,36 +338,29 @@ export const SampleStripPreview = memo(function SampleStripPreview() {
 						))}
 					</div>
 
-					{/* Frame Bottom Plate (matches real Canvas 2D footer styling) */}
+					{/* Frame Bottom Plate (uniform vertical geometry across all looks for 0px CLS) */}
 					<div
 						aria-hidden="true"
 						className={cn(
-							"relative z-10 mt-2.5 text-center",
+							"relative z-10 mt-2.5 border px-2 py-2 text-center",
 							activeLook.isComic
-								? "border-2 border-[#090b0a] bg-[#0f1412] px-2 py-2 shadow-[3px_3px_0_#090b0a]"
-								: "pt-1",
+								? "rounded-none border-[#090b0a] bg-[#0f1412] shadow-[3px_3px_0_#090b0a] ring-1 ring-[#090b0a]"
+								: "rounded-md border-transparent",
 						)}
 					>
-						{activeLook.footerKicker ? (
-							<p className="mb-0.5 font-mono text-[8px] font-semibold tracking-[0.18em] text-slate-200/90 uppercase drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
-								{activeLook.footerKicker}
-							</p>
-						) : null}
 						<p
 							className={cn(
-								"text-sm font-bold tracking-[0.18em] text-foreground uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] sm:text-base",
+								"text-sm leading-5 font-bold tracking-[0.18em] text-foreground uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] sm:text-base sm:leading-6",
 								activeLook.titleFontClass,
 							)}
 						>
 							DOOMBOOTH
 						</p>
-						{!activeLook.isComic ? (
-							<div className={cn("mx-auto my-1 h-0.5 w-8", activeLook.accentBarClass)} />
-						) : null}
+						<div className={cn("mx-auto my-1 h-0.5 w-8", activeLook.accentBarClass)} />
 						<p
 							className={cn(
-								"inline-block font-mono text-[9px] font-semibold tracking-wider uppercase",
-								activeLook.isComic ? "mt-1" : "drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]",
+								"inline-block py-0.5 font-mono text-[9px] leading-3.5 font-semibold tracking-wider uppercase",
+								activeLook.isComic ? "" : "drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]",
 								activeLook.stampClass,
 							)}
 						>

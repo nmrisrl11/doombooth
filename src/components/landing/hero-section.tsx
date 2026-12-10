@@ -63,7 +63,7 @@ export const HeroSection = memo(function HeroSection({
 				className="booth-halftone pointer-events-none absolute inset-0 opacity-45"
 			/>
 
-			<div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-6xl flex-col justify-between px-4 pt-20 pb-6 sm:px-6 sm:pt-24 sm:pb-8">
+			<div className="booth-safe-hero-top relative z-10 mx-auto flex min-h-dvh w-full max-w-6xl flex-col justify-between px-4 pb-6 sm:px-6 sm:pb-8">
 				<div className="my-auto grid w-full items-center gap-8 py-4 lg:grid-cols-12 lg:gap-8">
 					<div className="order-2 flex flex-col items-start text-left lg:order-1 lg:col-span-7">
 						<h1
