@@ -8,6 +8,12 @@
 		/>
 		<meta name="theme-color" content="#070a09" />
 		<meta name="referrer" content="strict-origin" />
+		<style>
+			html {
+				background: #070a09;
+				color-scheme: dark;
+			}
+		</style>
 		<title>DOOMBOOTH — Doomsday Photobooth, Filters &amp; Stickers</title>
 		<meta
 			name="description"
@@ -55,6 +61,21 @@
 		<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
+		<link
+			rel="preload"
+			href="/node_modules/@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link
+			rel="preload"
+			href="/node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link rel="stylesheet" href="/src/styles/startup.css" />
 		<script type="application/ld+json">
 			{
 				"@context": "https://schema.org",
@@ -67,6 +88,7 @@
 						"url": "https://doombooth.vercel.app/",
 						"description": "A 100% client-side, Doomsday-inspired browser photobooth for 4-cut strips, vertical stories, posters, 2x2 grids, and Suit Up standees.",
 						"inLanguage": "en",
+						"about": { "@id": "https://doombooth.vercel.app/#app" },
 						"author": {
 							"@type": "Person",
 							"name": "Nomer Israel",
@@ -87,7 +109,7 @@
 						"image": "https://doombooth.vercel.app/og-image.jpg",
 						"offers": {
 							"@type": "Offer",
-							"price": "0",
+							"price": 0,
 							"priceCurrency": "USD"
 						},
 						"author": {
@@ -108,19 +130,86 @@
 		</script>
 	</head>
 	<body>
-		<div id="root"></div>
-		<noscript>
-			<p
-				style="
-					padding: 2rem;
-					text-align: center;
-					color: #f8fafc;
-					font-family: system-ui, sans-serif;
-				"
-			>
-				Enable JavaScript to launch DOOMBOOTH.
-			</p>
-		</noscript>
+		<div id="root">
+			<main class="startup-intro">
+				<h1>DOOMBOOTH</h1>
+				<p>
+					Step into the Incursion. A 100% client-side, Doomsday-inspired browser photobooth — zero
+					accounts, zero uploads.
+				</p>
+				<p>
+					Snap or upload photos into 4-Cut Strips, 9:16 Stories, 4:5 Posters, 2×2 Grids, and Suit Up
+					standees with 16 cinematic frames, 10 filters, and 46 original stickers, then export crisp
+					full-resolution PNGs directly from your browser.
+				</p>
+				<noscript><p>Enable JavaScript to launch DOOMBOOTH.</p></noscript>
+			</main>
+		</div>
+		<div id="startup-screen" class="startup-screen">
+			<div class="startup-brand" aria-hidden="true">
+				<svg viewBox="0 0 64 64" width="56" height="56" fill="none" focusable="false">
+					<rect
+						x="6"
+						y="16"
+						width="52"
+						height="38"
+						rx="10"
+						stroke="currentColor"
+						stroke-width="3"
+					/>
+					<path
+						d="M22 16L25 11H39L42 16"
+						stroke="currentColor"
+						stroke-width="3"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					/>
+					<circle cx="32" cy="35" r="11" stroke="#22c55e" stroke-width="3" />
+					<circle cx="32" cy="35" r="4" fill="#22c55e" />
+				</svg>
+				<span translate="no">DOOMBOOTH</span>
+			</div>
+			<p class="startup-status" role="status"></p>
+			<div class="startup-progress" aria-hidden="true"></div>
+		</div>
+		<script>
+			(() => {
+				const root = document.getElementById("root");
+				const screen = document.getElementById("startup-screen");
+				const status = screen.querySelector(".startup-status");
+				const storageKey = "doombooth:splash-shown:v1";
+				const opening = window.setTimeout(() => {
+					let seen = false;
+					try {
+						seen = sessionStorage.getItem(storageKey) === "1";
+						if (!seen) sessionStorage.setItem(storageKey, "1");
+					} catch {
+						// Storage can be disabled. The loading screen still works.
+					}
+					screen.dataset.startup = seen ? "quiet" : "branded";
+					status.textContent = "Opening darkroom…";
+				}, 500);
+				function showLoadError(event) {
+					if (event.target?.tagName !== "SCRIPT") return;
+					stopWatching();
+					screen.dataset.startup = "failed";
+					status.textContent = "DOOMBOOTH couldn’t load. Reload the page to try again.";
+				}
+				function stopWatching() {
+					window.clearTimeout(opening);
+					observer.disconnect();
+					document.removeEventListener("error", showLoadError, true);
+				}
+				const observer = new MutationObserver(() => {
+					if (!root.hasChildNodes()) return;
+					stopWatching();
+					screen.dataset.startupComplete = "";
+					screen.setAttribute("aria-hidden", "true");
+				});
+				observer.observe(root, { childList: true });
+				document.addEventListener("error", showLoadError, true);
+			})();
+		</script>
 		<script type="module" src="/src/main.tsx"></script>
 	</body>
 </html>
