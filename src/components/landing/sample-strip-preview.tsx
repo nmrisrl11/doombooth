@@ -262,7 +262,7 @@ export const SampleStripPreview = memo(function SampleStripPreview() {
 					aria-label={`Previewing ${activeLook.label} frame. Click to switch frame style.`}
 					title="Tap to snap through live frame styles"
 					className={cn(
-						"booth-tactile group relative z-10 w-full cursor-pointer overflow-hidden rounded-xl border bg-[#070a09] p-3 text-left shadow-[0_24px_64px_rgba(0,0,0,0.88)] ring-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:-rotate-1 sm:p-3.5 sm:hover:rotate-0",
+						"booth-tactile group relative z-10 w-full cursor-pointer overflow-hidden rounded-xl border bg-[#070a09] p-3 text-left shadow-[0_24px_64px_rgba(0,0,0,0.88)] ring-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:-rotate-1 sm:p-3.5",
 						activeLook.borderClass,
 					)}
 				>

@@ -192,34 +192,40 @@ export function ExportPreviewDialog({
 							<span>Back to Edit</span>
 						</button>
 
-						{previewUrl ? (
-							<>
-								<span aria-hidden="true" className="h-4 w-px bg-border/80" />
-								<button
-									type="button"
-									aria-pressed={zoomed}
-									onClick={() => setZoomed((prev) => !prev)}
-									className={cn(
-										"booth-tactile inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:flex-initial",
-										zoomed
-											? "border-white/15 bg-surface-elevated text-foreground"
-											: "border-transparent text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground",
-									)}
-								>
-									{zoomed ? (
-										<>
-											<ZoomOutIcon aria-hidden="true" className="size-3.5 text-accent-glow" />
-											<span>Fit View</span>
-										</>
-									) : (
-										<>
-											<ZoomInIcon aria-hidden="true" className="size-3.5" />
-											<span>Inspect 100%</span>
-										</>
-									)}
-								</button>
-							</>
-						) : null}
+						<span aria-hidden="true" className="h-4 w-px bg-border/80" />
+						<button
+							type="button"
+							disabled={!previewUrl}
+							aria-pressed={zoomed}
+							onClick={() => setZoomed((prev) => !prev)}
+							className={cn(
+								"booth-tactile inline-grid h-8 flex-1 place-items-center rounded-lg border px-2.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-45 sm:flex-initial",
+								zoomed
+									? "border-white/15 bg-surface-elevated text-foreground"
+									: "border-transparent text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground",
+							)}
+						>
+							<span
+								aria-hidden={!zoomed}
+								className={cn(
+									"col-start-1 row-start-1 inline-flex items-center gap-1.5",
+									!zoomed && "invisible",
+								)}
+							>
+								<ZoomOutIcon aria-hidden="true" className="size-3.5 text-accent-glow" />
+								<span>Fit View</span>
+							</span>
+							<span
+								aria-hidden={zoomed}
+								className={cn(
+									"col-start-1 row-start-1 inline-flex items-center gap-1.5",
+									zoomed && "invisible",
+								)}
+							>
+								<ZoomInIcon aria-hidden="true" className="size-3.5" />
+								<span>Inspect 100%</span>
+							</span>
+						</button>
 					</div>
 
 					{/* Right primary export group */}
@@ -235,21 +241,28 @@ export function ExportPreviewDialog({
 							}}
 							className="booth-tactile h-10 px-4"
 						>
-							{shareStatus === "shared" ? (
-								<>
-									<CheckIcon
-										data-icon="inline-start"
-										aria-hidden="true"
-										className="text-accent-glow"
-									/>
+							<span className="inline-grid place-items-center">
+								<span
+									aria-hidden={shareStatus !== "shared"}
+									className={cn(
+										"col-start-1 row-start-1 inline-flex items-center gap-2",
+										shareStatus !== "shared" && "invisible",
+									)}
+								>
+									<CheckIcon aria-hidden="true" className="size-4 text-accent-glow" />
 									Shared
-								</>
-							) : (
-								<>
-									<BoothShareIcon data-icon="inline-start" aria-hidden="true" />
+								</span>
+								<span
+									aria-hidden={shareStatus === "shared"}
+									className={cn(
+										"col-start-1 row-start-1 inline-flex items-center gap-2",
+										shareStatus === "shared" && "invisible",
+									)}
+								>
+									<BoothShareIcon aria-hidden="true" className="size-4" />
 									Share
-								</>
-							)}
+								</span>
+							</span>
 						</Button>
 
 						<Button
@@ -262,17 +275,28 @@ export function ExportPreviewDialog({
 							}}
 							className="booth-tactile h-10 px-4 font-semibold"
 						>
-							{shareStatus === "saved" ? (
-								<>
-									<CheckIcon data-icon="inline-start" aria-hidden="true" />
+							<span className="inline-grid place-items-center">
+								<span
+									aria-hidden={shareStatus !== "saved"}
+									className={cn(
+										"col-start-1 row-start-1 inline-flex items-center gap-2",
+										shareStatus !== "saved" && "invisible",
+									)}
+								>
+									<CheckIcon aria-hidden="true" className="size-4" />
 									Saved PNG
-								</>
-							) : (
-								<>
-									<ExportPrintIcon data-icon="inline-start" aria-hidden="true" />
+								</span>
+								<span
+									aria-hidden={shareStatus === "saved"}
+									className={cn(
+										"col-start-1 row-start-1 inline-flex items-center gap-2",
+										shareStatus === "saved" && "invisible",
+									)}
+								>
+									<ExportPrintIcon aria-hidden="true" className="size-4" />
 									Download PNG
-								</>
-							)}
+								</span>
+							</span>
 						</Button>
 					</div>
 				</DialogFooter>

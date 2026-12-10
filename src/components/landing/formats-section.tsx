@@ -65,7 +65,7 @@ function MockupSampleImage({ positionClass, filter }: MockupTileSpec) {
 function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 	if (layoutId === "strip-4") {
 		return (
-			<div className="flex h-52 w-20 flex-col overflow-hidden rounded-lg border border-accent-silver/35 bg-[#070a09] p-1.5 shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1.5 group-hover:-rotate-2">
+			<div className="flex h-52 w-20 flex-col overflow-hidden rounded-lg border border-accent-silver/35 bg-[#070a09] p-1.5 shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1">
 				<div className="grid min-h-0 flex-1 grid-rows-4 gap-1">
 					{STRIP_MOCKUP_TILES.map((tile, idx) => (
 						<div
@@ -85,7 +85,7 @@ function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 
 	if (layoutId === "story-9-16") {
 		return (
-			<div className="flex h-52 w-30 flex-col overflow-hidden rounded-lg border border-primary/45 bg-[#060d09] p-1.5 shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1.5 group-hover:rotate-1">
+			<div className="flex h-52 w-30 flex-col overflow-hidden rounded-lg border border-primary/45 bg-[#060d09] p-1.5 shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1">
 				<div className="shrink-0 pb-1 text-center font-mono text-[6px] tracking-widest text-accent-glow">
 					EARTH-616
 				</div>
@@ -105,7 +105,7 @@ function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 
 	if (layoutId === "poster-4-5") {
 		return (
-			<div className="flex h-50 w-40 flex-col overflow-hidden rounded-lg border border-accent-silver/35 bg-[#050807] p-2 shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1.5 group-hover:-rotate-1">
+			<div className="flex h-50 w-40 flex-col overflow-hidden rounded-lg border border-accent-silver/35 bg-[#050807] p-2 shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1">
 				<div className="relative min-h-0 flex-1 overflow-hidden rounded-[3px] border border-accent-silver/25">
 					<MockupSampleImage positionClass="object-top" filter="contrast(1.22) saturate(0.85)" />
 					<div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#050807]/80 via-transparent to-transparent" />
@@ -122,7 +122,7 @@ function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 
 	if (layoutId === "suit-4-5") {
 		return (
-			<div className="relative flex h-50 w-40 flex-col overflow-hidden rounded-lg border border-primary/45 bg-[#050807] shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1.5 group-hover:rotate-1">
+			<div className="relative flex h-50 w-40 flex-col overflow-hidden rounded-lg border border-primary/45 bg-[#050807] shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1">
 				<div className="relative size-full overflow-hidden bg-[#060b09]">
 					{/* Intentional empty face-cutout cavity communicating "put YOUR face here" */}
 					<div
@@ -160,7 +160,7 @@ function FormatVisualMockup({ layoutId }: { readonly layoutId: LayoutId }) {
 	}
 
 	return (
-		<div className="flex h-44 w-44 flex-col overflow-hidden rounded-lg border border-accent-silver/35 bg-[#070a09] p-2 shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1.5 group-hover:rotate-1">
+		<div className="flex h-44 w-44 flex-col overflow-hidden rounded-lg border border-accent-silver/35 bg-[#070a09] p-2 shadow-[4px_6px_0_rgba(0,0,0,0.65)] transition-transform duration-200 ease-out group-hover:-translate-y-1">
 			<div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-1">
 				{GRID_MOCKUP_TILES.map((tile, idx) => (
 					<div
@@ -247,12 +247,12 @@ export const FormatsSection = memo(function FormatsSection({
 								key={preset.id}
 								type="button"
 								onClick={() => onSelectFormat(preset.id)}
-								className="group text-left transition-transform duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98]"
+								className="group text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 							>
 								{/* Concentric radius: outer rounded-2xl (16px) with p-2 (8px) -> inner rounded-xl (12px) */}
-								<Card className="flex h-full flex-col gap-0 rounded-2xl border border-white/16 bg-[#1a221f] p-2 ring-0 transition-colors duration-200 group-hover:border-white/28">
+								<Card className="flex h-full flex-col gap-0 rounded-2xl border border-white/16 bg-[#1a221f] p-2 ring-0 transition-colors duration-200 group-hover:border-white/28 group-hover:bg-[#1f2925]">
 									{/* Flush concentric visual mockup stage */}
-									<div className="relative flex h-64 items-center justify-center overflow-hidden rounded-xl border border-white/8 bg-background/90 p-4">
+									<div className="relative flex h-64 items-center justify-center overflow-hidden rounded-xl border border-white/8 bg-background/90 p-4 transition-colors duration-200 group-hover:border-white/16">
 										<div
 											aria-hidden="true"
 											className="booth-comic-halftone pointer-events-none absolute inset-0 opacity-45"
@@ -270,7 +270,7 @@ export const FormatsSection = memo(function FormatsSection({
 											</Badge>
 											<ArrowUpRightIcon
 												aria-hidden="true"
-												className="size-4 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-glow"
+												className="size-4 text-muted-foreground transition-colors duration-150 group-hover:text-accent-glow"
 											/>
 										</div>
 										<h3 className="mt-1 font-display text-2xl font-bold tracking-wide text-foreground uppercase">
@@ -293,17 +293,13 @@ export const FormatsSection = memo(function FormatsSection({
 						<button
 							type="button"
 							onClick={() => onSelectFormat(SUIT_UP_FORMAT.id)}
-							className="group w-full text-left transition-transform duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98]"
+							className="group w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 						>
-							<Card className="flex flex-col gap-0 rounded-2xl border border-white/16 bg-[#1a221f] p-2 ring-0 transition-colors duration-200 group-hover:border-white/28 sm:flex-row sm:items-stretch">
-								<div className="relative flex h-56 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/8 bg-background/90 p-4 sm:h-auto sm:w-64 lg:w-72">
+							<Card className="flex flex-col gap-0 rounded-2xl border border-white/16 bg-[#1a221f] p-2 ring-0 transition-colors duration-200 group-hover:border-white/28 group-hover:bg-[#1f2925] sm:flex-row sm:items-stretch">
+								<div className="relative flex h-56 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/8 bg-background/90 p-4 transition-colors duration-200 group-hover:border-white/16 sm:h-auto sm:w-64 lg:w-72">
 									<div
 										aria-hidden="true"
 										className="booth-comic-halftone pointer-events-none absolute inset-0 opacity-45"
-									/>
-									<div
-										aria-hidden="true"
-										className="pointer-events-none absolute inset-0 bg-radial from-primary/14 via-transparent to-transparent"
 									/>
 									<div className="relative z-10">
 										<FormatVisualMockup layoutId={SUIT_UP_FORMAT.id} />
@@ -341,10 +337,7 @@ export const FormatsSection = memo(function FormatsSection({
 										</span>
 										<span className="inline-flex items-center gap-1.5 font-medium text-foreground transition-colors group-hover:text-accent-glow">
 											Try Suit Up
-											<ArrowUpRightIcon
-												aria-hidden="true"
-												className="size-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-											/>
+											<ArrowUpRightIcon aria-hidden="true" className="size-4" />
 										</span>
 									</div>
 								</div>

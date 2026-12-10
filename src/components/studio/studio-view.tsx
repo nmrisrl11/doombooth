@@ -21,6 +21,7 @@ import { useShare } from "@/hooks/use-share";
 import { getLayoutPreset } from "@/lib/layouts";
 import { renderBoothCanvas } from "@/lib/renderer";
 import { preloadSvgStickers } from "@/lib/svg-loader";
+import { cn } from "@/lib/utils";
 import { useBoothStore } from "@/store/booth-store";
 import { DOOMSDAY_THEME } from "@/themes/doomsday";
 import type { StickerDefinition } from "@/themes/types";
@@ -206,17 +207,28 @@ export function StudioView() {
 				onClick={handleShare}
 				className="booth-tactile h-11 px-4"
 			>
-				{share.status === "shared" ? (
-					<>
-						<CheckIcon data-icon="inline-start" aria-hidden="true" className="text-accent-glow" />
+				<span className="inline-grid place-items-center">
+					<span
+						aria-hidden={share.status !== "shared"}
+						className={cn(
+							"col-start-1 row-start-1 inline-flex items-center gap-2",
+							share.status !== "shared" && "invisible",
+						)}
+					>
+						<CheckIcon aria-hidden="true" className="size-4 text-accent-glow" />
 						Shared
-					</>
-				) : (
-					<>
-						<BoothShareIcon data-icon="inline-start" aria-hidden="true" />
+					</span>
+					<span
+						aria-hidden={share.status === "shared"}
+						className={cn(
+							"col-start-1 row-start-1 inline-flex items-center gap-2",
+							share.status === "shared" && "invisible",
+						)}
+					>
+						<BoothShareIcon aria-hidden="true" className="size-4" />
 						Share
-					</>
-				)}
+					</span>
+				</span>
 			</Button>
 			<Button
 				size="lg"

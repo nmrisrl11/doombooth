@@ -120,7 +120,7 @@ export const StickersPanel = memo(function StickersPanel({
 									width={96}
 									height={Math.max(1, Math.round(96 / sticker.aspectRatio))}
 									style={{ aspectRatio: String(sticker.aspectRatio) }}
-									className="pointer-events-none max-h-12 w-full object-contain transition-transform duration-150 select-none group-hover:scale-105"
+									className="pointer-events-none max-h-12 w-full object-contain select-none"
 								/>
 							</span>
 							<span className="relative z-10 w-full truncate text-[11px] leading-tight text-accent-silver">

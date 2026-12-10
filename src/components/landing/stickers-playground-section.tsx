@@ -272,7 +272,7 @@ const DraggableSticker = memo(function DraggableSticker({
 				top: `${item.y * 100}%`,
 				zIndex: item.zIndex,
 				touchAction: "none",
-				transform: `translate(-50%, -50%) rotate(${isDragging ? 0 : item.rotation}deg) scale(${isDragging ? 1.08 : 1})`,
+				transform: `translate(-50%, -50%) rotate(${isDragging ? 0 : item.rotation}deg)`,
 			}}
 			className={cn(
 				"group absolute cursor-grab rounded-xl p-1 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:cursor-grabbing",
@@ -281,7 +281,7 @@ const DraggableSticker = memo(function DraggableSticker({
 					? "transition-none"
 					: isResetting
 						? "transition-[left,top,transform] duration-300 ease-out"
-						: "transition-transform duration-150 ease-out hover:scale-105",
+						: "transition-transform duration-150 ease-out",
 			)}
 		>
 			<img
