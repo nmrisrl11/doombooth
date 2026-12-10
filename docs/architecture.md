@@ -39,7 +39,7 @@ DOOMBOOTH uses a clean **2-step booth flow** with a short cinematic entry screen
 
 DOOMBOOTH synchronizes Zustand's `step` with the browser History API using two lightweight modules (`src/lib/routing.ts` and `src/hooks/use-history-routing.ts`), backed by the SPA rewrite in `vercel.json`:
 
-- **Route map:** `/` → `hero` (or `capture` when `DEFAULT_ENTRY_STEP === "capture"`), `/capture` → `capture`, `/studio` → `studio`.
+- **Route map:** `/` → `hero` (or `capture` when `DEFAULT_ENTRY_STEP === "capture"`), `/capture` → `capture`, `/studio` → `studio`, and any unknown pathname → `not-found` (preserving the unrecognized URL in the address bar).
 - **Zero-flash initial hydration:** `createBoothStore()` resolves the initial step synchronously via `getInitialBoothStep()` so deep links like `/capture` render immediately without flashing Hero.
 - **In-memory Studio guard:** Because photos stay strictly client-side in browser memory, direct visits/reloads to `/studio` or Forward navigation after clearing photos automatically fall back to `/capture` via `history.replaceState`.
 - **Back/Forward & hash safety:** Programmatic step transitions call `history.pushState` and update `document.title`; `popstate` updates Zustand without pushing duplicate entries (preserving the Forward stack), while landing-page hashes (`/#formats`, `/#stickers`) remain intact on `/`.
@@ -82,6 +82,7 @@ doombooth/
 │   │   ├── landing/            # Theatrical Hero, interactive 2x2 showcase, comic Formats, draggable Stickers playground
 │   │   ├── capture/            # CaptureView orchestrator, CameraStage, UploadDropzone, LayoutSelector, SlotStrip
 │   │   ├── studio/             # StudioView, StickerOverlay, StudioToolDock + panels/, ExportPreviewDialog
+│   │   ├── states/             # Comic 404 (NotFoundView), EmptyState, ErrorState, AppErrorBoundary, state primitives
 │   │   └── layout/             # Docked-to-floating header, compact footer, PrivacyDialog, geometry-matched ViewFallback
 │   ├── config/
 │   │   └── app.ts              # App flags (DEFAULT_ENTRY_STEP), export filenames, limits
