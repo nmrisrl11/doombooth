@@ -56,51 +56,63 @@ const backdropImageCache = new Map<string, Promise<HTMLImageElement | null>>();
 const stickerImageCache = new Map<string, Promise<HTMLImageElement | null>>();
 const photoImageCache = new Map<string, Promise<HTMLImageElement | null>>();
 const MAX_CACHED_PHOTOS = 12;
+const MAX_CACHED_BACKDROPS = 8;
+const MAX_CACHED_STICKERS = 24;
 
-function loadCachedPhotoImage(src: string): Promise<HTMLImageElement | null> {
-	const existing = photoImageCache.get(src);
-	if (existing) return existing;
+function loadBoundedImage(
+	cache: Map<string, Promise<HTMLImageElement | null>>,
+	maxEntries: number,
+	src: string,
+	errorMessage: string,
+): Promise<HTMLImageElement | null> {
+	const existing = cache.get(src);
+	if (existing) {
+		// Refresh LRU recency so actively toggled frames/suits stay warm.
+		cache.delete(src);
+		cache.set(src, existing);
+		return existing;
+	}
 
-	if (photoImageCache.size >= MAX_CACHED_PHOTOS) {
-		const oldestKey = photoImageCache.keys().next().value;
+	if (cache.size >= maxEntries) {
+		const oldestKey = cache.keys().next().value;
 		if (oldestKey) {
-			photoImageCache.delete(oldestKey);
+			cache.delete(oldestKey);
 		}
 	}
 
-	const promise = loadDecodedImage(
-		src,
-		"Failed to load captured photo for canvas rendering.",
-	).catch(() => {
-		photoImageCache.delete(src);
+	const promise = loadDecodedImage(src, errorMessage).catch(() => {
+		cache.delete(src);
 		return null;
 	});
-	photoImageCache.set(src, promise);
+	cache.set(src, promise);
 	return promise;
+}
+
+function loadCachedPhotoImage(src: string): Promise<HTMLImageElement | null> {
+	return loadBoundedImage(
+		photoImageCache,
+		MAX_CACHED_PHOTOS,
+		src,
+		"Failed to load captured photo for canvas rendering.",
+	);
 }
 
 function loadBackdropImage(src: string): Promise<HTMLImageElement | null> {
-	const existing = backdropImageCache.get(src);
-	if (existing) return existing;
-
-	const promise = loadDecodedImage(src, "Failed to load backdrop image.").catch(() => {
-		backdropImageCache.delete(src);
-		return null;
-	});
-	backdropImageCache.set(src, promise);
-	return promise;
+	return loadBoundedImage(
+		backdropImageCache,
+		MAX_CACHED_BACKDROPS,
+		src,
+		"Failed to load backdrop image.",
+	);
 }
 
 function loadStickerRasterImage(src: string): Promise<HTMLImageElement | null> {
-	const existing = stickerImageCache.get(src);
-	if (existing) return existing;
-
-	const promise = loadDecodedImage(src, "Failed to load sticker image.").catch(() => {
-		stickerImageCache.delete(src);
-		return null;
-	});
-	stickerImageCache.set(src, promise);
-	return promise;
+	return loadBoundedImage(
+		stickerImageCache,
+		MAX_CACHED_STICKERS,
+		src,
+		"Failed to load sticker image.",
+	);
 }
 
 async function loadStickerAsset(def: StickerDefinition): Promise<HTMLImageElement | null> {

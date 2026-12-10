@@ -1,5 +1,5 @@
 import { ChevronDownIcon } from "lucide-react";
-import { Fragment, memo, useCallback, useEffect, useState } from "react";
+import { Fragment, memo, useCallback, useEffect, useRef, useState } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import {
 	BoothCameraIcon,
@@ -181,6 +181,16 @@ export const BoothHeader = memo(function BoothHeader({
 	const [isFloating, setIsFloating] = useState(false);
 	const [activeSection, setActiveSection] = useState<ActiveSection>("");
 	const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
+	const scrollRafRef = useRef<number | null>(null);
+
+	useEffect(() => {
+		return () => {
+			if (scrollRafRef.current !== null) {
+				window.cancelAnimationFrame(scrollRafRef.current);
+				scrollRafRef.current = null;
+			}
+		};
+	}, []);
 
 	const isLandingNavbar = step === "hero" || step === "not-found";
 
@@ -255,7 +265,11 @@ export const BoothHeader = memo(function BoothHeader({
 			event.preventDefault();
 			setOpenMenu(null);
 			onNavigate("hero");
-			requestAnimationFrame(() => {
+			if (scrollRafRef.current !== null) {
+				window.cancelAnimationFrame(scrollRafRef.current);
+			}
+			scrollRafRef.current = window.requestAnimationFrame(() => {
+				scrollRafRef.current = null;
 				scrollToSection(sectionId);
 			});
 		},

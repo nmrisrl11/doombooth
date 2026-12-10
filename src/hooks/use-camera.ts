@@ -205,43 +205,49 @@ export function useCamera(options: UseCameraOptions): UseCameraResult {
 		canvas.width = width;
 		canvas.height = height;
 
-		const ctx = canvas.getContext("2d");
-		if (!ctx) return null;
+		try {
+			const ctx = canvas.getContext("2d");
+			if (!ctx) return null;
 
-		ctx.save();
-		if (mirrored) {
-			// Preserve exact horizontal parity with the mirrored front-camera preview.
-			ctx.translate(width, 0);
-			ctx.scale(-1, 1);
-		}
-		ctx.drawImage(videoEl, 0, 0, width, height);
-		ctx.restore();
+			ctx.save();
+			if (mirrored) {
+				// Preserve exact horizontal parity with the mirrored front-camera preview.
+				ctx.translate(width, 0);
+				ctx.scale(-1, 1);
+			}
+			ctx.drawImage(videoEl, 0, 0, width, height);
+			ctx.restore();
 
-		const blob = await new Promise<Blob | null>((resolve) => {
-			canvas.toBlob((result) => resolve(result), "image/jpeg", 0.92);
-		});
+			const blob = await new Promise<Blob | null>((resolve) => {
+				canvas.toBlob((result) => resolve(result), "image/jpeg", 0.92);
+			});
 
-		if (blob) {
+			if (blob) {
+				return {
+					id: createUniqueId("cap"),
+					src: URL.createObjectURL(blob),
+					width,
+					height,
+					isObjectUrl: true,
+					mirrored,
+					capturedAt: Date.now(),
+				};
+			}
+
 			return {
 				id: createUniqueId("cap"),
-				src: URL.createObjectURL(blob),
+				src: canvas.toDataURL("image/jpeg", 0.92),
 				width,
 				height,
-				isObjectUrl: true,
+				isObjectUrl: false,
 				mirrored,
 				capturedAt: Date.now(),
 			};
+		} finally {
+			// Immediately release the camera-resolution RGBA backing buffer (critical on iOS Safari).
+			canvas.width = 0;
+			canvas.height = 0;
 		}
-
-		return {
-			id: createUniqueId("cap"),
-			src: canvas.toDataURL("image/jpeg", 0.92),
-			width,
-			height,
-			isObjectUrl: false,
-			mirrored,
-			capturedAt: Date.now(),
-		};
 	}, [mirrored]);
 
 	return {
