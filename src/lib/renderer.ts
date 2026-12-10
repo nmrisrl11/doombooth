@@ -23,6 +23,8 @@ export interface RenderBoothOptions {
 	readonly titleText?: string;
 	readonly stampText: string;
 	readonly showStamp: boolean;
+	/** Optional Suit Up template id (defaults to `theme.suitTemplate`). */
+	readonly suitId?: string;
 	/** Optional face/photo fit transform applied inside slots (used by Suit Up mode). */
 	readonly photoTransform?: PhotoTransform;
 	readonly stickers?: readonly PlacedSticker[];
@@ -160,6 +162,17 @@ function buildStickerMap(
 	return map;
 }
 
+function resolveSuitTemplate(
+	theme: ThemePack,
+	suitId?: string,
+): SuitTemplateDefinition | undefined {
+	if (suitId && theme.suitTemplates?.length) {
+		const matched = theme.suitTemplates.find((template) => template.id === suitId);
+		if (matched) return matched;
+	}
+	return theme.suitTemplate ?? theme.suitTemplates?.[0];
+}
+
 /**
  * Deterministically renders the complete booth composite (background, photos with
  * `cover` crop + filter, frame overlay, stamp text, and optional SVG stickers)
@@ -175,6 +188,7 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 		titleText,
 		stampText,
 		showStamp,
+		suitId,
 		photoTransform,
 		stickers = [],
 		includeStickers = true,
@@ -185,6 +199,7 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 
 	const layout = getLayoutPreset(layoutId);
 	const isSuitMode = layoutId === "suit-4-5";
+	const activeSuit = isSuitMode ? resolveSuitTemplate(theme, suitId) : undefined;
 	const frame = findFrameById(frameId, theme.frames);
 	const filter = findFilterById(filterId, theme.filters);
 	const effectiveTitle = showStamp ? (titleText ?? theme.defaultTitleText).trim() : "";
@@ -194,10 +209,7 @@ export async function renderBoothCanvas(options: RenderBoothOptions): Promise<HT
 	const fontsPromise = waitForFonts();
 	const backdropPromise =
 		!isSuitMode && frame.backdropSrc ? loadBackdropImage(frame.backdropSrc) : Promise.resolve(null);
-	const suitOverlayPromise =
-		isSuitMode && theme.suitTemplate
-			? loadSuitOverlayAsset(theme.suitTemplate)
-			: Promise.resolve(null);
+	const suitOverlayPromise = activeSuit ? loadSuitOverlayAsset(activeSuit) : Promise.resolve(null);
 
 	const photoPromises = layout.slots.map((_, index) => {
 		const photo = slots[index];

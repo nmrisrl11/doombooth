@@ -5,6 +5,8 @@ import { Card, CardFooter } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Slider } from "@/components/ui/slider";
+import { svgToDataUrl } from "@/lib/svg-loader";
+import { cn } from "@/lib/utils";
 import { PHOTO_TRANSFORM_BOUNDS } from "@/store/booth-store";
 import type { PhotoTransform, SuitTemplateDefinition } from "@/themes/types";
 
@@ -89,6 +91,8 @@ const TransformControlRow = memo(function TransformControlRow({
 
 interface SuitUpInspectorProps {
 	readonly suitTemplate?: SuitTemplateDefinition;
+	readonly suitTemplates?: readonly SuitTemplateDefinition[];
+	readonly onSelectSuit?: (suitId: string) => void;
 	readonly photoTransform: PhotoTransform;
 	readonly onUpdateTransform: (patch: Partial<PhotoTransform>) => void;
 	readonly onResetTransform: () => void;
@@ -97,6 +101,8 @@ interface SuitUpInspectorProps {
 
 export const SuitUpInspector = memo(function SuitUpInspector({
 	suitTemplate,
+	suitTemplates,
+	onSelectSuit,
 	photoTransform,
 	onUpdateTransform,
 	onResetTransform,
@@ -184,6 +190,57 @@ export const SuitUpInspector = memo(function SuitUpInspector({
 			</div>
 
 			<div className="flex flex-1 flex-col gap-5 p-5">
+				{suitTemplates && suitTemplates.length > 1 && onSelectSuit ? (
+					<div className="flex flex-col gap-2.5">
+						<div className="flex items-center justify-between text-xs">
+							<span className="font-medium text-foreground">Suit Variant</span>
+							<span className="font-mono text-[11px] text-muted-foreground">
+								{suitTemplates.length} suits
+							</span>
+						</div>
+						<div className="grid grid-cols-2 gap-2.5">
+							{suitTemplates.map((template) => {
+								const isSelected = template.id === suitTemplate?.id;
+								const thumbSrc = template.imageSrc ?? svgToDataUrl(template.svg);
+								return (
+									<button
+										key={template.id}
+										type="button"
+										aria-pressed={isSelected}
+										onClick={() => onSelectSuit(template.id)}
+										className={cn(
+											"booth-tactile flex flex-col gap-1.5 rounded-xl border p-1.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+											isSelected
+												? "border-white/15 bg-surface-elevated text-foreground"
+												: "border-border/70 bg-background/50 text-muted-foreground hover:border-border hover:text-foreground",
+										)}
+									>
+										<div className="relative aspect-4/3 w-full overflow-hidden rounded-lg bg-background">
+											<img
+												src={thumbSrc}
+												alt=""
+												aria-hidden="true"
+												draggable={false}
+												className="pointer-events-none h-full w-full object-cover object-top select-none"
+											/>
+										</div>
+										<div className="flex items-center gap-1.5 px-1 py-0.5">
+											<span
+												aria-hidden="true"
+												className={cn(
+													"size-1.5 shrink-0 rounded-full transition-colors",
+													isSelected ? "bg-accent-glow" : "bg-border",
+												)}
+											/>
+											<span className="truncate text-[11px] font-medium">{template.name}</span>
+										</div>
+									</button>
+								);
+							})}
+						</div>
+					</div>
+				) : null}
+
 				<TransformControlRow
 					id="suit-face-zoom"
 					label="Face Zoom"

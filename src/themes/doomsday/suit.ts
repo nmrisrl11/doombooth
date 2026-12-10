@@ -218,3 +218,26 @@ export const DOOMSDAY_SUIT_TEMPLATE: SuitTemplateDefinition = {
 		<ellipse cx="540" cy="415" rx="166" ry="214" stroke="#04120B" stroke-width="8" />
 	</svg>`,
 };
+
+/**
+ * Sovereign White & Gold Cloak cutout (`1080×1350`, 4:5) — royal multiverse variant
+ * with woven ivory hood, brushed platinum-and-gold armor, and ornate gold clasps.
+ */
+export const DOOMSDAY_SOVEREIGN_WHITE_SUIT: SuitTemplateDefinition = {
+	id: "sovereign-white-cloak",
+	name: "Sovereign White Cloak",
+	description: "Ivory woven hood, platinum-and-gold engraved armor, and forged gold clasps.",
+	imageSrc: "/images/suits/sovereign-white-suit.webp",
+	faceOpening: {
+		cx: 0.5,
+		cy: 0.329,
+		rx: 0.151,
+		ry: 0.183,
+	},
+	svg: DOOMSDAY_SUIT_TEMPLATE.svg,
+};
+
+export const DOOMSDAY_SUIT_TEMPLATES: readonly SuitTemplateDefinition[] = [
+	DOOMSDAY_SUIT_TEMPLATE,
+	DOOMSDAY_SOVEREIGN_WHITE_SUIT,
+];

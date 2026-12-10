@@ -179,4 +179,5 @@ export interface ThemePack {
 	readonly stickers: readonly StickerDefinition[];
 	readonly stamps: readonly StampPreset[];
 	readonly suitTemplate?: SuitTemplateDefinition;
+	readonly suitTemplates?: readonly SuitTemplateDefinition[];
 }

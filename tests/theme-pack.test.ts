@@ -44,15 +44,25 @@ describe("doomsday theme pack", () => {
 		expect(findFilterById("unknown-filter", CORE_FILTERS).id).toBe("natural");
 	});
 
-	it("provides a valid Suit Up standee template with SVG cutout and normalized face opening", () => {
+	it("provides valid Suit Up standee templates with unique IDs and normalized face openings", () => {
 		const suit = DOOMSDAY_THEME.suitTemplate;
+		const suits = DOOMSDAY_THEME.suitTemplates ?? [];
 		expect(suit).toBeDefined();
-		if (!suit) return;
-		expect(suit.svg).toContain('xmlns="http://www.w3.org/2000/svg"');
-		expect(suit.svg).toContain('viewBox="0 0 1080 1350"');
-		expect(suit.faceOpening.cx).toBeGreaterThan(0);
-		expect(suit.faceOpening.cx).toBeLessThan(1);
-		expect(suit.faceOpening.cy).toBeGreaterThan(0);
-		expect(suit.faceOpening.cy).toBeLessThan(1);
+		expect(suits.length).toBeGreaterThanOrEqual(2);
+
+		const suitIds = new Set(suits.map((item) => item.id));
+		expect(suitIds.size).toBe(suits.length);
+
+		for (const item of suits) {
+			expect(item.svg).toContain('xmlns="http://www.w3.org/2000/svg"');
+			expect(item.svg).toContain('viewBox="0 0 1080 1350"');
+			expect(item.faceOpening.cx).toBeGreaterThan(0);
+			expect(item.faceOpening.cx).toBeLessThan(1);
+			expect(item.faceOpening.cy).toBeGreaterThan(0);
+			expect(item.faceOpening.cy).toBeLessThan(1);
+			if (item.imageSrc) {
+				expect(item.imageSrc.startsWith("/images/suits/")).toBe(true);
+			}
+		}
 	});
 });

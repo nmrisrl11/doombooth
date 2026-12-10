@@ -1,7 +1,7 @@
 import { CORE_FILTERS, DEFAULT_FILTER_ID } from "@/lib/filters";
 import { DOOMSDAY_FRAMES } from "@/themes/doomsday/frames";
 import { DOOMSDAY_STICKERS } from "@/themes/doomsday/stickers";
-import { DOOMSDAY_SUIT_TEMPLATE } from "@/themes/doomsday/suit";
+import { DOOMSDAY_SUIT_TEMPLATE, DOOMSDAY_SUIT_TEMPLATES } from "@/themes/doomsday/suit";
 import type { StampPreset, ThemePack, ThemePalette } from "@/themes/types";
 
 export const DOOMSDAY_PALETTE: ThemePalette = {
@@ -51,4 +51,5 @@ export const DOOMSDAY_THEME: ThemePack = {
 	stickers: DOOMSDAY_STICKERS,
 	stamps: DOOMSDAY_STAMPS,
 	suitTemplate: DOOMSDAY_SUIT_TEMPLATE,
+	suitTemplates: DOOMSDAY_SUIT_TEMPLATES,
 };

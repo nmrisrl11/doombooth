@@ -67,6 +67,7 @@ export interface BoothState {
 	readonly titleText: string;
 	readonly stampText: string;
 	readonly showStamp: boolean;
+	readonly suitId: string;
 	readonly photoTransform: PhotoTransform;
 	readonly stickers: readonly PlacedSticker[];
 	readonly selectedStickerId: string | null;
@@ -81,6 +82,7 @@ export interface BoothState {
 	setTitleText: (text: string) => void;
 	setStampText: (text: string) => void;
 	setShowStamp: (show: boolean) => void;
+	setSuitId: (suitId: string) => void;
 	setPhotoTransform: (patch: Partial<PhotoTransform>) => void;
 	resetPhotoTransform: () => void;
 	addSticker: (sticker: Pick<StickerDefinition, "id" | "defaultScale">) => string | null;
@@ -94,6 +96,8 @@ export interface BoothState {
 }
 
 export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
+	const defaultSuitId = theme.suitTemplate?.id ?? theme.suitTemplates?.[0]?.id ?? "";
+
 	return create<BoothState>((set, get) => ({
 		step: getInitialBoothStep(),
 		layoutId: DEFAULT_LAYOUT_ID,
@@ -103,6 +107,7 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 		titleText: theme.defaultTitleText,
 		stampText: theme.defaultStampText,
 		showStamp: true,
+		suitId: defaultSuitId,
 		photoTransform: DEFAULT_PHOTO_TRANSFORM,
 		stickers: [],
 		selectedStickerId: null,
@@ -174,6 +179,8 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 		setStampText: (text) => set({ stampText: text.slice(0, APP_CONFIG.maxStampLength) }),
 
 		setShowStamp: (showStamp) => set({ showStamp }),
+
+		setSuitId: (suitId) => set({ suitId }),
 
 		setPhotoTransform: (patch) =>
 			set((state) => ({
@@ -318,6 +325,7 @@ export function createBoothStore(theme: ThemePack = DOOMSDAY_THEME) {
 				titleText: theme.defaultTitleText,
 				stampText: theme.defaultStampText,
 				showStamp: true,
+				suitId: defaultSuitId,
 				photoTransform: DEFAULT_PHOTO_TRANSFORM,
 				stickers: [],
 				selectedStickerId: null,

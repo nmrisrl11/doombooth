@@ -26,6 +26,7 @@ export function StudioView() {
 	const titleText = useBoothStore((state) => state.titleText);
 	const stampText = useBoothStore((state) => state.stampText);
 	const showStamp = useBoothStore((state) => state.showStamp);
+	const suitId = useBoothStore((state) => state.suitId);
 	const photoTransform = useBoothStore((state) => state.photoTransform);
 	const stickers = useBoothStore((state) => state.stickers);
 	const selectedStickerId = useBoothStore((state) => state.selectedStickerId);
@@ -36,6 +37,7 @@ export function StudioView() {
 	const setTitleText = useBoothStore((state) => state.setTitleText);
 	const setStampText = useBoothStore((state) => state.setStampText);
 	const setShowStamp = useBoothStore((state) => state.setShowStamp);
+	const setSuitId = useBoothStore((state) => state.setSuitId);
 	const setPhotoTransform = useBoothStore((state) => state.setPhotoTransform);
 	const resetPhotoTransform = useBoothStore((state) => state.resetPhotoTransform);
 	const addSticker = useBoothStore((state) => state.addSticker);
@@ -49,6 +51,12 @@ export function StudioView() {
 
 	const layout = getLayoutPreset(layoutId);
 	const isSuitMode = layoutId === "suit-4-5";
+	const activeSuitTemplate = useMemo(
+		() =>
+			DOOMSDAY_THEME.suitTemplates?.find((template) => template.id === suitId) ??
+			DOOMSDAY_THEME.suitTemplate,
+		[suitId],
+	);
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
 	const share = useShare();
 	const [previewOpen, setPreviewOpen] = useState(false);
@@ -82,6 +90,7 @@ export function StudioView() {
 			titleText,
 			stampText,
 			showStamp,
+			suitId: isSuitMode ? suitId : undefined,
 			photoTransform: isSuitMode ? photoTransform : undefined,
 			includeStickers: false,
 			targetCanvas: canvas,
@@ -102,6 +111,7 @@ export function StudioView() {
 		titleText,
 		stampText,
 		showStamp,
+		suitId,
 		photoTransform,
 	]);
 
@@ -122,6 +132,7 @@ export function StudioView() {
 			titleText,
 			stampText,
 			showStamp,
+			suitId: isSuitMode ? suitId : undefined,
 			photoTransform: isSuitMode ? photoTransform : undefined,
 			stickers,
 		}),
@@ -134,6 +145,7 @@ export function StudioView() {
 			titleText,
 			stampText,
 			showStamp,
+			suitId,
 			photoTransform,
 			stickers,
 		],
@@ -301,7 +313,9 @@ export function StudioView() {
 				<div className="flex flex-col lg:col-span-5">
 					{isSuitMode ? (
 						<SuitUpInspector
-							suitTemplate={DOOMSDAY_THEME.suitTemplate}
+							suitTemplate={activeSuitTemplate}
+							suitTemplates={DOOMSDAY_THEME.suitTemplates}
+							onSelectSuit={setSuitId}
 							photoTransform={photoTransform}
 							onUpdateTransform={setPhotoTransform}
 							onResetTransform={resetPhotoTransform}
