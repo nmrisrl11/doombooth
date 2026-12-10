@@ -412,6 +412,9 @@ export async function exportBoothPngBlob(
 
 	return new Promise<Blob>((resolve, reject) => {
 		canvas.toBlob((blob) => {
+			// Immediately release the full-res offscreen GPU/RGBA backing buffer (especially important on iOS Safari).
+			canvas.width = 0;
+			canvas.height = 0;
 			if (!blob) {
 				reject(new Error("Failed to encode PNG export blob."));
 				return;

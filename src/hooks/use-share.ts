@@ -17,7 +17,7 @@ export interface UseShareResult {
 	readonly shareBlob: (blob: Blob) => Promise<void>;
 }
 
-function triggerBlobDownload(blob: Blob, filename: string, timers: Set<number>): void {
+function triggerBlobDownload(blob: Blob, filename: string): void {
 	const url = URL.createObjectURL(blob);
 	const link = document.createElement("a");
 	link.href = url;
@@ -28,11 +28,10 @@ function triggerBlobDownload(blob: Blob, filename: string, timers: Set<number>):
 	link.remove();
 
 	// Delay revocation briefly so Safari/Firefox finish initiating the download.
-	const timerId = window.setTimeout(() => {
-		timers.delete(timerId);
+	// Kept independent of component unmount so the Blob URL is always revoked even if the user navigates away.
+	window.setTimeout(() => {
 		URL.revokeObjectURL(url);
 	}, 4000);
-	timers.add(timerId);
 }
 
 export function useShare(): UseShareResult {
@@ -67,7 +66,7 @@ export function useShare(): UseShareResult {
 		(blob: Blob) => {
 			setErrorMessage(null);
 			const filename = formatExportFilename("doombooth");
-			triggerBlobDownload(blob, filename, timersRef.current);
+			triggerBlobDownload(blob, filename);
 			setStatus("saved");
 			scheduleResetStatus();
 		},
@@ -99,7 +98,7 @@ export function useShare(): UseShareResult {
 				}
 			}
 
-			triggerBlobDownload(blob, filename, timersRef.current);
+			triggerBlobDownload(blob, filename);
 			setStatus("saved");
 			scheduleResetStatus();
 		},

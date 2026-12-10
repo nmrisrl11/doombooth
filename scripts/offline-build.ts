@@ -13,13 +13,7 @@ const OFFLINE_ENTRIES = [
 const LOCAL_INSTALL_FILES = [
 	"/site.webmanifest",
 	"/favicon.svg",
-	"/favicon.ico",
-	"/apple-touch-icon.png",
-	"/icons/favicon-16x16.png",
-	"/icons/favicon-32x32.png",
 	"/icons/icon-192.png",
-	"/icons/icon-512.png",
-	"/icons/icon-maskable-512.png",
 	"/images/hero-backdrop.webp",
 	"/images/sample-portrait.webp",
 ];
@@ -110,12 +104,13 @@ export function offlineBuild(): Plugin {
 					existsSync(join(dir, path.slice(1))),
 				);
 
-				// Precache app shell chunks, bundled @fontsource-variable .woff2 fonts,
-				// local landing images, and PWA install icons so the booth works offline.
+				// Precache app shell chunks, primary Latin @fontsource-variable .woff2 fonts,
+				// local landing images, and core install icon (~600 KB leaner per new visitor;
+				// non-Latin font subsets & larger icons still cache on-demand in runtimeCacheName).
 				const precache = [
 					...new Set([
 						...core,
-						...assets.filter((path) => path.endsWith(".woff2")),
+						...assets.filter((path) => path.endsWith(".woff2") && path.includes("-latin-wght-")),
 						...existingInstallFiles,
 					]),
 				].sort();
