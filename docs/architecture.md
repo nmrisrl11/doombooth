@@ -92,7 +92,7 @@ doombooth/
 │   │   ├── ui/                 # shadcn/ui primitives (Button, Card, Dialog, Tabs, ToggleGroup, Tooltip, etc.)
 │   │   ├── landing/            # Theatrical Hero, interactive 2x2 showcase, comic Formats, draggable Stickers playground
 │   │   ├── capture/            # CaptureView orchestrator, CameraStage, UploadDropzone, LayoutSelector, SlotStrip
-│   │   ├── studio/             # StudioView, StickerOverlay, StudioToolDock + panels/, ExportPreviewDialog
+│   │   ├── studio/             # StudioView, StickerOverlay, StudioToolDock + panels/, ExportPreviewDialog + ExportInspectorPanel
 │   │   ├── states/             # Comic 404 (NotFoundView), EmptyState, ErrorState, AppErrorBoundary, state primitives
 │   │   └── layout/             # Docked-to-floating header, compact footer, PrivacyDialog, geometry-matched ViewFallback
 │   ├── config/
@@ -105,6 +105,7 @@ doombooth/
 │   │   ├── use-pan-inspect.ts      # Direct-DOM 1:1 drag-to-pan for 100% print preview inspection
 │   │   └── use-share.ts            # PNG/GIF download + mobile navigator.share fallback
 │   ├── lib/
+│   │   ├── analytics.ts        # Privacy-safe aggregate PNG/GIF export event tracking (@vercel/analytics)
 │   │   ├── assets.ts           # R2 URL resolver (?v=<hash>) with local /images/* fallback
 │   │   ├── asset-versions.ts   # Generated 8-char SHA-256 content hashes for R2 assets
 │   │   ├── booth-audio.ts      # Synthesized Web Audio API countdown ticks & mechanical shutter SFX

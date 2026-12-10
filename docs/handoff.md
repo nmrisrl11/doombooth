@@ -1,6 +1,6 @@
 # DOOMBOOTH — Session Handoff
 
-> Context snapshot for starting a fresh conversation focused on **Mobile HTTPS Hardware QA**, **Download Analytics Tracking**, and **DRY/SRP + SEO/A11Y final audit** (all Wave 1 & Wave 2 features complete).
+> Context snapshot for starting a fresh conversation focused on **Mobile HTTPS Hardware QA** and **Pre-Launch Ops** (all Wave 1, Wave 2, download analytics, and DRY/SRP/SEO/A11Y audit work complete).
 >
 > **Updated:** 2026-12-10  
 > **Repository:** `https://github.com/nmrisrl11/doombooth` (`main`)  
@@ -10,7 +10,7 @@
 
 ## 1. Completed & Verified (Phases 0–5 + Landing, Capture & Studio Redesigns)
 
-All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cmd run lint:all`, `npm.cmd run format:check`, `npm.cmd run test` — `61/61` tests across 12 test files, `npm.cmd run build`):
+All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cmd run lint:all`, `npm.cmd run format:check`, `npm.cmd run test` — `63/63` tests across 13 test files, `npm.cmd run build`):
 
 - **Core Engine & `ThemePack` (`src/lib/`, `src/store/`, `src/themes/`):**
   - `src/themes/types.ts` + `src/lib/layouts.ts` (`strip-4` `600×1800`, `story-9-16` `1080×1920`, `poster-4-5` `1080×1350`, `grid-2-2` `1080×1080`, `suit-4-5` **Suit Up** `1080×1350` face-in-hole standee, `computeCoverCrop`, normalized `0..1` sticker geometry, and `PhotoTransform` face-fit clamping).
@@ -23,11 +23,11 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
   - `src/lib/assets.ts` + `src/lib/asset-versions.ts` + `src/vite-env.d.ts`: Routes all 60 R2-managed WebPs (`16` frames, `36` stickers, `8` suits) to `VITE_R2_ASSETS_URL` (`https://doombooth-assets.nmrisrl.dev`) with `?v=<sha256-8>` cache busting and automatic local `/images/*` fallback when unset; keeps `hero-backdrop.webp` and `sample-portrait.webp` same-origin local for fast LCP.
   - `scripts/optimize-assets.py` + `scripts/sync-r2.py` (`assets:optimize`, `assets:sync-r2`, `assets:sync-versions`): Synced all 60 optimized WebPs to `doombooth-assets` with `Cache-Control: public, max-age=31536000, immutable`, verified byte-for-byte via `--verify-cdn`, and untracked migrated tiers from Git (`.gitignore`) while stripping them from `dist/` when `VITE_R2_ASSETS_URL` is configured.
   - `vite.config.ts` + `scripts/offline-build.ts` + `scripts/offline-worker.js` + `src/lib/offline-app.ts`: Vendor `codeSplitting` (`react`, `radix`, `icons`, `state`), automatic `<link rel="preconnect">` to R2, and production `/sw.js` precaching core chunks (including lazy `gifenc` for first-use offline GIF export), 4 Latin `.woff2` fonts, local landing images, and core install icon, plus on-demand runtime caching and Cache-First CORS caching for immutable R2 assets.
-  - Runtime memory & analytics polish: Immediate offscreen export `<canvas>` buffer release (`canvas.width = 0; canvas.height = 0` in `src/lib/renderer.ts`), unmount-safe 4s Blob URL revocation (`src/hooks/use-share.ts`), `@vercel/analytics/react` wired in `src/main.tsx`, and root MIT `LICENSE`.
+  - Runtime memory & analytics polish: Immediate offscreen export `<canvas>` buffer release (`canvas.width = 0; canvas.height = 0` in `src/lib/renderer.ts` & `src/lib/gif-exporter.ts`), unmount-safe 4s Blob URL revocation (`src/hooks/use-share.ts`), `@vercel/analytics/react` wired in `src/main.tsx` + privacy-safe aggregate export tracking (`trackBoothExport` in `src/lib/analytics.ts`), and root MIT `LICENSE`.
 - **CI/CD, Git Hooks & Core Unit Test Suite:**
   - `.github/workflows/ci.yml`: Parallel GitHub Actions workflow (`lint`, `format`, `typecheck`, `test`, `build`) with Node 24 npm caching and a gated `deploy` job that ships the prebuilt `.vercel/output` artifact to `doombooth.vercel.app` on `main` pushes (`vercel.json` sets `git.deploymentEnabled.main: false` to prevent duplicate deploys).
   - `lefthook.yml` + `scripts/install-git-hooks.mjs`: Parallel `pre-commit` (`oxlint`, `tailwind-lint`, `oxfmt` on staged files) and `pre-push` (`typecheck`, `test`) Git hooks.
-  - Expanded Vitest suite to **52 tests across 10 files**, adding `tests/filters.test.ts` (all 10 filters + Glitch RGB shift + tainted-canvas fallback), `tests/canvas-utils.test.ts` (`traceRoundedRect`, watermark, `crossOrigin="anonymous"` CORS invariant, SVG cache deduplication/eviction), `tests/ticket-stamp.test.ts` (Cinema Ticket Stub geometry, XML escaping, Canvas 2D drawing), and Suit Up/stamp/ticket coverage in `tests/booth-store.test.ts`.
+  - Expanded Vitest suite to **63 tests across 13 files**, covering layouts, filters, canvas/CORS utils, Cinema Ticket Stub, Suit Up/store invariants, Web Audio SFX (`tests/booth-audio.test.ts`), GIF encoding (`tests/gif-exporter.test.ts`), and export analytics (`tests/analytics.test.ts`).
 - **Capture, Upload & Export Hooks (`src/hooks/`, `src/lib/`):**
   - `src/hooks/use-camera.ts` (`getUserMedia`, facingMode, mirror parity on capture, request-ID race protection, strict track cleanup).
   - `src/hooks/use-capture-sequence.ts` (countdown timer, cancellation, Escape key, shutter flash, Manual/Auto multi-slot sequencing).
@@ -55,7 +55,7 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 - **Redesigned Step 2 Studio (Approved & Verified):**
   - `src/components/studio/studio-view.tsx`: Equal-height 2-card darkroom layout matching Capture (`lg:items-stretch`), recessed `Retake | New Booth` header well, mono format readout, matte obsidian concentric proof well with crisp `ring-1 ring-white/10` sharp print edges (zero drop shadow, zero corner clipping), and anchored `Share` + `Preview & Save` footer.
   - `src/components/studio/studio-tool-dock.tsx` + `src/components/studio/panels/` (`frames-panel.tsx`, `filters-panel.tsx`, `stickers-panel.tsx`, `stamp-panel.tsx`): Theme-agnostic concentric `TabsList` (`16 → 10 → 6px`), `ScrollArea` body with custom obsidian/emerald scrollbars, 2-column edge-to-edge artwork Frame cards (16 frames with focal crops), 2-column live photo contact-sheet Filters (10 grades), concentric `Relics | Arcane FX | Stamps` Sticker grid (54 original stickers with hybrid WebP/SVG support and faded radial dot-pattern card backgrounds) with zero-CLS `Clear all`, and structured Stamp panel with editable **Main Title** (`DOOMSDAY` default), editable **Sub-Stamp**, 16 movie/multiverse quick presets, a draggable/resizable/rotatable **Cinema Ticket Stub** (`src/lib/ticket-stamp.ts`, `IMAX`/`DOLBY`/`3D`/`SCREENX`/`2D`, custom date, row, seat & screen with 1:1 normalized Canvas 2D export parity), and a subtle fixed bottom-edge site watermark (`DOOMBOOTH · doombooth.vercel.app`).
-  - `src/components/studio/export-preview-dialog.tsx` + `src/hooks/use-pan-inspect.ts` + `src/lib/gif-exporter.ts`: Split 2-column **Final Print Preview** modal (clean header with `×` close button, unobstructed obsidian proof well on the left, dedicated right Export Inspector with `Static PNG | Animated GIF` toggle for multi-photo layouts, **Loop / Boomerang** + **Fast / Normal / Slow** GIF controls, **Fit View / Inspect 100%** with GPU-composited 1:1 drag-to-pan and auto-hiding pan hint, output spec readout, and grouped `Download` + `Share` actions).
+  - `src/components/studio/export-preview-dialog.tsx` + `src/components/studio/export-inspector-panel.tsx` + `src/hooks/use-pan-inspect.ts` + `src/lib/gif-exporter.ts`: Split 2-column **Final Print Preview** modal (clean header with `×` close button, unobstructed obsidian proof well on the left, dedicated right Export Inspector with `Static PNG | Animated GIF` toggle for multi-photo layouts, **Loop / Boomerang** + **Fast / Normal / Slow** GIF controls, **Fit View / Inspect 100%** with GPU-composited 1:1 drag-to-pan and auto-hiding pan hint, output spec readout, polite `aria-live` export confirmation, and grouped `Download` + `Share` actions).
   - `src/lib/booth-audio.ts`: Zero-asset Web Audio API synthesizer for countdown ticks (`660 Hz` / `880 Hz`) and two-stage mechanical shutter SFX, wired to `useCaptureSequence` and a persistent mute toggle in `CameraStage`.
   - `src/components/studio/sticker-overlay.tsx`: Direct-DOM 1:1 Pointer Events drag/scale/rotate with normalized `0..1` coordinates.
 
@@ -77,16 +77,14 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 
 ## 3. Immediate Next Steps (Start Here in New Conversation)
 
-1. **Verify CI Deploy & Mobile HTTPS Hardware QA:**
+1. **Verify CI Deploy & Pre-Launch Ops:**
    - Confirm the GitHub Actions `CI & Deploy` run on `main` deploys cleanly to `doombooth.vercel.app` with R2 assets (`doombooth-assets.nmrisrl.dev`) and `/sw.js`.
    - Enable Vercel Web Analytics, verify Search Console ownership + submit `/sitemap.xml`.
-   - Run **Mobile HTTPS Hardware QA** (iOS Safari + Android Chrome camera, mirror parity, Web Audio SFX unlock, touch gestures, 8-suit Multi-Suit Switcher, 1:1 pan inspect, GIF export, History Back/Forward, Web Share API, and OG card unfurl).
-2. **Pre-Launch Polish (`docs/TODO.local.md`):**
-   - Track successful PNG/GIF downloads via `@vercel/analytics`.
-   - Run final DRY/SRP, SEO, and WCAG/A11Y audit.
+2. **Mobile HTTPS Hardware QA:**
+   - Test on real iOS Safari + Android Chrome: front/rear camera switching, mirror parity, Web Audio SFX unlock, touch gestures, 8-suit Multi-Suit Switcher, 1:1 pan inspect, GIF export, History Back/Forward, Web Share API, and OG card unfurl.
 
 ---
 
 ## 4. Suggested First Prompt for the New Conversation
 
-> `/load-project-context` and read `docs/handoff.md`. Wave 1 & Wave 2 polish (Web Audio SFX, Animated 4-Cut GIF / Boomerang export, split Final Print Preview with 1:1 drag-to-pan) are complete — let's tackle the items in `docs/TODO.local.md` (download tracking + DRY/SRP, SEO, and A11Y audit).
+> `/load-project-context` and read `docs/handoff.md`. All Wave 1, Wave 2, analytics, and final DRY/SRP/SEO/A11Y audit tasks are complete — let's handle any fixes found during Mobile HTTPS Hardware QA.
