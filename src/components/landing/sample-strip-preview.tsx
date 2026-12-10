@@ -101,7 +101,7 @@ const SHOWCASE_LOOKS: readonly ShowcaseLook[] = [
 	{
 		id: "star-steel",
 		label: "Star-Spangled Steel",
-		shortLabel: "Vibranium",
+		shortLabel: "Steel",
 		backdropSrc: resolveAssetUrl("/images/frames/star-steel-backdrop.webp"),
 		backdropPosition: "object-bottom",
 		topTagline: "FIRST AVENGER · VIBRANIUM",
@@ -301,12 +301,15 @@ export const SampleStripPreview = memo(function SampleStripPreview() {
 					) : null}
 
 					{/* Top Frame Tagline */}
-					<p className="relative z-10 mb-2 text-center font-mono text-[8px] font-semibold tracking-[0.2em] text-slate-100/90 uppercase drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] sm:text-[9px]">
+					<p
+						aria-hidden="true"
+						className="relative z-10 mb-2 text-center font-mono text-[8px] font-semibold tracking-[0.2em] text-slate-100/90 uppercase drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] sm:text-[9px]"
+					>
 						{activeLook.topTagline}
 					</p>
 
 					{/* 2x2 Photo Grid */}
-					<div className="relative z-10 grid grid-cols-2 gap-2">
+					<div aria-hidden="true" className="relative z-10 grid grid-cols-2 gap-2">
 						{activeLook.shots.map((shot) => (
 							<div
 								key={shot.code}
@@ -339,6 +342,7 @@ export const SampleStripPreview = memo(function SampleStripPreview() {
 
 					{/* Frame Bottom Plate (matches real Canvas 2D footer styling) */}
 					<div
+						aria-hidden="true"
 						className={cn(
 							"relative z-10 mt-2.5 text-center",
 							activeLook.isComic

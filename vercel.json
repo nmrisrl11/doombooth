@@ -58,7 +58,7 @@
 		},
 		{
 			"source": "/(favicon\\.svg|favicon\\.ico|apple-touch-icon\\.png)",
-			"headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
 		},
 		{
 			"source": "/(og-image\\.jpg|site\\.webmanifest|robots\\.txt)",
@@ -71,7 +71,7 @@
 	],
 	"rewrites": [
 		{
-			"source": "/(.*)",
+			"source": "/((?!\\.well-known/).*)",
 			"destination": "/index.html"
 		}
 	]
