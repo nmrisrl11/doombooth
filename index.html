@@ -13,7 +13,16 @@
 			name="description"
 			content="A free browser photobooth inspired by Doomsday. Snap or upload a photo, layer metallic masks, arcane runes, comic frames, and glitch overlays, and export instantly for IG Stories, TikTok, or 4-cut strips."
 		/>
+		<meta
+			name="keywords"
+			content="DOOMBOOTH, Doomsday photobooth, browser photobooth, 4-cut photo strip, IG story maker, Suit Up standee, client-side photobooth, comic stickers"
+		/>
+		<meta name="application-name" content="DOOMBOOTH" />
+		<meta name="author" content="Nomer Israel" />
+		<meta name="robots" content="index, follow, max-image-preview:large" />
+		<link rel="canonical" href="https://doombooth.vercel.app/" />
 		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="en_US" />
 		<meta property="og:url" content="https://doombooth.vercel.app/" />
 		<meta property="og:site_name" content="DOOMBOOTH" />
 		<meta property="og:title" content="DOOMBOOTH — Step into the Incursion." />
@@ -46,9 +55,72 @@
 		<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@type": "WebSite",
+						"@id": "https://doombooth.vercel.app/#website",
+						"name": "DOOMBOOTH",
+						"alternateName": "Doomsday Photobooth",
+						"url": "https://doombooth.vercel.app/",
+						"description": "A 100% client-side, Doomsday-inspired browser photobooth for 4-cut strips, vertical stories, posters, 2x2 grids, and Suit Up standees.",
+						"inLanguage": "en",
+						"author": {
+							"@type": "Person",
+							"name": "Nomer Israel",
+							"url": "https://github.com/nmrisrl11"
+						}
+					},
+					{
+						"@type": "WebApplication",
+						"@id": "https://doombooth.vercel.app/#app",
+						"name": "DOOMBOOTH",
+						"url": "https://doombooth.vercel.app/",
+						"description": "Snap or upload photos into 4-cut strips, 9:16 stories, 4:5 posters, 2x2 grids, and Suit Up standees with 16 cinematic frames, 10 filters, and 46 original stickers — 100% local in your browser.",
+						"applicationCategory": "MultimediaApplication",
+						"operatingSystem": "Any",
+						"browserRequirements": "Requires JavaScript and HTML5 Canvas 2D support.",
+						"inLanguage": "en",
+						"isAccessibleForFree": true,
+						"image": "https://doombooth.vercel.app/og-image.jpg",
+						"offers": {
+							"@type": "Offer",
+							"price": "0",
+							"priceCurrency": "USD"
+						},
+						"author": {
+							"@type": "Person",
+							"name": "Nomer Israel",
+							"url": "https://github.com/nmrisrl11"
+						},
+						"featureList": [
+							"5 export formats: 4-Cut Strip, 9:16 Story, 4:5 Poster, 2x2 Grid, and Suit Up standees",
+							"16 original cinematic and comic-splash artwork frames",
+							"10 deterministic Canvas 2D color-grade filters",
+							"46 original Relics, Arcane FX, and Stamp stickers",
+							"100% local in-browser processing with zero accounts and zero uploads"
+						]
+					}
+				]
+			}
+		</script>
 	</head>
 	<body>
 		<div id="root"></div>
+		<noscript>
+			<p
+				style="
+					padding: 2rem;
+					text-align: center;
+					color: #f8fafc;
+					font-family: system-ui, sans-serif;
+				"
+			>
+				Enable JavaScript to launch DOOMBOOTH.
+			</p>
+		</noscript>
 		<script type="module" src="/src/main.tsx"></script>
 	</body>
 </html>

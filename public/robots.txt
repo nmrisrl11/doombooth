@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://doombooth.vercel.app/sitemap.xml
