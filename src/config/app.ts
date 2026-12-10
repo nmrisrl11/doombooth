@@ -32,8 +32,14 @@ export const TICKET_LIMITS = {
 	maxTheaterLength: 18,
 } as const;
 
-export function formatExportFilename(prefix = "doombooth", date = new Date()): string {
+export type ExportFileExtension = "png" | "gif";
+
+export function formatExportFilename(
+	prefix = "doombooth",
+	date = new Date(),
+	extension: ExportFileExtension = "png",
+): string {
 	const pad = (value: number): string => String(value).padStart(2, "0");
 	const stamp = `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}-${pad(date.getHours())}${pad(date.getMinutes())}`;
-	return `${prefix}-${stamp}.png`;
+	return `${prefix}-${stamp}.${extension}`;
 }

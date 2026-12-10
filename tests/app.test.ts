@@ -11,6 +11,9 @@ describe("app scaffold", () => {
 	it("formats export filenames deterministically", () => {
 		const sampleDate = new Date(2026, 11, 18, 19, 5);
 		expect(formatExportFilename("doombooth", sampleDate)).toBe("doombooth-20261218-1905.png");
+		expect(formatExportFilename("doombooth", sampleDate, "gif")).toBe(
+			"doombooth-20261218-1905.gif",
+		);
 	});
 
 	it("merges Tailwind classes cleanly with cn()", () => {

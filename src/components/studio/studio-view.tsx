@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useFaceDrag } from "@/hooks/use-face-drag";
-import { useShare } from "@/hooks/use-share";
+import { type ExportBlobOptions, useShare } from "@/hooks/use-share";
 import { getLayoutPreset } from "@/lib/layouts";
 import { renderBoothCanvas } from "@/lib/renderer";
 import { preloadSvgStickers } from "@/lib/svg-loader";
@@ -204,8 +204,8 @@ export function StudioView() {
 	}, [exportParams, selectSticker, share]);
 
 	const handleShareBlob = useCallback(
-		(blob: Blob) => {
-			void share.shareBlob(blob);
+		(blob: Blob, options?: ExportBlobOptions) => {
+			void share.shareBlob(blob, options);
 		},
 		[share],
 	);

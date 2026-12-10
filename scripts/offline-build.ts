@@ -89,6 +89,7 @@ export function offlineBuild(): Plugin {
 					core.add(`/${file}`);
 					for (const css of chunk.viteMetadata?.importedCss ?? []) core.add(`/${css}`);
 					for (const imported of chunk.imports) visit(imported);
+					for (const dynamicImported of chunk.dynamicImports) visit(dynamicImported);
 				};
 
 				for (const entry of OFFLINE_ENTRIES) {

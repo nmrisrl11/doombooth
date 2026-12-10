@@ -1,10 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { APP_CONFIG, formatExportFilename } from "@/config/app";
+import { APP_CONFIG, type ExportFileExtension, formatExportFilename } from "@/config/app";
 import { exportBoothPngBlob, type RenderBoothOptions } from "@/lib/renderer";
 
 export type ExportStatus = "idle" | "exporting" | "saved" | "shared" | "error";
 
 export type ExportRenderParams = Omit<RenderBoothOptions, "includeStickers" | "targetCanvas">;
+
+export interface ExportBlobOptions {
+	readonly extension?: ExportFileExtension;
+	readonly mimeType?: string;
+}
 
 export interface UseShareResult {
 	readonly canWebShare: boolean;
@@ -13,8 +18,8 @@ export interface UseShareResult {
 	readonly errorMessage: string | null;
 	readonly downloadPng: (params: ExportRenderParams) => Promise<void>;
 	readonly sharePng: (params: ExportRenderParams) => Promise<void>;
-	readonly downloadBlob: (blob: Blob) => void;
-	readonly shareBlob: (blob: Blob) => Promise<void>;
+	readonly downloadBlob: (blob: Blob, options?: ExportBlobOptions) => void;
+	readonly shareBlob: (blob: Blob, options?: ExportBlobOptions) => Promise<void>;
 }
 
 function triggerBlobDownload(blob: Blob, filename: string): void {
@@ -63,9 +68,10 @@ export function useShare(): UseShareResult {
 	}, []);
 
 	const downloadBlob = useCallback(
-		(blob: Blob) => {
+		(blob: Blob, options?: ExportBlobOptions) => {
 			setErrorMessage(null);
-			const filename = formatExportFilename("doombooth");
+			const extension = options?.extension ?? (blob.type === "image/gif" ? "gif" : "png");
+			const filename = formatExportFilename("doombooth", new Date(), extension);
 			triggerBlobDownload(blob, filename);
 			setStatus("saved");
 			scheduleResetStatus();
@@ -74,9 +80,11 @@ export function useShare(): UseShareResult {
 	);
 
 	const shareOrDownloadBlob = useCallback(
-		async (blob: Blob) => {
-			const filename = formatExportFilename("doombooth");
-			const file = new File([blob], filename, { type: "image/png" });
+		async (blob: Blob, options?: ExportBlobOptions) => {
+			const extension = options?.extension ?? (blob.type === "image/gif" ? "gif" : "png");
+			const mimeType = options?.mimeType ?? (extension === "gif" ? "image/gif" : "image/png");
+			const filename = formatExportFilename("doombooth", new Date(), extension);
+			const file = new File([blob], filename, { type: mimeType });
 
 			if (canWebShare && navigator.canShare({ files: [file] })) {
 				try {
@@ -140,11 +148,11 @@ export function useShare(): UseShareResult {
 	);
 
 	const shareBlob = useCallback(
-		async (blob: Blob) => {
+		async (blob: Blob, options?: ExportBlobOptions) => {
 			setStatus("exporting");
 			setErrorMessage(null);
 			try {
-				await shareOrDownloadBlob(blob);
+				await shareOrDownloadBlob(blob, options);
 			} catch (error: unknown) {
 				setStatus("error");
 				setErrorMessage(
