@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CameraStatus } from "@/hooks/use-camera";
+import { playCountdownTick, playShutterSound, unlockBoothAudio } from "@/lib/booth-audio";
 import type { CapturedPhoto } from "@/themes/types";
 
 export type CountdownOption = 0 | 3 | 5;
@@ -14,6 +15,7 @@ interface UseCaptureSequenceOptions {
 	readonly activeSlotIndex: number;
 	readonly capturePace: CapturePace;
 	readonly countdownSeconds: CountdownOption;
+	readonly sfxMuted?: boolean;
 	readonly captureFrame: () => Promise<CapturedPhoto | null>;
 	readonly onSetActiveSlotIndex: (index: number) => void;
 	readonly onSetSlotPhoto: (index: number, photo: CapturedPhoto) => void;
@@ -35,6 +37,7 @@ export function useCaptureSequence({
 	activeSlotIndex,
 	capturePace,
 	countdownSeconds,
+	sfxMuted = false,
 	captureFrame,
 	onSetActiveSlotIndex,
 	onSetSlotPhoto,
@@ -47,6 +50,10 @@ export function useCaptureSequence({
 	// Track all pending timeouts & sequence cancellation cleanly for unmount/cancel safety.
 	const sequenceTokenRef = useRef(0);
 	const activeTimersRef = useRef<Set<number>>(new Set());
+	const sfxMutedRef = useRef(sfxMuted);
+	useEffect(() => {
+		sfxMutedRef.current = sfxMuted;
+	}, [sfxMuted]);
 
 	const clearAllTimers = useCallback(() => {
 		for (const timerId of activeTimersRef.current) {
@@ -110,6 +117,10 @@ export function useCaptureSequence({
 	const runCaptureSequence = useCallback(async () => {
 		if (cameraStatus !== "ready" || isCapturingSequence) return;
 
+		if (!sfxMutedRef.current) {
+			unlockBoothAudio();
+		}
+
 		// Manual mode snaps only the active slot; Auto mode sequences through all remaining empty slots.
 		const emptyIndices: number[] = [];
 		for (let i = 0; i < slotCount; i++) {
@@ -132,6 +143,9 @@ export function useCaptureSequence({
 				for (let sec = countdownSeconds; sec >= 1; sec--) {
 					if (sequenceTokenRef.current !== token) return;
 					setCountdownRemaining(sec);
+					if (!sfxMutedRef.current) {
+						playCountdownTick(sec);
+					}
 					onAnnounce(`Capturing slot ${targetSlot + 1} in ${sec}`);
 					const ok = await waitMs(1000, token);
 					if (!ok) return;
@@ -140,6 +154,9 @@ export function useCaptureSequence({
 
 			if (sequenceTokenRef.current !== token) return;
 			setCountdownRemaining(null);
+			if (!sfxMutedRef.current) {
+				playShutterSound();
+			}
 			triggerFlash();
 
 			const photo = await captureFrame();

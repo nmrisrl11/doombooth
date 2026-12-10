@@ -1,4 +1,4 @@
-import { RefreshCwIcon, XIcon } from "lucide-react";
+import { RefreshCwIcon, Volume2Icon, VolumeXIcon, XIcon } from "lucide-react";
 import { memo } from "react";
 import {
 	BoothCameraIcon,
@@ -33,6 +33,8 @@ interface CameraStageProps {
 	readonly countdownRemaining: number | null;
 	readonly isCapturingSequence: boolean;
 	readonly isFlashing: boolean;
+	readonly sfxMuted: boolean;
+	readonly onToggleSfxMuted: () => void;
 	readonly onChangeCountdown: (seconds: CountdownOption) => void;
 	readonly onRunSequence: () => void;
 	readonly onCancelSequence: () => void;
@@ -51,6 +53,8 @@ export const CameraStage = memo(function CameraStage({
 	countdownRemaining,
 	isCapturingSequence,
 	isFlashing,
+	sfxMuted,
+	onToggleSfxMuted,
 	onChangeCountdown,
 	onRunSequence,
 	onCancelSequence,
@@ -223,8 +227,38 @@ export const CameraStage = memo(function CameraStage({
 					)}
 				</div>
 
-				{/* Right: Matching Recessed Camera Well (Mirror & Switch) */}
+				{/* Right: Matching Recessed Camera Well (Sound, Mirror & Switch) */}
 				<div className="inline-flex h-10 w-fit items-center gap-1 justify-self-end rounded-xl border border-border/75 bg-background/80 p-1">
+					<Tooltip>
+						<TooltipTrigger asChild>
+							<button
+								type="button"
+								onClick={onToggleSfxMuted}
+								aria-label={
+									sfxMuted ? "Unmute shutter and timer sounds" : "Mute shutter and timer sounds"
+								}
+								aria-pressed={!sfxMuted}
+								className={cn(
+									"booth-tactile inline-flex size-8 items-center justify-center rounded-lg border text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+									!sfxMuted
+										? "border-white/15 bg-surface-elevated text-foreground"
+										: "border-transparent text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground",
+								)}
+							>
+								{sfxMuted ? (
+									<VolumeXIcon aria-hidden="true" className="size-3.5" />
+								) : (
+									<Volume2Icon aria-hidden="true" className="size-3.5 text-accent-glow" />
+								)}
+							</button>
+						</TooltipTrigger>
+						<TooltipContent side="top">
+							{sfxMuted ? "Shutter & timer sound is off" : "Shutter & timer sound is on"}
+						</TooltipContent>
+					</Tooltip>
+
+					<span aria-hidden="true" className="h-4 w-px bg-border/80" />
+
 					<Tooltip>
 						<TooltipTrigger asChild>
 							<button

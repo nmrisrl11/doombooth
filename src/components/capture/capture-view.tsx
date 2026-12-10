@@ -25,6 +25,11 @@ import {
 	type CountdownOption,
 	useCaptureSequence,
 } from "@/hooks/use-capture-sequence";
+import {
+	readSfxMutedPreference,
+	unlockBoothAudio,
+	writeSfxMutedPreference,
+} from "@/lib/booth-audio";
 import { filesToCapturedPhotos } from "@/lib/image-upload";
 import { getLayoutPreset } from "@/lib/layouts";
 import { cn } from "@/lib/utils";
@@ -53,6 +58,7 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 	const [mode, setMode] = useState<CaptureInputMode>(initialMode);
 	const [capturePace, setCapturePace] = useState<CapturePace>("manual");
 	const [countdownSeconds, setCountdownSeconds] = useState<CountdownOption>(3);
+	const [sfxMuted, setSfxMuted] = useState<boolean>(readSfxMutedPreference);
 	const [rawActiveSlotIndex, setActiveSlotIndex] = useState<number>(0);
 	const activeSlotIndex = rawActiveSlotIndex < preset.slotCount ? rawActiveSlotIndex : 0;
 	const [statusAnnouncement, setStatusAnnouncement] = useState("");
@@ -70,6 +76,7 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 		activeSlotIndex,
 		capturePace,
 		countdownSeconds,
+		sfxMuted,
 		captureFrame: camera.captureFrame,
 		onSetActiveSlotIndex: setActiveSlotIndex,
 		onSetSlotPhoto: setSlotPhoto,
@@ -105,6 +112,15 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 	const handleRunSequence = useCallback(() => {
 		void sequence.runCaptureSequence();
 	}, [sequence]);
+
+	const handleToggleSfxMuted = useCallback(() => {
+		const nextMuted = !sfxMuted;
+		setSfxMuted(nextMuted);
+		writeSfxMutedPreference(nextMuted);
+		if (!nextMuted) {
+			unlockBoothAudio();
+		}
+	}, [sfxMuted]);
 
 	const handleBulkUploadFiles = useCallback(
 		async (files: FileList | File[]) => {
@@ -324,6 +340,8 @@ export function CaptureView({ initialMode = "camera" }: CaptureViewProps) {
 							countdownRemaining={sequence.countdownRemaining}
 							isCapturingSequence={sequence.isCapturingSequence}
 							isFlashing={sequence.isFlashing}
+							sfxMuted={sfxMuted}
+							onToggleSfxMuted={handleToggleSfxMuted}
 							onChangeCountdown={setCountdownSeconds}
 							onRunSequence={handleRunSequence}
 							onCancelSequence={sequence.cancelSequence}
