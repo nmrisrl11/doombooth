@@ -5,10 +5,10 @@
 Step into the Incursion.
 
 - [Home & Showcase](https://doombooth.vercel.app/): Preview live frame styles, explore all five export formats, and test draggable stickers in the interactive playground.
-- [Open Photobooth](https://doombooth.vercel.app/capture): Capture photos with WebRTC camera controls (front/rear lens, mirror parity, Off/3s/5s timer, Manual or Auto sequencing) or upload images directly from your device.
+- [Open Photobooth](https://doombooth.vercel.app/capture): Capture photos with WebRTC camera controls (front/rear lens, mirror parity, Off/3s/5s timer, muteable Web Audio countdown & shutter SFX, Manual or Auto sequencing) or upload images directly from your device.
 - Formats: 4-Cut Strip (600x1800), Story / TikTok (1080x1920), IG Poster (1080x1350), 2x2 Grid (1080x1080), and Suit Up (1080x1350 face-in-hole standees with 8 cinema-grade suits, Multi-Suit Switcher, and drag/zoom/tilt face alignment).
-- Studio customization: 16 cinematic and comic-splash artwork frames, 10 deterministic Canvas 2D color-grade filters, 54 original Relics, Arcane FX, and Stamp stickers, a draggable Cinema Ticket Stub overlay, editable bottom-plate title and sub-stamp, toggleable Suit Up Poster Badge, and full-resolution PNG export with Final Print Preview and Web Share API.
-- Privacy: All camera streams, uploaded photos, canvas compositing, and PNG exports run strictly locally in the user's browser. Unofficial fan-made project; not affiliated with or endorsed by Marvel Studios or Disney.
+- Studio customization: 16 cinematic and comic-splash artwork frames, 10 deterministic Canvas 2D color-grade filters, 54 original Relics, Arcane FX, and Stamp stickers, a draggable Cinema Ticket Stub overlay, editable bottom-plate title and sub-stamp, toggleable Suit Up Poster Badge, full-resolution PNG export (with 1:1 drag-to-pan 100% inspection), animated 4-Cut Loop/Boomerang GIF flipbook export, and Web Share API.
+- Privacy: All camera streams, uploaded photos, canvas compositing, and PNG/GIF exports run strictly locally in the user's browser. Unofficial fan-made project; not affiliated with or endorsed by Marvel Studios or Disney.
 
 ## Links
 

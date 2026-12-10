@@ -32,7 +32,7 @@
 
 - [x] Implement 10 canvas-compatible cinematic & comic filters in `src/lib/filters.ts` (_Natural_, _Latverian Emerald_, _Brushed Chrome_, _Incursion Glitch_, _IMAX Noir_, _Halftone Ink_, _Quantum Realm_, _Asgard Gold_, _Crimson Hex_, _Silver Age '64_).
 - [x] Build 16 themed artwork frames in `src/themes/doomsday/frames.ts` (backed by optimized WebP artwork in `public/images/frames/` with adaptive footer legibility scrims: _IMAX Theatrical_, _Doom Sovereign_, _Latverian Citadel_, _Multiverse Incursion_, _Comic Splash #616_, _Avengers Gold_, _Vibranium Night_, _Sanctum Portal_, _Quantum Cosmos_, _Sentinel Ash_, _Fantastic Horizon_, _Optic Visor_, _Mjolnir Storm_, _Ten Rings Aura_, _Thunderbolts Noir_, _Star-Spangled Steel_).
-- [x] Craft 46 crisp original stickers in `src/themes/doomsday/stickers.ts` with hybrid die-cut WebP (`public/images/stickers/`) + inline SVG fallback across 3 categories:
+- [x] Craft 54 crisp original stickers in `src/themes/doomsday/stickers.ts` with hybrid die-cut WebP (`public/images/stickers/`) + inline SVG fallback across 3 categories:
   - **Relics** (16 iconic hero/villain items: Star Shield, Storm Hammer, Arc Core, Monarch Mask, Cosmic Gauntlet, Time Amulet, Vibranium Claws, Web Emblem, Emerald Hood, Kinetic Ace, Ten Rings, Adamantium Claws, Twin Katanas, Stormbreaker, Fantastic 4, Psychic Helm)
   - **Arcane FX** (12 comic/cosmic energy effects: Sling Portal, Emerald Runes, Crimson Hex, Thunder Bolt, Kirby Krackle, Arcane Gaze, Optic Beam, Spider-Sense, Kinetic Burst, Bifrost Flare, Cosmic Flame, Incursion Rift)
   - **Stamps** (18 comic bursts, iconic quotes, SFX & hashtags: `DOOM!`, `ASSEMBLE!`, `SNAP!`, `KRAKOOM!`, `MEANWHILE...`, `ISSUE #616`, `VARIANT`, `ADMIT ONE`, `DOOMSDAY 2026`, `TO ME, MY X-MEN!`, `I CAN DO THIS ALL DAY`, `ON YOUR LEFT`, `FLAME ON!`, `WAKANDA FOREVER`, `SNIKT!`, `#DOOMSDAY`, `#TEAMDOOM`, `#EARTH616`)
@@ -75,7 +75,7 @@
 ## Wave 2 — Pre-Showing Polish (Dec 12–15)
 
 - [x] Expand **Suit Up** standee roster to 8 cinema-grade `1080×1350` transparent WebP standees in `src/themes/doomsday/suit.ts` (**Armored Emerald Cloak**, **Sovereign White Cloak**, **Sanctum Mystic Cloak**, **Coven Crimson Cloak**, **Coven Indigo Cloak**, **Coven Emerald Cloak**, **Vibranium Stealth Armor**, and **Multiverse Flight Suit**).
-- [ ] Cinema Ticket Stamp overlay (`IMAX · DEC 16 · ROW / SEAT`).
-- [ ] Animated 4-Cut GIF / Boomerang export (`gifenc`).
-- [ ] Muteable Web Audio API countdown & shutter SFX.
-- [ ] Second sticker & frame drop + PWA offline support.
+- [x] Cinema Ticket Stamp overlay (`IMAX · DEC 16 · ROW / SEAT`, draggable/resizable/rotatable with 1:1 Canvas 2D export).
+- [x] Animated 4-Cut GIF / Boomerang export (`gifenc` lazy-loaded 4:5 flipbook with Loop/Boomerang + Fast/Normal/Slow controls in split Final Print Preview).
+- [x] Muteable Web Audio API countdown & mechanical shutter SFX (`src/lib/booth-audio.ts`, persisted in `localStorage`).
+- [x] Second sticker drop (54 total stickers, 36 die-cut WebPs on R2) + PWA offline Service Worker (`/sw.js`, precaching core chunks including `gifenc`).

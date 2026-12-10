@@ -99,13 +99,16 @@ doombooth/
 │   │   └── app.ts              # App flags (DEFAULT_ENTRY_STEP), export filenames, limits
 │   ├── hooks/
 │   │   ├── use-camera.ts           # getUserMedia lifecycle, facingMode, mirror, frame snapshot
-│   │   ├── use-capture-sequence.ts # Countdown timer, shutter flash, Manual/Auto slot sequencing
+│   │   ├── use-capture-sequence.ts # Countdown timer, shutter flash & Web Audio SFX, Manual/Auto sequencing
 │   │   ├── use-face-drag.ts        # rAF-throttled Pointer Events face pan for Suit Up mode
 │   │   ├── use-history-routing.ts  # Two-way Zustand step <-> History API (/ /capture /studio) sync
-│   │   └── use-share.ts            # PNG download + mobile navigator.share fallback
+│   │   ├── use-pan-inspect.ts      # Direct-DOM 1:1 drag-to-pan for 100% print preview inspection
+│   │   └── use-share.ts            # PNG/GIF download + mobile navigator.share fallback
 │   ├── lib/
 │   │   ├── assets.ts           # R2 URL resolver (?v=<hash>) with local /images/* fallback
 │   │   ├── asset-versions.ts   # Generated 8-char SHA-256 content hashes for R2 assets
+│   │   ├── booth-audio.ts      # Synthesized Web Audio API countdown ticks & mechanical shutter SFX
+│   │   ├── gif-exporter.ts     # Lazy gifenc 4:5 flipbook GIF / Boomerang encoder
 │   │   ├── offline-app.ts      # Production Service Worker (/sw.js) registration
 │   │   ├── utils.ts            # cn(), createUniqueId(), and reduced-motion-aware scroll helpers
 │   │   ├── canvas-utils.ts     # Shared traceRoundedRect() and loadDecodedImage() Canvas 2D helpers
