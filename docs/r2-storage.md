@@ -1,6 +1,6 @@
 # Cloudflare R2 Asset Storage & Caching Guide
 
-DOOMBOOTH offloads heavy raster artwork — **frames** (`16` WebPs), **stickers** (`28` WebPs), and **Suit Up standees** (`8` WebPs) — to **Cloudflare R2** (\$0 egress, `Cache-Control: public, max-age=31536000, immutable`), while keeping lightweight landing hero images (`hero-backdrop.webp`, `sample-portrait.webp`), PWA icons, and SEO root files local in `public/`.
+DOOMBOOTH offloads heavy raster artwork — **frames** (`16` WebPs), **stickers** (`36` WebPs), and **Suit Up standees** (`8` WebPs; **60** assets total) — to **Cloudflare R2** (\$0 egress, `Cache-Control: public, max-age=31536000, immutable`), while keeping lightweight landing hero images (`hero-backdrop.webp`, `sample-portrait.webp`), PWA icons, and SEO root files local in `public/`.
 
 ---
 

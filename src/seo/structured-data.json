@@ -21,7 +21,7 @@
 			"@id": "https://doombooth.vercel.app/#app",
 			"name": "DOOMBOOTH",
 			"url": "https://doombooth.vercel.app/",
-			"description": "Snap or upload photos into 4-cut strips, 9:16 stories, 4:5 posters, 2x2 grids, and Suit Up standees with 16 cinematic frames, 10 filters, and 46 original stickers — 100% local in your browser.",
+			"description": "Snap or upload photos into 4-cut strips, 9:16 stories, 4:5 posters, 2x2 grids, and Suit Up standees with 16 cinematic frames, 10 filters, 54 original stickers, and a draggable Cinema Ticket Stub — 100% local in your browser.",
 			"applicationCategory": "MultimediaApplication",
 			"operatingSystem": "Any",
 			"browserRequirements": "Requires JavaScript and HTML5 Canvas 2D support.",
@@ -42,7 +42,7 @@
 				"5 export formats: 4-Cut Strip, 9:16 Story, 4:5 Poster, 2x2 Grid, and Suit Up standees",
 				"16 original cinematic and comic-splash artwork frames",
 				"10 deterministic Canvas 2D color-grade filters",
-				"46 original Relics, Arcane FX, and Stamp stickers",
+				"54 original Relics, Arcane FX, and Stamp stickers plus a draggable Cinema Ticket Stub",
 				"100% local in-browser processing with zero accounts and zero uploads"
 			]
 		}
