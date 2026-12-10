@@ -1,6 +1,6 @@
 # DOOMBOOTH — Session Handoff
 
-> Context snapshot for starting a fresh conversation focused on **Mobile HTTPS Hardware QA** and **Wave 2 Polish** (Cinema Ticket Stamp, animated 4-Cut GIF/Boomerang export, and Web Audio SFX).
+> Context snapshot for starting a fresh conversation focused on **Mobile HTTPS Hardware QA**, **DRY/SRP + SEO/A11Y final audit**, and remaining **Wave 2 Polish** (fan-made Doomsday Emblem, animated 4-Cut GIF/Boomerang export, and Web Audio SFX).
 >
 > **Updated:** 2026-12-10  
 > **Repository:** `https://github.com/nmrisrl11/doombooth` (`main`)  
@@ -10,7 +10,7 @@
 
 ## 1. Completed & Verified (Phases 0–5 + Landing, Capture & Studio Redesigns)
 
-All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cmd run lint:all`, `npm.cmd run format:check`, `npm.cmd run test` — `46/46` tests across 9 test files, `npm.cmd run build`):
+All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cmd run lint:all`, `npm.cmd run format:check`, `npm.cmd run test` — `52/52` tests across 10 test files, `npm.cmd run build`):
 
 - **Core Engine & `ThemePack` (`src/lib/`, `src/store/`, `src/themes/`):**
   - `src/themes/types.ts` + `src/lib/layouts.ts` (`strip-4` `600×1800`, `story-9-16` `1080×1920`, `poster-4-5` `1080×1350`, `grid-2-2` `1080×1080`, `suit-4-5` **Suit Up** `1080×1350` face-in-hole standee, `computeCoverCrop`, normalized `0..1` sticker geometry, and `PhotoTransform` face-fit clamping).
@@ -54,7 +54,7 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
   - `src/components/capture/slot-strip.tsx`: Spacious `grid-cols-2` Film Roll inside a structured `Card` with single top-left slot indices, non-scaling slot selection (zero click shift), zero-CLS `Clear all` in the header, and compact `Tooltip`-wrapped overlay Replace/Clear actions.
 - **Redesigned Step 2 Studio (Approved & Verified):**
   - `src/components/studio/studio-view.tsx`: Equal-height 2-card darkroom layout matching Capture (`lg:items-stretch`), recessed `Retake | New Booth` header well, mono format readout, matte obsidian concentric proof well with crisp `ring-1 ring-white/10` sharp print edges (zero drop shadow, zero corner clipping), and anchored `Share` + `Preview & Save` footer.
-  - `src/components/studio/studio-tool-dock.tsx` + `src/components/studio/panels/` (`frames-panel.tsx`, `filters-panel.tsx`, `stickers-panel.tsx`, `stamp-panel.tsx`): Theme-agnostic concentric `TabsList` (`16 → 10 → 6px`), `ScrollArea` body with custom obsidian/emerald scrollbars, 2-column edge-to-edge artwork Frame cards (16 frames with focal crops), 2-column live photo contact-sheet Filters (10 grades), concentric `Relics | Arcane FX | Stamps` Sticker grid (46 original stickers with hybrid WebP/SVG support and faded radial dot-pattern card backgrounds) with zero-CLS `Clear all`, and structured Stamp panel with editable **Main Title** (`DOOMSDAY` default), editable **Sub-Stamp**, 16 movie/multiverse quick presets, and a subtle fixed bottom-edge site watermark (`DOOMBOOTH · doombooth.vercel.app`).
+  - `src/components/studio/studio-tool-dock.tsx` + `src/components/studio/panels/` (`frames-panel.tsx`, `filters-panel.tsx`, `stickers-panel.tsx`, `stamp-panel.tsx`): Theme-agnostic concentric `TabsList` (`16 → 10 → 6px`), `ScrollArea` body with custom obsidian/emerald scrollbars, 2-column edge-to-edge artwork Frame cards (16 frames with focal crops), 2-column live photo contact-sheet Filters (10 grades), concentric `Relics | Arcane FX | Stamps` Sticker grid (46 original stickers with hybrid WebP/SVG support and faded radial dot-pattern card backgrounds) with zero-CLS `Clear all`, and structured Stamp panel with editable **Main Title** (`DOOMSDAY` default), editable **Sub-Stamp**, 16 movie/multiverse quick presets, a draggable/resizable/rotatable **Cinema Ticket Stub** (`src/lib/ticket-stamp.ts`, `IMAX`/`DOLBY`/`3D`/`SCREENX`/`2D`, custom date, row, seat & screen with 1:1 normalized Canvas 2D export parity), and a subtle fixed bottom-edge site watermark (`DOOMBOOTH · doombooth.vercel.app`).
   - `src/components/studio/export-preview-dialog.tsx`: Pre-download **Final Print Preview** modal showing the flattened full-res PNG (clears revoked snapshot on close for clean re-open loading state) with conditional `Fit` (zero scrollbar) vs `Inspect 100%` (2D `ScrollArea`) toggle, recessed `Back to Edit | Inspect 100%` left well, and instant `Share` / `Download PNG` reusing the rendered Blob.
   - `src/components/studio/sticker-overlay.tsx`: Direct-DOM 1:1 Pointer Events drag/scale/rotate with normalized `0..1` coordinates.
 
@@ -81,7 +81,7 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
    - Verify Search Console ownership + submit `/sitemap.xml`.
    - Run **Mobile HTTPS Hardware QA** (iOS Safari + Android Chrome camera, mirror parity, touch gestures, 8-suit Multi-Suit Switcher, History Back/Forward, Web Share API, and OG card unfurl).
 2. **Wave 2 Polish (`docs/implementation-plan.md`, Dec 12–15):**
-   - **Cinema Ticket Stamp overlay** (`IMAX · DEC 16 · ROW / SEAT`).
+   - **Original Fan-Made Doomsday Emblem (Planned Backlog):** Generate a borderless die-cut WebP crest (hosted on R2 + inline SVG fallback) usable both as a draggable `Relics` sticker and as an optional centered badge above the bottom watermark on Suit Up (`suit-4-5`) standees (with a `Show emblem` toggle in `SuitUpInspector`).
    - **Animated 4-Cut GIF / Boomerang export** (`gifenc`).
    - **Muteable Web Audio API SFX** (countdown ticks & camera shutter sound).
 

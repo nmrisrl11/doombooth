@@ -114,7 +114,8 @@ doombooth/
 │   │   ├── filters.ts          # CSS preview filter strings + Canvas 2D pixel/filter pipelines
 │   │   ├── renderer.ts         # Deterministic high-res HTML5 <canvas> compositor (photos + frame + stickers + stamp)
 │   │   ├── routing.ts          # Pure pathname <-> BoothStep mapping, Studio guard, and document titles
-│   │   └── svg-loader.ts       # Cached SVG string -> HTMLImageElement loader for crisp canvas drawing
+│   │   ├── svg-loader.ts       # Cached SVG string -> HTMLImageElement loader for crisp canvas drawing
+│   │   └── ticket-stamp.ts     # Perforated Cinema Ticket Stub SVG preview & Canvas 2D renderer
 │   ├── seo/
 │   │   └── structured-data.json # Schema.org WebSite & WebApplication JSON-LD graph
 │   ├── startup/
