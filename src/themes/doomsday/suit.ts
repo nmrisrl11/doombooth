@@ -237,7 +237,121 @@ export const DOOMSDAY_SOVEREIGN_WHITE_SUIT: SuitTemplateDefinition = {
 	svg: DOOMSDAY_SUIT_TEMPLATE.svg,
 };
 
+/**
+ * Sanctum Mystic Cloak cutout (`1080×1350`, 4:5) — crimson-burgundy hooded high-collar cloak,
+ * dark navy-obsidian mystic robes, weathered antique-bronze eye amulet, and candlelit sanctum backdrop.
+ */
+export const DOOMSDAY_SANCTUM_MYSTIC_SUIT: SuitTemplateDefinition = {
+	id: "sanctum-mystic-cloak",
+	name: "Sanctum Mystic Cloak",
+	description: "Crimson high-collared hooded cloak, antique bronze amulet, and candlelit sanctum.",
+	imageSrc: "/images/suits/sanctum-mystic-suit.webp",
+	faceOpening: {
+		cx: 0.498,
+		cy: 0.307,
+		rx: 0.138,
+		ry: 0.167,
+	},
+	svg: DOOMSDAY_SUIT_TEMPLATE.svg,
+};
+
+/**
+ * Vibranium Stealth Armor cutout (`1080×1350`, 4:5) — matte-obsidian micro-hexagonal armor,
+ * forged silver ceremonial claw-collar accents, violet kinetic seams, and dark citadel backdrop.
+ */
+export const DOOMSDAY_VIBRANIUM_STEALTH_SUIT: SuitTemplateDefinition = {
+	id: "vibranium-stealth-armor",
+	name: "Vibranium Stealth Armor",
+	description: "Matte-obsidian kinetic armor, forged silver claw collar, and violet seam glow.",
+	imageSrc: "/images/suits/vibranium-stealth-suit.webp",
+	faceOpening: {
+		cx: 0.5,
+		cy: 0.322,
+		rx: 0.158,
+		ry: 0.187,
+	},
+	svg: DOOMSDAY_SUIT_TEMPLATE.svg,
+};
+
+/**
+ * Multiverse Flight Suit cutout (`1080×1350`, 4:5) — textured deep-cobalt and matte-white
+ * ribbed tactical flight suit with brushed titanium collar hardware and cosmic observatory backdrop.
+ */
+export const DOOMSDAY_MULTIVERSE_FLIGHT_SUIT: SuitTemplateDefinition = {
+	id: "multiverse-flight-suit",
+	name: "Multiverse Flight Suit",
+	description: "Cobalt and white ribbed flight suit, titanium collar ring, and cosmic observatory.",
+	imageSrc: "/images/suits/multiverse-flight-suit.webp",
+	faceOpening: {
+		cx: 0.498,
+		cy: 0.318,
+		rx: 0.144,
+		ry: 0.168,
+	},
+	svg: DOOMSDAY_SUIT_TEMPLATE.svg,
+};
+
+/**
+ * Coven Crimson Cloak cutout (`1080×1350`, 4:5) — rust-crimson monastic hooded cloak,
+ * hammered-bronze radial clasps & chain, articulated bronze collar, and golden stained glass.
+ */
+export const DOOMSDAY_COVEN_CRIMSON_SUIT: SuitTemplateDefinition = {
+	id: "coven-crimson-cloak",
+	name: "Coven Crimson Cloak",
+	description: "Rust-crimson monastic hood, bronze radial clasps, and golden cathedral glass.",
+	imageSrc: "/images/suits/coven-crimson-suit.webp",
+	faceOpening: {
+		cx: 0.496,
+		cy: 0.32,
+		rx: 0.141,
+		ry: 0.168,
+	},
+	svg: DOOMSDAY_SUIT_TEMPLATE.svg,
+};
+
+/**
+ * Coven Indigo Cloak cutout (`1080×1350`, 4:5) — midnight-indigo monastic hooded cloak,
+ * antique-gold clasps & chain, engraved gold collar, and amber-emerald stained glass.
+ */
+export const DOOMSDAY_COVEN_INDIGO_SUIT: SuitTemplateDefinition = {
+	id: "coven-indigo-cloak",
+	name: "Coven Indigo Cloak",
+	description: "Midnight-indigo monastic hood, antique gold clasps, and amber stained glass.",
+	imageSrc: "/images/suits/coven-indigo-suit.webp",
+	faceOpening: {
+		cx: 0.499,
+		cy: 0.319,
+		rx: 0.144,
+		ry: 0.169,
+	},
+	svg: DOOMSDAY_SUIT_TEMPLATE.svg,
+};
+
+/**
+ * Coven Emerald Cloak cutout (`1080×1350`, 4:5) — forest-emerald monastic hooded cloak,
+ * brushed-silver clasps & double chains, pewter collar, and emerald stained glass.
+ */
+export const DOOMSDAY_COVEN_EMERALD_SUIT: SuitTemplateDefinition = {
+	id: "coven-emerald-cloak",
+	name: "Coven Emerald Cloak",
+	description: "Forest-emerald monastic hood, brushed silver chains, and emerald stained glass.",
+	imageSrc: "/images/suits/coven-emerald-suit.webp",
+	faceOpening: {
+		cx: 0.498,
+		cy: 0.32,
+		rx: 0.144,
+		ry: 0.169,
+	},
+	svg: DOOMSDAY_SUIT_TEMPLATE.svg,
+};
+
 export const DOOMSDAY_SUIT_TEMPLATES: readonly SuitTemplateDefinition[] = [
 	DOOMSDAY_SUIT_TEMPLATE,
 	DOOMSDAY_SOVEREIGN_WHITE_SUIT,
+	DOOMSDAY_SANCTUM_MYSTIC_SUIT,
+	DOOMSDAY_COVEN_CRIMSON_SUIT,
+	DOOMSDAY_COVEN_INDIGO_SUIT,
+	DOOMSDAY_COVEN_EMERALD_SUIT,
+	DOOMSDAY_VIBRANIUM_STEALTH_SUIT,
+	DOOMSDAY_MULTIVERSE_FLIGHT_SUIT,
 ];

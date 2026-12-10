@@ -3,6 +3,7 @@ import { memo, type ReactNode, useCallback, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardFooter } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { Slider } from "@/components/ui/slider";
 import { svgToDataUrl } from "@/lib/svg-loader";
@@ -198,46 +199,50 @@ export const SuitUpInspector = memo(function SuitUpInspector({
 								{suitTemplates.length} suits
 							</span>
 						</div>
-						<div className="grid grid-cols-2 gap-2.5">
-							{suitTemplates.map((template) => {
-								const isSelected = template.id === suitTemplate?.id;
-								const thumbSrc = template.imageSrc ?? svgToDataUrl(template.svg);
-								return (
-									<button
-										key={template.id}
-										type="button"
-										aria-pressed={isSelected}
-										onClick={() => onSelectSuit(template.id)}
-										className={cn(
-											"booth-tactile flex flex-col gap-1.5 rounded-xl border p-1.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-											isSelected
-												? "border-white/15 bg-surface-elevated text-foreground"
-												: "border-border/70 bg-background/50 text-muted-foreground hover:border-border hover:text-foreground",
-										)}
-									>
-										<div className="relative aspect-4/3 w-full overflow-hidden rounded-lg bg-background">
-											<img
-												src={thumbSrc}
-												alt=""
-												aria-hidden="true"
-												draggable={false}
-												className="pointer-events-none h-full w-full object-cover object-top select-none"
-											/>
-										</div>
-										<div className="flex items-center gap-1.5 px-1 py-0.5">
-											<span
-												aria-hidden="true"
-												className={cn(
-													"size-1.5 shrink-0 rounded-full transition-colors",
-													isSelected ? "bg-accent-glow" : "bg-border",
-												)}
-											/>
-											<span className="truncate text-[11px] font-medium">{template.name}</span>
-										</div>
-									</button>
-								);
-							})}
-						</div>
+						<ScrollArea className="max-h-58 pr-2.5">
+							<div className="grid grid-cols-2 gap-2.5 pb-0.5">
+								{suitTemplates.map((template) => {
+									const isSelected = template.id === suitTemplate?.id;
+									const thumbSrc = template.imageSrc ?? svgToDataUrl(template.svg);
+									return (
+										<button
+											key={template.id}
+											type="button"
+											aria-pressed={isSelected}
+											onClick={() => onSelectSuit(template.id)}
+											className={cn(
+												"booth-tactile flex flex-col gap-1.5 rounded-xl border p-1.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+												isSelected
+													? "border-white/15 bg-surface-elevated text-foreground"
+													: "border-border/70 bg-background/50 text-muted-foreground hover:border-border hover:text-foreground",
+											)}
+										>
+											<div className="relative aspect-16/10 w-full overflow-hidden rounded-lg bg-background">
+												<img
+													src={thumbSrc}
+													alt=""
+													aria-hidden="true"
+													draggable={false}
+													width={160}
+													height={100}
+													className="pointer-events-none h-full w-full object-cover object-top select-none"
+												/>
+											</div>
+											<div className="flex items-center gap-1.5 px-1 py-0.5">
+												<span
+													aria-hidden="true"
+													className={cn(
+														"size-1.5 shrink-0 rounded-full transition-colors",
+														isSelected ? "bg-accent-glow" : "bg-border",
+													)}
+												/>
+												<span className="truncate text-[11px] font-medium">{template.name}</span>
+											</div>
+										</button>
+									);
+								})}
+							</div>
+						</ScrollArea>
 					</div>
 				) : null}
 
