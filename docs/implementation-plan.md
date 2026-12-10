@@ -60,15 +60,15 @@
   - Responsive equal-height darkroom tool dock (`ScrollArea`) for **Frames**, **Filters** (live photo contact sheet), **Stickers**, and **Stamp**, plus a pre-download **Final Print Preview** modal (`Fit` / `Inspect 100%`)
   - Custom bottom-plate stamp editor (`DEC 2026`, `EARTH-616`, or custom text)
 - [x] Build `src/hooks/use-share.ts` for 1-tap high-res PNG download + native mobile Web Share API (`navigator.share`).
-- [x] Add `public/favicon.svg`, OpenGraph meta tags in `index.html`, privacy note, and fan-made disclaimer.
+- [x] Add `public/favicon.svg`, `public/og-image.jpg`, `public/llms.txt`, `public/robots.txt`, `public/sitemap.xml`, `public/site.webmanifest`, canonical + OpenGraph + JSON-LD structured data in `index.html`, privacy note, and fan-made disclaimer.
 
 ---
 
 ## Phase 5 — Verification & Wave 1 Deploy
 
 - [x] Run full quality gate: `npm run typecheck`, `npm run lint:all`, `npm run format:check`, `npm run test`, `npm run build`.
-- [x] Verify mobile & desktop responsive layout, camera/upload fallback, sticker gestures, and high-res PNG export clarity.
-- [ ] Deploy Wave 1 to Vercel (`doombooth.vercel.app`) and test live on mobile HTTPS.
+- [x] Verify mobile & desktop responsive layout, WCAG/A11Y landmarks & lazy-image dimensions, camera/upload fallback, sticker gestures, and high-res PNG export clarity.
+- [ ] Trigger manual production redeploy on Vercel (`doombooth.vercel.app`) and complete live mobile HTTPS hardware QA.
 
 ---
 

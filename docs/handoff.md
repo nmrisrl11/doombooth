@@ -29,6 +29,9 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
   - Dedicated Lucide-compatible custom icon system in `src/components/icons/` (`icon-base.tsx`, `brand-icons.tsx`, `booth-icons.tsx`, `index.ts`) providing 18 bespoke brand & booth outline icons (`BoothCameraIcon`, `BoothCameraOffIcon`, `StudioFramesIcon`, `StudioFiltersIcon`, `StudioRelicsIcon`, `StudioStampIcon`, `FormatsStripIcon`, `VaultShieldIcon`, `UploadTrayIcon`, `PrintProofIcon`, `ApertureSpinnerIcon`, `ExportPrintIcon`, `BoothShareIcon`, `ShutterTimerIcon`, `SwitchLensIcon`, `MirrorFlipIcon`, `LocalLensLockIcon`, `CanvasCoreIcon`) alongside Lucide micro-utility icons.
   - Installed & configured `shadcn/ui` (`radix-nova`): `alert`, `badge`, `button` (with `icon-sm`), `card`, `dialog`, `input`, `label`, `scroll-area`, `separator`, `slider`, `switch`, `tabs` (dark-only specificity cleaned up), `toggle`, `toggle-group`, `tooltip` (with `<TooltipProvider>` in `src/App.tsx`). _(Unused `sheet.tsx` removed.)_
   - Mobile-native CSS baseline + `scroll-behavior: smooth` + emerald `::selection` in `src/styles/base.css` and `src/styles/booth.css`.
+- **SEO, Discovery, Hosting & WCAG/A11Y Polish:**
+  - Discovery & metadata: `public/llms.txt`, `public/robots.txt`, `public/sitemap.xml`, updated `public/site.webmanifest`, canonical URL, `robots` meta, `author`/`keywords`, Schema.org JSON-LD (`WebSite` + `WebApplication`), and `<noscript>` fallback in `index.html`, plus `Cache-Control` & `Content-Type` headers in `vercel.json`.
+  - WCAG 2.1 AA & zero-CLS audit: Skip-to-main-content link (`#main-content`), route-level `sr-only` `<h1>` headings on `/capture` and `/studio`, `aria-labelledby` landmarks, link `title` attributes, `aria-hidden="true"` on decorative mockup images, and explicit `width`/`height` + CSS `aspect-ratio` on all `loading="lazy"` images (0 Chrome DevTools lazy-image warnings).
 - **Redesigned Landing Page, Navbar & Footer (Approved & Verified):**
   - Optimized WebP artwork in `public/images/` (`hero-backdrop.webp`, `sample-portrait.webp`) and optimized `1200×630` OpenGraph / Twitter social share card (`public/og-image.jpg`, `131.7 KB` progressive JPEG) wired with absolute HTTPS `og:image` / `twitter:image` meta tags in `index.html`.
   - `src/components/layout/booth-header.tsx` (docked transparent top bar on Hero morphing smoothly into a centered frosted floating capsule on scroll with `Formats · Stickers · Privacy` + `Open Booth` CTA, inspired by `nmrisrl-v4`/`threadfx`, with compact mobile dropdown and `01 CAPTURE / 02 STUDIO` stepper inside Booth steps), `privacy-dialog.tsx`, and `booth-footer.tsx` (compact 2-row colophon with Back-to-Top button).
@@ -63,10 +66,9 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 
 ## 3. Immediate Next Steps (Start Here in New Conversation)
 
-1. **Wave 1 Final Verification & Vercel Deploy:**
-   - Optional 2-minute SEO pass: add `public/robots.txt` + `<link rel="canonical" href="https://doombooth.vercel.app/" />` in `index.html`.
-   - Run full quality gate (`typecheck`, `lint:all`, `format:check`, `test`, `build`).
-   - Deploy to Vercel (`doombooth.vercel.app`) and test live on mobile HTTPS hardware (iOS Safari + Android Chrome camera, mirror parity, touch gestures, Multi-Suit Switcher, History Back/Forward, Web Share API, and OG card unfurl).
+1. **Trigger Manual Vercel Redeploy & Live Verification:**
+   - Trigger a manual production deploy on Vercel (`doombooth.vercel.app`, where auto-deploy is currently disabled) so `public/og-image.jpg`, `llms.txt`, `robots.txt`, `sitemap.xml`, JSON-LD, and the A11Y/CLS fixes go live.
+   - Verify live endpoints (`/`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/site.webmanifest`, `/og-image.jpg`) and run **Mobile HTTPS Hardware QA** (iOS Safari + Android Chrome camera, mirror parity, touch gestures, Multi-Suit Switcher, History Back/Forward, Web Share API, and OG card unfurl).
 2. **Optional Wave 2 Additions (Dec 12–15):**
    - **3rd Suit Up Standee — Sanctum Mystic Cloak:** Drop in `public/images/suits/sanctum-mystic-suit.webp` + 1 entry in `DOOMSDAY_SUIT_TEMPLATES` (`src/themes/doomsday/suit.ts`) once image-gen quota resets (Multi-Suit Switcher is already live and supports 2+ suits automatically).
    - **Wave 2 Features (`docs/implementation-plan.md`):** Cinema Ticket Stamp overlay (`IMAX · DEC 16 · ROW / SEAT`), animated 4-Cut GIF / Boomerang export (`gifenc`), muteable Web Audio countdown & shutter SFX, and PWA offline support.
@@ -75,4 +77,4 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 
 ## 4. Suggested First Prompt for the New Conversation
 
-> `/load-project-context` and read `docs/handoff.md`. History API routing, `public/og-image.jpg`, all 16 frames, all 28/28 borderless WebP Relic & Arcane FX stickers, custom icon set, and Multi-Suit Switcher (**Armored Emerald Cloak** + **Sovereign White Cloak**) are live and pushed — let's deploy Wave 1 to Vercel and verify on mobile HTTPS (or drop in **Sanctum Mystic Cloak** as a 3rd suit).
+> `/load-project-context` and read `docs/handoff.md`. Wave 1 MVP plus full SEO (`llms.txt`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, JSON-LD) and WCAG/A11Y polish are pushed — let's verify the live Vercel deployment or start on Wave 2 (**Sanctum Mystic Cloak**, **Cinema Ticket Stamp**, **GIF export**, **Web Audio SFX**, or **PWA offline caching**).
