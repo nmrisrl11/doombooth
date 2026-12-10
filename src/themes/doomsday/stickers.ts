@@ -128,7 +128,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		id: "cosmic-gauntlet",
 		name: "Cosmic Gauntlet",
 		category: "masks",
-		aspectRatio: 0.59,
+		aspectRatio: 0.52,
 		defaultScale: 0.22,
 		imageSrc: "/images/stickers/cosmic-gauntlet.webp",
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 120">
@@ -479,7 +479,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		id: "thunder-bolt",
 		name: "Thunder Bolt",
 		category: "arcane",
-		aspectRatio: 0.89,
+		aspectRatio: 0.92,
 		defaultScale: 0.25,
 		imageSrc: "/images/stickers/thunder-bolt.webp",
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 120">
@@ -497,8 +497,9 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		id: "kirby-krackle",
 		name: "Kirby Krackle",
 		category: "arcane",
-		aspectRatio: 1.1,
+		aspectRatio: 0.97,
 		defaultScale: 0.3,
+		imageSrc: "/images/stickers/kirby-krackle.webp",
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 120">
   <circle cx="66" cy="60" r="32" fill="#22c55e" fill-opacity="0.35"/>
   <circle cx="66" cy="60" r="18" fill="#090b0a" stroke="#4ade80" stroke-width="3"/>
@@ -514,8 +515,9 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		id: "arcane-gaze",
 		name: "Arcane Gaze",
 		category: "arcane",
-		aspectRatio: 2.4,
+		aspectRatio: 2.78,
 		defaultScale: 0.34,
+		imageSrc: "/images/stickers/arcane-gaze.webp",
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 80">
   <defs>
     <radialGradient id="ag-flare" cx="50%" cy="50%" r="50%">
@@ -560,7 +562,7 @@ export const DOOMSDAY_STICKERS: readonly StickerDefinition[] = [
 		id: "spider-sense",
 		name: "Spider-Sense",
 		category: "arcane",
-		aspectRatio: 1.36,
+		aspectRatio: 1,
 		defaultScale: 0.34,
 		imageSrc: "/images/stickers/spider-sense.webp",
 		svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 100">
