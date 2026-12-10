@@ -74,6 +74,10 @@
 
 ## Wave 2 — Pre-Showing Polish (Dec 12–15)
 
+- [ ] Expand **Suit Up** standee roster from 2/5 (**Armored Emerald Cloak**, **Sovereign White Cloak**) to 5/5 in `src/themes/doomsday/suit.ts`:
+  - [ ] **Sanctum Mystic Cloak** (`public/images/suits/sanctum-mystic-suit.webp`) — crimson-burgundy high-collared levitating cloak, dark navy-obsidian robes, weathered antique bronze chest amulet, candlelit sanctum backdrop.
+  - [ ] **Vibranium Stealth Armor** (`public/images/suits/vibranium-stealth-suit.webp`) — matte-obsidian woven carbon-titanium armor, forged silver claw-collar accents, subtle violet kinetic seam glow, dark citadel backdrop.
+  - [ ] **Multiverse Flight Suit** (`public/images/suits/multiverse-flight-suit.webp`) — textured deep-cobalt & matte-white ribbed tactical flight suit, brushed titanium collar hardware, cosmic observatory backdrop.
 - [ ] Cinema Ticket Stamp overlay (`IMAX · DEC 16 · ROW / SEAT`).
 - [ ] Animated 4-Cut GIF / Boomerang export (`gifenc`).
 - [ ] Muteable Web Audio API countdown & shutter SFX.

@@ -6,6 +6,7 @@
 
 ## Phase 1 — Opening Weekend Polish (Dec 2026)
 
+- Complete the 5-suit **Suit Up** standee roster (adding **Sanctum Mystic Cloak**, **Vibranium Stealth Armor**, and **Multiverse Flight Suit** alongside **Armored Emerald Cloak** and **Sovereign White Cloak**).
 - Additional community-requested sticker packs (extra comic callouts, custom cinema ticket stub overlay).
 - Custom movie-ticket / seat-number stamp (`IMAX · ROW G · SEAT 12`) for theater-goers.
 - Optional subtle shutter sound effects (muteable).
