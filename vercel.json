@@ -71,7 +71,11 @@
 	],
 	"rewrites": [
 		{
-			"source": "/((?!\\.well-known/).*)",
+			"source": "/ph/:path*",
+			"destination": "https://us.i.posthog.com/:path*"
+		},
+		{
+			"source": "/((?!\\.well-known/|ph/).*)",
 			"destination": "/index.html"
 		}
 	]

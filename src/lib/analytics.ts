@@ -1,9 +1,9 @@
-import { track } from "@vercel/analytics";
 import type { ExportFileExtension } from "@/config/app";
 import type { GifMotionMode, GifPaceId } from "@/lib/gif-exporter";
 import type { LayoutId, SuitBadgeMode } from "@/themes/types";
 
 const DEFAULT_POSTHOG_HOST = "https://us.i.posthog.com";
+const FIRST_PARTY_POSTHOG_PROXY = "/ph";
 
 export interface ExportAnalyticsMetadata {
 	readonly layout?: LayoutId;
@@ -76,9 +76,16 @@ function resolvePostHogConfig(): { readonly apiKey: string; readonly endpoint: s
 	const rawHost = import.meta.env.VITE_POSTHOG_HOST?.trim() || DEFAULT_POSTHOG_HOST;
 	const normalizedHost = rawHost.replace(/\/+$/, "");
 
+	// In production builds on Vercel, route US Cloud capture through our first-party `/ph`
+	// rewrite (see `vercel.json`) to avoid cross-origin preflights and third-party domain blocks.
+	const targetHost =
+		import.meta.env.PROD && normalizedHost === DEFAULT_POSTHOG_HOST
+			? FIRST_PARTY_POSTHOG_PROXY
+			: normalizedHost;
+
 	return {
 		apiKey,
-		endpoint: `${normalizedHost}/i/v0/e/`,
+		endpoint: `${targetHost}/i/v0/e/`,
 	};
 }
 
@@ -147,9 +154,10 @@ export function buildExportAnalyticsMetadata(
 }
 
 /**
- * Records an anonymous aggregate export event via Vercel Web Analytics and PostHog
- * (0 KB SDK-less HTTP capture). Never includes photo data, cookies, or personal
- * information, and safely no-ops if unavailable or blocked.
+ * Records an anonymous aggregate export event via PostHog (0 KB SDK-less HTTP capture).
+ * Pageviews stay on Vercel Web Analytics (`<Analytics />` in `src/main.tsx`) so Hobby
+ * pageview quota is never spent on custom events. Never includes photo data, cookies,
+ * or personal information, and safely no-ops if unavailable or blocked.
  */
 export function trackBoothExport(event: ExportAnalyticsEvent): void {
 	const properties: Record<string, AnalyticsPropertyValue> = {
@@ -166,12 +174,6 @@ export function trackBoothExport(event: ExportAnalyticsEvent): void {
 		...(event.gifMode ? { gifMode: event.gifMode } : {}),
 		...(event.gifPace ? { gifPace: event.gifPace } : {}),
 	};
-
-	try {
-		track("booth_export", properties);
-	} catch {
-		// Never interrupt download or share UX on Vercel analytics failure.
-	}
 
 	try {
 		sendPostHogEvent("booth_export", properties);

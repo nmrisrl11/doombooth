@@ -105,7 +105,7 @@ doombooth/
 │   │   ├── use-pan-inspect.ts      # Direct-DOM 1:1 drag-to-pan for 100% print preview inspection
 │   │   └── use-share.ts            # PNG/GIF download + mobile navigator.share fallback
 │   ├── lib/
-│   │   ├── analytics.ts        # Privacy-safe aggregate PNG/GIF export tracking (@vercel/analytics + SDK-less PostHog HTTP capture)
+│   │   ├── analytics.ts        # Privacy-safe aggregate PNG/GIF export tracking (SDK-less PostHog HTTP capture)
 │   │   ├── assets.ts           # R2 URL resolver (?v=<hash>) with local /images/* fallback
 │   │   ├── asset-versions.ts   # Generated 8-char SHA-256 content hashes for R2 assets
 │   │   ├── booth-audio.ts      # Synthesized Web Audio API countdown ticks & mechanical shutter SFX

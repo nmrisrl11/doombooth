@@ -1,13 +1,4 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-
-const { mockTrack } = vi.hoisted(() => ({
-	mockTrack: vi.fn(),
-}));
-
-vi.mock("@vercel/analytics", () => ({
-	track: mockTrack,
-}));
-
 import { buildExportAnalyticsMetadata, trackBoothExport } from "@/lib/analytics";
 
 describe("buildExportAnalyticsMetadata", () => {
@@ -59,12 +50,11 @@ describe("buildExportAnalyticsMetadata", () => {
 
 describe("trackBoothExport", () => {
 	afterEach(() => {
-		mockTrack.mockReset();
 		vi.unstubAllEnvs();
 		vi.unstubAllGlobals();
 	});
 
-	it("tracks download and share events via Vercel Analytics and skips PostHog when key is unset", () => {
+	it("skips PostHog capture when VITE_POSTHOG_KEY is unset", () => {
 		const mockFetch = vi.fn(() => Promise.resolve(new Response(null, { status: 200 })));
 		vi.stubEnv("VITE_POSTHOG_KEY", "");
 		vi.stubGlobal("fetch", mockFetch);
@@ -72,16 +62,6 @@ describe("trackBoothExport", () => {
 		trackBoothExport({ method: "download", format: "png", layout: "strip-4" });
 		trackBoothExport({ method: "share", format: "gif", layout: "grid-2-2" });
 
-		expect(mockTrack).toHaveBeenNthCalledWith(1, "booth_export", {
-			method: "download",
-			format: "png",
-			layout: "strip-4",
-		});
-		expect(mockTrack).toHaveBeenNthCalledWith(2, "booth_export", {
-			method: "share",
-			format: "gif",
-			layout: "grid-2-2",
-		});
 		expect(mockFetch).not.toHaveBeenCalled();
 	});
 
@@ -128,19 +108,26 @@ describe("trackBoothExport", () => {
 		});
 	});
 
-	it("never throws when Vercel Analytics or PostHog fetch fails", () => {
-		mockTrack.mockImplementationOnce(() => {
-			throw new Error("Blocked by privacy extension");
-		});
-		const mockFetch = vi.fn(() => Promise.reject(new Error("Offline")));
+	it("routes US Cloud capture through the first-party /ph proxy in production builds", () => {
+		const mockFetch = vi.fn(() => Promise.resolve(new Response(null, { status: 200 })));
+		vi.stubEnv("PROD", true);
+		vi.stubEnv("VITE_POSTHOG_KEY", "phc_test_key_123");
+		vi.stubEnv("VITE_POSTHOG_HOST", "https://us.i.posthog.com/");
+		vi.stubGlobal("fetch", mockFetch);
+
+		trackBoothExport({ method: "download", format: "png", layout: "strip-4" });
+
+		expect(mockFetch).toHaveBeenCalledTimes(1);
+		const [endpoint] = mockFetch.mock.calls[0] as unknown as [string, RequestInit];
+		expect(endpoint).toBe("/ph/i/v0/e/");
+	});
+
+	it("never throws when PostHog fetch fails or rejects", () => {
+		const mockFetch = vi.fn(() => Promise.reject(new Error("Blocked by privacy shield")));
 		vi.stubEnv("VITE_POSTHOG_KEY", "phc_test_key_123");
 		vi.stubGlobal("fetch", mockFetch);
 
 		expect(() => trackBoothExport({ method: "download", format: "png" })).not.toThrow();
-		expect(mockTrack).toHaveBeenCalledWith("booth_export", {
-			method: "download",
-			format: "png",
-		});
 		expect(mockFetch).toHaveBeenCalledTimes(1);
 	});
 });
