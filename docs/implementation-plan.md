@@ -68,7 +68,7 @@
 
 - [x] Run full quality gate: `npm run typecheck`, `npm run lint:all`, `npm run format:check`, `npm run test`, `npm run build`.
 - [x] Verify mobile & desktop responsive layout, WCAG/A11Y landmarks & lazy-image dimensions, camera/upload fallback, sticker gestures, and high-res PNG export clarity.
-- [ ] Trigger manual production redeploy on Vercel (`doombooth.vercel.app`) and complete live mobile HTTPS hardware QA.
+- [x] Deploy to production on Vercel (`doombooth.vercel.app` via GitHub Actions `CI & Deploy`) and complete live mobile HTTPS hardware QA (verified on iPhone installed PWA).
 
 ---
 

@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import { usePanInspect } from "@/hooks/use-pan-inspect";
 import type { ExportBlobOptions, ExportRenderParams, ExportStatus } from "@/hooks/use-share";
+import { buildExportAnalyticsMetadata } from "@/lib/analytics";
 import {
 	exportBoothGifBlob,
 	GIF_EXPORT_HEIGHT,
@@ -198,8 +199,12 @@ export function ExportPreviewDialog({
 			extension: activeFormat,
 			mimeType: activeFormat === "gif" ? "image/gif" : "image/png",
 			layoutId: layout.id,
+			analytics: buildExportAnalyticsMetadata(
+				exportParams,
+				activeFormat === "gif" ? { mode: gifMode, pace: gifPace } : undefined,
+			),
 		});
-	}, [previewBlob, onDownloadBlob, activeFormat, layout.id]);
+	}, [previewBlob, onDownloadBlob, activeFormat, layout.id, exportParams, gifMode, gifPace]);
 
 	const handleShare = useCallback(() => {
 		if (!previewBlob) return;
@@ -207,8 +212,12 @@ export function ExportPreviewDialog({
 			extension: activeFormat,
 			mimeType: activeFormat === "gif" ? "image/gif" : "image/png",
 			layoutId: layout.id,
+			analytics: buildExportAnalyticsMetadata(
+				exportParams,
+				activeFormat === "gif" ? { mode: gifMode, pace: gifPace } : undefined,
+			),
 		});
-	}, [previewBlob, onShareBlob, activeFormat, layout.id]);
+	}, [previewBlob, onShareBlob, activeFormat, layout.id, exportParams, gifMode, gifPace]);
 
 	return (
 		<Dialog open={open} onOpenChange={handleOpenChange}>

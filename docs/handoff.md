@@ -1,8 +1,8 @@
 # DOOMBOOTH — Session Handoff
 
-> Context snapshot for starting a fresh conversation focused on **Mobile HTTPS Hardware QA** and **Pre-Launch Ops** (all Wave 1, Wave 2, download analytics, and DRY/SRP/SEO/A11Y audit work complete).
+> Context snapshot for **Pre-Launch & Opening Weekend Ops** (all Wave 1, Wave 2, analytics, Lighthouse, OG/SEO, and real iPhone installed PWA hardware QA complete and verified).
 >
-> **Updated:** 2026-12-10  
+> **Updated:** 2026-12-11  
 > **Repository:** `https://github.com/nmrisrl11/doombooth` (`main`)  
 > **Target Release Window:** Wave 1 MVP live by **Dec 11, 2026** · Wave 2 polish by **Dec 14–15, 2026** (ahead of _Avengers: Doomsday_ opening Dec 16–18, 2026).
 
@@ -10,7 +10,7 @@
 
 ## 1. Completed & Verified (Phases 0–5 + Landing, Capture & Studio Redesigns)
 
-All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cmd run lint:all`, `npm.cmd run format:check`, `npm.cmd run test` — `63/63` tests across 13 test files, `npm.cmd run build`):
+All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cmd run lint:all`, `npm.cmd run format:check`, `npm.cmd run test` — `66/66` tests across 13 test files, `npm.cmd run build`):
 
 - **Core Engine & `ThemePack` (`src/lib/`, `src/store/`, `src/themes/`):**
   - `src/themes/types.ts` + `src/lib/layouts.ts` (`strip-4` `600×1800`, `story-9-16` `1080×1920`, `poster-4-5` `1080×1350`, `grid-2-2` `1080×1080`, `suit-4-5` **Suit Up** `1080×1350` face-in-hole standee, `computeCoverCrop`, normalized `0..1` sticker geometry, and `PhotoTransform` face-fit clamping).
@@ -23,11 +23,11 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
   - `src/lib/assets.ts` + `src/lib/asset-versions.ts` + `src/vite-env.d.ts`: Routes all 60 R2-managed WebPs (`16` frames, `36` stickers, `8` suits) to `VITE_R2_ASSETS_URL` (`https://doombooth-assets.nmrisrl.dev`) with `?v=<sha256-8>` cache busting and automatic local `/images/*` fallback when unset; keeps `hero-backdrop.webp` and `sample-portrait.webp` same-origin local for fast LCP.
   - `scripts/optimize-assets.py` + `scripts/sync-r2.py` (`assets:optimize`, `assets:sync-r2`, `assets:sync-versions`): Synced all 60 optimized WebPs to `doombooth-assets` with `Cache-Control: public, max-age=31536000, immutable`, verified byte-for-byte via `--verify-cdn`, and untracked migrated tiers from Git (`.gitignore`) while stripping them from `dist/` when `VITE_R2_ASSETS_URL` is configured.
   - `vite.config.ts` + `scripts/offline-build.ts` + `scripts/offline-worker.js` + `src/lib/offline-app.ts`: Vendor `codeSplitting` (`react`, `radix`, `icons`, `state`), automatic `<link rel="preconnect">` to R2, and production `/sw.js` precaching core chunks (including lazy `gifenc` for first-use offline GIF export), 4 Latin `.woff2` fonts, local landing images, and core install icon, plus on-demand runtime caching and Cache-First CORS caching for immutable R2 assets.
-  - Runtime memory & analytics polish: Immediate offscreen `<canvas>` buffer release (`canvas.width = 0; canvas.height = 0` in `src/lib/renderer.ts`, `src/lib/gif-exporter.ts`, and `src/hooks/use-camera.ts`), LRU-bounded decoded image caches (`12` photos / `8` backdrops / `24` stickers in `src/lib/renderer.ts`), unmount-safe 4s Blob URL revocation (`src/hooks/use-share.ts`), `@vercel/analytics/react` wired in `src/main.tsx` + privacy-safe aggregate export tracking (`trackBoothExport` in `src/lib/analytics.ts`), and root MIT `LICENSE`.
+  - Runtime memory & analytics polish: Immediate offscreen `<canvas>` buffer release (`canvas.width = 0; canvas.height = 0` in `src/lib/renderer.ts`, `src/lib/gif-exporter.ts`, and `src/hooks/use-camera.ts`), LRU-bounded decoded image caches (`12` photos / `8` backdrops / `24` stickers in `src/lib/renderer.ts`), unmount-safe 4s Blob URL revocation (`src/hooks/use-share.ts`), `@vercel/analytics/react` pageviews in `src/main.tsx` + privacy-safe aggregate export tracking (`trackBoothExport` & `buildExportAnalyticsMetadata` in `src/lib/analytics.ts`, sending cookieless `keepalive` HTTP events to PostHog via `VITE_POSTHOG_KEY`/`VITE_POSTHOG_HOST` alongside Vercel Analytics), and root MIT `LICENSE`.
 - **CI/CD, Git Hooks & Core Unit Test Suite:**
   - `.github/workflows/ci.yml`: Parallel GitHub Actions workflow (`lint`, `format`, `typecheck`, `test`, `build`) with Node 24 npm caching and a gated `deploy` job that ships the prebuilt `.vercel/output` artifact to `doombooth.vercel.app` on `main` pushes (`vercel.json` sets `git.deploymentEnabled.main: false` to prevent duplicate deploys).
   - `lefthook.yml` + `scripts/install-git-hooks.mjs`: Parallel `pre-commit` (`oxlint`, `tailwind-lint`, `oxfmt` on staged files) and `pre-push` (`typecheck`, `test`) Git hooks.
-  - Expanded Vitest suite to **63 tests across 13 files**, covering layouts, filters, canvas/CORS utils, Cinema Ticket Stub, Suit Up/store invariants, Web Audio SFX (`tests/booth-audio.test.ts`), GIF encoding (`tests/gif-exporter.test.ts`), and export analytics (`tests/analytics.test.ts`).
+  - Expanded Vitest suite to **66 tests across 13 files**, covering layouts, filters, canvas/CORS utils, Cinema Ticket Stub, Suit Up/store invariants, Web Audio SFX (`tests/booth-audio.test.ts`), GIF encoding (`tests/gif-exporter.test.ts`), and export analytics (`tests/analytics.test.ts`).
 - **Capture, Upload & Export Hooks (`src/hooks/`, `src/lib/`):**
   - `src/hooks/use-camera.ts` (`getUserMedia`, facingMode, mirror parity on capture, request-ID race protection, strict track cleanup).
   - `src/hooks/use-capture-sequence.ts` (countdown timer, cancellation, Escape key, shutter flash, Manual/Auto multi-slot sequencing).
@@ -75,17 +75,16 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 
 ---
 
-## 3. Immediate Next Steps (Start Here in New Conversation)
+## 3. Immediate Next Steps (Pre-Launch & Launch Ops)
 
-1. **Pre-Launch Ops:**
-   - GitHub Actions `CI & Deploy` (`doombooth.vercel.app`), Vercel Web Analytics, and Incognito Mobile Lighthouse (`ard-schema`, `cache-insight`, `label-content-name-mismatch`) are all verified passing.
-   - Verify Google Search Console ownership + submit `/sitemap.xml` (scheduled Dec 11 after quota reset).
-2. **Final Mobile QA Verification:**
-   - Verified on iPhone installed PWA: camera switch/mirror, Web Audio SFX, 8-suit switcher + 2-finger pinch-zoom & twist-tilt, sticker/ticket touch, 100% pan inspect, PNG/GIF export, Web Share API, crisp `/icons/icon-192.png` navbar logo, zero-CLS strip preview & navbar, balanced Studio stage header, and OG card unfurl on X/Facebook/Telegram.
-   - Re-check iPhone standalone PWA top status bar clearance (`data-ios-standalone` + `+ 1.75rem` portrait safe-area offset) and rescan `opengraph.xyz` for the refreshed `Open Booth` + Format Wireframe Strip `og-image.jpg`.
+1. **Google Search Console (Dec 11):**
+   - Verify ownership for `https://doombooth.vercel.app` and submit `https://doombooth.vercel.app/sitemap.xml`.
+2. **Public Launch (Dec 12–13):**
+   - All technical checks are **PASSED** (CI & Deploy, Vercel Web Analytics, Incognito Mobile Lighthouse, `opengraph.xyz` & X/Facebook/Telegram OG unfurl, and real iPhone installed PWA QA including `data-ios-standalone` top blur clearance, crisp `/icons/icon-192.png` logo, zero-CLS strip preview & navbar, balanced Studio stage header, 2-finger Suit Up pinch/tilt, Web Audio SFX, PNG/GIF export, and Web Share API).
+   - Ready to share `https://doombooth.vercel.app` publicly ahead of opening weekend (Dec 16–20).
 
 ---
 
 ## 4. Suggested First Prompt for the New Conversation
 
-> `/load-project-context` and read `docs/handoff.md`. All Wave 1, Wave 2, analytics, and final DRY/SRP/SEO/A11Y audit tasks are complete — let's handle any fixes found during Mobile HTTPS Hardware QA.
+> `/load-project-context` and read `docs/handoff.md`. Everything is live and verified — let's handle any post-launch polish, new frame/sticker drops, or feedback from users.

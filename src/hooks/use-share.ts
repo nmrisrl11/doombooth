@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { APP_CONFIG, type ExportFileExtension, formatExportFilename } from "@/config/app";
-import { trackBoothExport } from "@/lib/analytics";
+import {
+	buildExportAnalyticsMetadata,
+	type ExportAnalyticsMetadata,
+	trackBoothExport,
+} from "@/lib/analytics";
 import { exportBoothPngBlob, type RenderBoothOptions } from "@/lib/renderer";
 import type { LayoutId } from "@/themes/types";
 
@@ -12,6 +16,7 @@ export interface ExportBlobOptions {
 	readonly extension?: ExportFileExtension;
 	readonly mimeType?: string;
 	readonly layoutId?: LayoutId;
+	readonly analytics?: ExportAnalyticsMetadata;
 }
 
 export interface UseShareResult {
@@ -76,7 +81,12 @@ export function useShare(): UseShareResult {
 			const extension = options?.extension ?? (blob.type === "image/gif" ? "gif" : "png");
 			const filename = formatExportFilename("doombooth", new Date(), extension);
 			triggerBlobDownload(blob, filename);
-			trackBoothExport({ method: "download", format: extension, layout: options?.layoutId });
+			trackBoothExport({
+				...options?.analytics,
+				layout: options?.analytics?.layout ?? options?.layoutId,
+				method: "download",
+				format: extension,
+			});
 			setStatus("saved");
 			scheduleResetStatus();
 		},
@@ -97,7 +107,12 @@ export function useShare(): UseShareResult {
 						text: APP_CONFIG.tagline,
 						files: [file],
 					});
-					trackBoothExport({ method: "share", format: extension, layout: options?.layoutId });
+					trackBoothExport({
+						...options?.analytics,
+						layout: options?.analytics?.layout ?? options?.layoutId,
+						method: "share",
+						format: extension,
+					});
 					setStatus("shared");
 					scheduleResetStatus();
 					return;
@@ -112,7 +127,12 @@ export function useShare(): UseShareResult {
 			}
 
 			triggerBlobDownload(blob, filename);
-			trackBoothExport({ method: "download", format: extension, layout: options?.layoutId });
+			trackBoothExport({
+				...options?.analytics,
+				layout: options?.analytics?.layout ?? options?.layoutId,
+				method: "download",
+				format: extension,
+			});
 			setStatus("saved");
 			scheduleResetStatus();
 		},
@@ -125,7 +145,12 @@ export function useShare(): UseShareResult {
 			setErrorMessage(null);
 			try {
 				const blob = await exportBoothPngBlob(params);
-				downloadBlob(blob, { extension: "png", mimeType: "image/png", layoutId: params.layoutId });
+				downloadBlob(blob, {
+					extension: "png",
+					mimeType: "image/png",
+					layoutId: params.layoutId,
+					analytics: buildExportAnalyticsMetadata(params),
+				});
 			} catch (error: unknown) {
 				setStatus("error");
 				setErrorMessage(
@@ -146,6 +171,7 @@ export function useShare(): UseShareResult {
 					extension: "png",
 					mimeType: "image/png",
 					layoutId: params.layoutId,
+					analytics: buildExportAnalyticsMetadata(params),
 				});
 			} catch (error: unknown) {
 				setStatus("error");
