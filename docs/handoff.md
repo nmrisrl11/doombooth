@@ -82,7 +82,7 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
    - Verify Google Search Console ownership + submit `/sitemap.xml` (scheduled Dec 11 after quota reset).
 2. **Final Mobile QA Verification:**
    - Verified on iPhone installed PWA: camera switch/mirror, Web Audio SFX, 8-suit switcher + 2-finger pinch-zoom & twist-tilt, sticker/ticket touch, 100% pan inspect, PNG/GIF export, Web Share API, crisp `/icons/icon-192.png` navbar logo, zero-CLS strip preview & navbar, balanced Studio stage header, and OG card unfurl on X/Facebook/Telegram.
-   - Re-check iPhone standalone PWA top status bar clearance (delete & re-add Home Screen icon once so iOS picks up `apple-mobile-web-app-status-bar-style="black"` + opaque sticky header) and rescan `opengraph.xyz` for the updated evergreen OG copy & `og-image.jpg`.
+   - Re-check iPhone standalone PWA top status bar clearance (`data-ios-standalone` + `+ 1.75rem` portrait safe-area offset) and rescan `opengraph.xyz` for the refreshed `Open Booth` + Format Wireframe Strip `og-image.jpg`.
 
 ---
 

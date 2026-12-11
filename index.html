@@ -9,7 +9,6 @@
 		<meta name="theme-color" content="#070a09" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
 		<meta name="mobile-web-app-capable" content="yes" />
-		<meta name="apple-mobile-web-app-status-bar-style" content="black" />
 		<meta name="referrer" content="strict-origin" />
 		<style>
 			html {
@@ -17,6 +16,15 @@
 				color-scheme: dark;
 			}
 		</style>
+		<script>
+			(() => {
+				document.documentElement.toggleAttribute(
+					"data-ios-standalone",
+					navigator.standalone === true ||
+						("standalone" in navigator && matchMedia("(display-mode: standalone)").matches),
+				);
+			})();
+		</script>
 		<title>DOOMBOOTH — Doomsday Photobooth, Filters &amp; Stickers</title>
 		<meta
 			name="description"
