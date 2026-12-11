@@ -71,8 +71,8 @@
 	],
 	"rewrites": [
 		{
-			"source": "/ph/:path*",
-			"destination": "https://us.i.posthog.com/:path*"
+			"source": "/ph/capture",
+			"destination": "https://us.i.posthog.com/i/v0/e/"
 		},
 		{
 			"source": "/((?!\\.well-known/|ph/).*)",

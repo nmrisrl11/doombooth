@@ -3,7 +3,7 @@ import type { GifMotionMode, GifPaceId } from "@/lib/gif-exporter";
 import type { LayoutId, SuitBadgeMode } from "@/themes/types";
 
 const DEFAULT_POSTHOG_HOST = "https://us.i.posthog.com";
-const FIRST_PARTY_POSTHOG_PROXY = "/ph";
+const FIRST_PARTY_CAPTURE_ENDPOINT = "/ph/capture";
 
 export interface ExportAnalyticsMetadata {
 	readonly layout?: LayoutId;
@@ -76,16 +76,17 @@ function resolvePostHogConfig(): { readonly apiKey: string; readonly endpoint: s
 	const rawHost = import.meta.env.VITE_POSTHOG_HOST?.trim() || DEFAULT_POSTHOG_HOST;
 	const normalizedHost = rawHost.replace(/\/+$/, "");
 
-	// In production builds on Vercel, route US Cloud capture through our first-party `/ph`
-	// rewrite (see `vercel.json`) to avoid cross-origin preflights and third-party domain blocks.
-	const targetHost =
-		import.meta.env.PROD && normalizedHost === DEFAULT_POSTHOG_HOST
-			? FIRST_PARTY_POSTHOG_PROXY
-			: normalizedHost;
+	// Route US Cloud capture through our exact first-party `/ph/capture` proxy
+	// (configured in `vercel.json` for production and `vite.config.ts` for local dev/preview)
+	// to avoid trailing-slash rewrite 404s, CORS preflights, and third-party domain blocks.
+	const endpoint =
+		normalizedHost === DEFAULT_POSTHOG_HOST || normalizedHost === FIRST_PARTY_CAPTURE_ENDPOINT
+			? FIRST_PARTY_CAPTURE_ENDPOINT
+			: `${normalizedHost}/i/v0/e/`;
 
 	return {
 		apiKey,
-		endpoint: `${targetHost}/i/v0/e/`,
+		endpoint,
 	};
 }
 

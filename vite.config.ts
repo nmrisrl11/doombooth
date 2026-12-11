@@ -5,8 +5,22 @@ import { defineConfig } from "vite";
 import { htmlInject } from "./scripts/html-inject.ts";
 import { offlineBuild } from "./scripts/offline-build.ts";
 
+const posthogDevProxy = {
+	"/ph/capture": {
+		target: "https://us.i.posthog.com",
+		changeOrigin: true,
+		rewrite: () => "/i/v0/e/",
+	},
+};
+
 export default defineConfig({
 	plugins: [react(), tailwindcss(), htmlInject(), offlineBuild()],
+	server: {
+		proxy: posthogDevProxy,
+	},
+	preview: {
+		proxy: posthogDevProxy,
+	},
 	build: {
 		rolldownOptions: {
 			output: {

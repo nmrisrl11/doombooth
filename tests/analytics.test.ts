@@ -108,9 +108,8 @@ describe("trackBoothExport", () => {
 		});
 	});
 
-	it("routes US Cloud capture through the first-party /ph proxy in production builds", () => {
+	it("routes US Cloud capture through the exact first-party /ph/capture proxy", () => {
 		const mockFetch = vi.fn(() => Promise.resolve(new Response(null, { status: 200 })));
-		vi.stubEnv("PROD", true);
 		vi.stubEnv("VITE_POSTHOG_KEY", "phc_test_key_123");
 		vi.stubEnv("VITE_POSTHOG_HOST", "https://us.i.posthog.com/");
 		vi.stubGlobal("fetch", mockFetch);
@@ -119,7 +118,7 @@ describe("trackBoothExport", () => {
 
 		expect(mockFetch).toHaveBeenCalledTimes(1);
 		const [endpoint] = mockFetch.mock.calls[0] as unknown as [string, RequestInit];
-		expect(endpoint).toBe("/ph/i/v0/e/");
+		expect(endpoint).toBe("/ph/capture");
 	});
 
 	it("never throws when PostHog fetch fails or rejects", () => {
