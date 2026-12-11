@@ -67,7 +67,7 @@
 }
 
 .booth-safe-float-top {
-	top: calc(0.875rem + env(safe-area-inset-top, 0px));
+	top: calc(1rem + env(safe-area-inset-top, 0px));
 }
 
 .booth-safe-hero-top {

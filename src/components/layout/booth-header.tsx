@@ -284,10 +284,10 @@ export const BoothHeader = memo(function BoothHeader({
 		[onNavigate],
 	);
 
-	// Capture & Studio steps: sleek, compact sticky header with 01 Capture / 02 Studio stepper
+	// Capture & Studio steps: solid opaque sticky header prevents iOS PWA status-bar progressive blur bleed
 	if (!isLandingNavbar) {
 		return (
-			<header className="booth-safe-top sticky top-0 z-30 border-b border-border/70 bg-background/85 backdrop-blur-md">
+			<header className="booth-safe-top sticky top-0 z-30 border-b border-border/70 bg-background">
 				<div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:h-18 sm:px-6">
 					<button
 						type="button"
