@@ -1,10 +1,10 @@
 # DOOMBOOTH — Session Handoff
 
-> Context snapshot for **Pre-Launch & Opening Weekend Ops** (all Wave 1, Wave 2, analytics, Lighthouse, OG/SEO, and real iPhone installed PWA hardware QA complete and verified).
+> Context snapshot for **Public Launch & Opening Weekend Ops** (all Wave 1, Wave 2, analytics, Lighthouse, OG/SEO, and real iPhone installed PWA hardware QA complete and verified).
 >
-> **Updated:** 2026-12-11  
+> **Updated:** 2026-12-15\
 > **Repository:** `https://github.com/nmrisrl11/doombooth` (`main`)  
-> **Target Release Window:** Wave 1 MVP live by **Dec 11, 2026** · Wave 2 polish by **Dec 14–15, 2026** (ahead of _Avengers: Doomsday_ opening Dec 16–18, 2026).
+> **Public app release:** Wave 1 and Wave 2 are deployed. The [App Builders PH listing](https://appbuildersph.com/apps/doombooth) went live on **Dec 14, 2026**.
 
 ---
 
@@ -23,7 +23,7 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
   - `src/lib/assets.ts` + `src/lib/asset-versions.ts` + `src/vite-env.d.ts`: Routes all 60 R2-managed WebPs (`16` frames, `36` stickers, `8` suits) to `VITE_R2_ASSETS_URL` (`https://doombooth-assets.nmrisrl.dev`) with `?v=<sha256-8>` cache busting and automatic local `/images/*` fallback when unset; keeps `hero-backdrop.webp` and `sample-portrait.webp` same-origin local for fast LCP.
   - `scripts/optimize-assets.py` + `scripts/sync-r2.py` (`assets:optimize`, `assets:sync-r2`, `assets:sync-versions`): Synced all 60 optimized WebPs to `doombooth-assets` with `Cache-Control: public, max-age=31536000, immutable`, verified byte-for-byte via `--verify-cdn`, and untracked migrated tiers from Git (`.gitignore`) while stripping them from `dist/` when `VITE_R2_ASSETS_URL` is configured.
   - `vite.config.ts` + `scripts/offline-build.ts` + `scripts/offline-worker.js` + `src/lib/offline-app.ts`: Vendor `codeSplitting` (`react`, `radix`, `icons`, `state`), automatic `<link rel="preconnect">` to R2, and production `/sw.js` precaching core chunks (including lazy `gifenc` for first-use offline GIF export), 4 Latin `.woff2` fonts, local landing images, and core install icon, plus on-demand runtime caching and Cache-First CORS caching for immutable R2 assets.
-  - Runtime memory & analytics polish: Immediate offscreen `<canvas>` buffer release (`canvas.width = 0; canvas.height = 0` in `src/lib/renderer.ts`, `src/lib/gif-exporter.ts`, and `src/hooks/use-camera.ts`), LRU-bounded decoded image caches (`12` photos / `8` backdrops / `24` stickers in `src/lib/renderer.ts`), unmount-safe 4s Blob URL revocation (`src/hooks/use-share.ts`), `@vercel/analytics/react` pageviews in `src/main.tsx` + privacy-safe aggregate export tracking (`trackBoothExport` & `buildExportAnalyticsMetadata` in `src/lib/analytics.ts`, sending cookieless `keepalive` HTTP events exclusively to PostHog via the exact `/ph/capture` proxy in `vercel.json` / `vite.config.ts` and `VITE_POSTHOG_KEY`/`VITE_POSTHOG_HOST`), and root MIT `LICENSE`.
+  - Runtime memory & analytics polish: Immediate offscreen `<canvas>` buffer release (`canvas.width = 0; canvas.height = 0` in `src/lib/renderer.ts`, `src/lib/gif-exporter.ts`, and `src/hooks/use-camera.ts`), LRU-bounded decoded image caches (`12` photos / `8` backdrops / `24` stickers in `src/lib/renderer.ts`), unmount-safe 4s Blob URL revocation (`src/hooks/use-share.ts`), `@vercel/analytics/react` pageviews in `src/main.tsx` + privacy-safe aggregate export tracking (`trackBoothExport` & `buildExportAnalyticsMetadata` in `src/lib/analytics.ts`, sending cookieless `keepalive` HTTP events exclusively to PostHog via the exact `/ph/capture` proxy in `vercel.json` / `vite.config.ts` and `VITE_POSTHOG_KEY`/`VITE_POSTHOG_HOST`; offline exports intentionally fail silently without queuing — optional `localStorage` retry queue noted in `docs/roadmap.md`), and root MIT `LICENSE`.
 - **CI/CD, Git Hooks & Core Unit Test Suite:**
   - `.github/workflows/ci.yml`: Parallel GitHub Actions workflow (`lint`, `format`, `typecheck`, `test`, `build`) with Node 24 npm caching and a gated `deploy` job that ships the prebuilt `.vercel/output` artifact to `doombooth.vercel.app` on `main` pushes (`vercel.json` sets `git.deploymentEnabled.main: false` to prevent duplicate deploys).
   - `lefthook.yml` + `scripts/install-git-hooks.mjs`: Parallel `pre-commit` (`oxlint`, `tailwind-lint`, `oxfmt` on staged files) and `pre-push` (`typecheck`, `test`) Git hooks.
@@ -75,16 +75,15 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
 
 ---
 
-## 3. Immediate Next Steps (Pre-Launch & Launch Ops)
+## 3. Public Launch & Follow-up
 
-1. **Google Search Console (Dec 11):**
-   - Verify ownership for `https://doombooth.vercel.app` and submit `https://doombooth.vercel.app/sitemap.xml`.
-2. **Public Launch (Dec 12–13):**
+1. **Google Search Console**
+   - Ownership verified and `https://doombooth.vercel.app/sitemap.xml` submitted, as confirmed on Dec 14.
+2. **Dec 14–15 launch and announcements**
    - All technical checks are **PASSED** (CI & Deploy, Vercel Web Analytics, Incognito Mobile Lighthouse, `opengraph.xyz` & X/Facebook/Telegram OG unfurl, and real iPhone installed PWA QA including `data-ios-standalone` top blur clearance, crisp `/icons/icon-192.png` logo, zero-CLS strip preview & navbar, balanced Studio stage header, 2-finger Suit Up pinch/tilt, Web Audio SFX, PNG/GIF export, and Web Share API).
-   - Ready to share `https://doombooth.vercel.app` publicly ahead of opening weekend (Dec 16–20).
-
----
-
-## 4. Suggested First Prompt for the New Conversation
-
-> `/load-project-context` and read `docs/handoff.md`. Everything is live and verified — let's handle any post-launch polish, new frame/sticker drops, or feedback from users.
+   - The App Builders PH listing is live with the cover, landing page, and Suit Up Studio screenshots.
+   - Facebook group approval confirmed and Threads announcement retried with the vertical Suit Up demo on Dec 15.
+   - Live `booth_export` events verified in PostHog through `/ph/capture`. Download events measure initiated downloads. The browser cannot confirm a file was saved.
+3. **Open source and opening weekend**
+   - Open-source release moved to Dec 15. The landing page links to the MIT-licensed [GitHub repository](https://github.com/nmrisrl11/doombooth) and its fork flow.
+   - Monitor traffic and R2 usage, review launch feedback, and check repeated mobile PNG/GIF exports for memory growth and resource cleanup.

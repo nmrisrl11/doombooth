@@ -1,6 +1,6 @@
 # DOOMBOOTH — Implementation Plan
 
-> Phased build checklist for **Wave 1 (Launch MVP — target Dec 11)** and **Wave 2 (Pre-Showing Polish — target Dec 14–15)**.
+> Phased build checklist for **Wave 1 (Launch MVP)** and **Wave 2 (Pre-Showing Polish)**, both completed ahead of the Dec 14, 2026 public release.
 
 ---
 
@@ -72,7 +72,7 @@
 
 ---
 
-## Wave 2 — Pre-Showing Polish (Dec 12–15)
+## Wave 2 — Pre-Showing Polish
 
 - [x] Expand **Suit Up** standee roster to 8 cinema-grade `1080×1350` transparent WebP standees in `src/themes/doomsday/suit.ts` (**Armored Emerald Cloak**, **Sovereign White Cloak**, **Sanctum Mystic Cloak**, **Coven Crimson Cloak**, **Coven Indigo Cloak**, **Coven Emerald Cloak**, **Vibranium Stealth Armor**, and **Multiverse Flight Suit**).
 - [x] Cinema Ticket Stamp overlay (`IMAX · DEC 16 · ROW / SEAT`, draggable/resizable/rotatable with 1:1 Canvas 2D export).

@@ -2,9 +2,11 @@
 
 **Step into the Incursion.**
 
-DOOMBOOTH is a 100% client-side, Doomsday-inspired browser photobooth built for fast, high-resolution photo strips, vertical stories, and theatrical posters. Snap photos with your camera or upload from your gallery, layer cinematic artwork frames, color grades, and original vector stickers, inspect your flattened full-resolution proof, and export a crisp PNG—all locally in your browser with zero accounts and zero server uploads.
+DOOMBOOTH is a 100% client-side, Doomsday-inspired browser photobooth built for fast, high-resolution photo strips, vertical stories, theatrical posters, and Suit Up standees. Snap photos with your camera or upload from your gallery, then add frames, filters, and original stickers. Inspect your full-resolution proof, export a PNG, or turn a multi-photo layout into a looping GIF. Photo processing stays on your device, with no accounts or photo uploads.
 
 _DOOMBOOTH_ (`/ˈduːm.buːθ/`) pairs opening-weekend **Doomsday** hype with the tactile satisfaction of a classic **photobooth**. Under the hood, all frames, filters, stickers, and palettes live inside a modular `ThemePack` architecture so the core capture, layout, and Canvas 2D export engine stay cleanly separated from theme assets.
+
+[Open DOOMBOOTH](https://doombooth.vercel.app) · [App Builders PH](https://appbuildersph.com/apps/doombooth)
 
 ## Features
 
@@ -37,6 +39,10 @@ _DOOMBOOTH_ (`/ˈduːm.buːθ/`) pairs opening-weekend **Doomsday** hype with th
 - **100% local in your browser:** Camera streams, uploaded photos, canvas compositing, and PNG encoding run strictly on your device using WebRTC and the HTML5 Canvas 2D API. Photos never leave your device, and there are no user accounts, cloud galleries, or backend servers.
 - **Unofficial fan-made project:** DOOMBOOTH is an unofficial fan-made photobooth inspired by _Doomsday_. All frames, backdrops, and SVG stickers are original fan-made artwork. Not affiliated with or endorsed by Marvel Studios or Disney.
 
+## Open source
+
+If you enjoy DOOMBOOTH, [star the project on GitHub](https://github.com/nmrisrl11/doombooth). You can [fork the repo](https://github.com/nmrisrl11/doombooth/fork) to build your own booth or [open an issue](https://github.com/nmrisrl11/doombooth/issues) with feedback. For a new theme, start with the [ThemePack contract](src/themes/types.ts).
+
 ## Run locally
 
 Use Git and Node.js 22+ with npm. Clone the repository and start the Vite development server:
@@ -45,10 +51,15 @@ Use Git and Node.js 22+ with npm. Clone the repository and start the Vite develo
 git clone https://github.com/nmrisrl11/doombooth.git
 cd doombooth
 npm ci
-npm run dev
 ```
 
-Open [localhost:5173](http://localhost:5173) or the address printed by Vite. No API keys or backend services are required.
+Frames, stickers and suits are hosted separately. Create `.env.local` in the project root with this public URL for local development. No API keys are required.
+
+```dotenv
+VITE_R2_ASSETS_URL=https://doombooth-assets.nmrisrl.dev
+```
+
+Run `npm run dev` and open [localhost:5173](http://localhost:5173). For a deployment on another domain, [configure your own asset hosting and CORS](docs/r2-storage.md).
 
 ### Development commands
 

@@ -1,6 +1,7 @@
 import { memo } from "react";
 import { FormatsSection } from "@/components/landing/formats-section";
 import { HeroSection } from "@/components/landing/hero-section";
+import { OpenSourceSection } from "@/components/landing/open-source-section";
 import { StickersPlaygroundSection } from "@/components/landing/stickers-playground-section";
 import type { LayoutId } from "@/themes/types";
 
@@ -20,6 +21,7 @@ export const LandingPage = memo(function LandingPage({
 			<HeroSection onOpenCamera={onOpenCamera} onOpenUpload={onOpenUpload} />
 			<FormatsSection onSelectFormat={onSelectFormat} />
 			<StickersPlaygroundSection onOpenCamera={onOpenCamera} />
+			<OpenSourceSection />
 		</div>
 	);
 });

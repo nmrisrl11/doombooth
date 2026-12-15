@@ -4,16 +4,20 @@
 
 ---
 
+## Shipped for the Dec 14 Public Launch
+
+- Cinema Ticket Stub with editable format, date, row, seat, and screen.
+- Muteable Web Audio countdown and shutter sounds.
+- PWA installation and offline caching.
+- Animated GIF export with Loop and Boomerang modes for multi-photo layouts.
+
 ## Phase 1 — Opening Weekend Polish (Dec 2026)
 
-- Additional community-requested sticker packs (extra comic callouts, custom cinema ticket stub overlay).
-- Custom movie-ticket / seat-number stamp (`IMAX · ROW G · SEAT 12`) for theater-goers.
-- Optional subtle shutter sound effects (muteable).
-- PWA install support & offline caching so the booth works even with weak cinema lobby signal.
+- Additional community-requested sticker packs, including extra comic callouts.
+- Optional offline export-analytics retry queue (buffer failed `booth_export` payloads with ISO timestamps in `localStorage` and flush to `/ph/capture` on `online` / next app open; currently offline exports succeed locally while analytics fail silently by design).
 
 ## Phase 2 — Motion & Reels Export
 
-- Animated GIF / boomerang 4-cut strip export (cycles through the 4 captured frames).
 - Short `9:16` animated glitch/portal intro video export (WebCodecs / MediaRecorder) ready for TikTok & Reels.
 - Optional client-side face-landmark auto-placement for masks and glowing eyes (MediaPipe Face Landmarker).
 
