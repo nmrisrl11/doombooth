@@ -13,9 +13,7 @@ const R2_ASSETS_ORIGIN = RAW_R2_BASE_URL.replace(/\/+$/, "");
  * Local landing assets (`hero-backdrop.webp`, `sample-portrait.webp`) intentionally
  * remain same-origin in `public/images/` for fast LCP.
  */
-const R2_ASSET_TIERS = ["frames", "stickers", "suits"] as const;
-
-export type R2AssetTier = (typeof R2_ASSET_TIERS)[number];
+const R2_ASSET_TIERS: readonly string[] = ["frames", "stickers", "suits"];
 
 const R2_PREFIX = "/images/";
 
@@ -35,7 +33,7 @@ export function getR2AssetKey(path: string): string | null {
 	const slashIndex = relative.indexOf("/");
 	if (slashIndex === -1) return null;
 	const tier = relative.slice(0, slashIndex);
-	if (!(R2_ASSET_TIERS as readonly string[]).includes(tier)) return null;
+	if (!R2_ASSET_TIERS.includes(tier)) return null;
 	return relative;
 }
 

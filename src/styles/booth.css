@@ -1,3 +1,30 @@
+.booth-open-source {
+	display: grid;
+	align-items: center;
+	max-width: 72rem;
+	margin-inline: auto;
+	padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 4vw, 1.5rem);
+	gap: 1.75rem;
+}
+
+.booth-open-source-vote {
+	border-top: 1px solid var(--border);
+	padding-top: 1.75rem;
+}
+
+@media (min-width: 48rem) {
+	.booth-open-source {
+		grid-template-columns: 3fr 2fr;
+		gap: clamp(2rem, 5vw, 4rem);
+	}
+
+	.booth-open-source-vote {
+		border-top: 0;
+		border-left: 1px solid var(--border);
+		padding: 0.75rem 0 0.75rem clamp(2rem, 4vw, 3rem);
+	}
+}
+
 .booth-halftone {
 	background-image: radial-gradient(rgba(203, 213, 225, 0.08) 1px, transparent 1px);
 	background-size: 16px 16px;

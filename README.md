@@ -32,7 +32,7 @@ _DOOMBOOTH_ (`/ˈduːm.buːθ/`) pairs opening-weekend **Doomsday** hype with th
    - **Filters:** Pick from 10 live-previewed cinematic and comic-book color grades.
    - **Stickers:** Browse **Relics**, **Arcane FX**, and **Stamps**; tap to place, drag to move, and use the corner handle to scale and rotate.
    - **Stamp:** Toggle the bottom-plate imprint, type a custom inscription, or pick a quick preset.
-4. **Inspect and export:** Click **Preview & Save** to open the **Final Print Preview** modal, toggle **Inspect 100%** to check details, then click **Download PNG** or **Share** (using the native mobile Web Share API when supported, falling back to direct PNG download).
+4. **Inspect and export:** Click **Preview & Save** to check the full-resolution PNG with **Inspect 100%**. With at least two filled slots, you can also select **Animated GIF** and choose **Loop** or **Boomerang**. Download your file or choose **Share**. If native sharing is unavailable, the file downloads instead.
 
 ## Privacy and fan-made notice
 
@@ -100,7 +100,7 @@ Run `npm run dev` and open [localhost:5173](http://localhost:5173). For a deploy
 | [Cloudflare R2 & Caching](docs/r2-storage.md)      | R2 bucket setup, CORS policy for Canvas 2D export, asset scripts, and SW caching  |
 | [MVP specification](docs/mvp.md)                   | Wave 1 scope, capture/upload flows, asset packs, and acceptance criteria          |
 | [Implementation plan](docs/implementation-plan.md) | Phased build checklist for Wave 1 (Launch MVP) and Wave 2 (Pre-Showing Polish)    |
-| [Post-MVP roadmap](docs/roadmap.md)                | Opening-weekend extras, GIF/Reels export, face landmarks, and multi-theme drops   |
+| [Post-MVP roadmap](docs/roadmap.md)                | Opening-weekend extras, Reels export, face landmarks, and multi-theme drops       |
 | [Session handoff](docs/handoff.md)                 | Active development snapshot, conventions, and immediate next steps                |
 | [References](docs/references.md)                   | Product inspiration and open-source photobooth reference links                    |
 | [Repository instructions](AGENTS.md)               | Architectural invariants and coding guidelines for contributors and coding agents |

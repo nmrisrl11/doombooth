@@ -13,4 +13,5 @@ Step into the Incursion.
 ## Links
 
 - [DOOMBOOTH Web App](https://doombooth.vercel.app/)
-- [Source Repository](https://github.com/nmrisrl11/doombooth)
+- [MIT-licensed source code](https://github.com/nmrisrl11/doombooth)
+- [App Builders PH listing](https://appbuildersph.com/apps/doombooth)

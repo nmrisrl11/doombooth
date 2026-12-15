@@ -85,5 +85,6 @@ All checks pass with **0 errors & 0 warnings** (`npm.cmd run typecheck`, `npm.cm
    - Facebook group approval confirmed and Threads announcement retried with the vertical Suit Up demo on Dec 15.
    - Live `booth_export` events verified in PostHog through `/ph/capture`. Download events measure initiated downloads. The browser cannot confirm a file was saved.
 3. **Open source and opening weekend**
-   - Open-source release moved to Dec 15. The landing page links to the MIT-licensed [GitHub repository](https://github.com/nmrisrl11/doombooth) and its fork flow.
+   - The [GitHub repository](https://github.com/nmrisrl11/doombooth) went public on Dec 15 under MIT. Anonymous access verified.
+   - [Open source section](../src/components/landing/open-source-section.tsx) keeps **Star on GitHub** primary, with a ghost fork link and a separate [App Builders PH upvote](https://appbuildersph.com/apps/doombooth). The layout in [booth.css](../src/styles/booth.css) switches to two columns at 48rem.
    - Monitor traffic and R2 usage, review launch feedback, and check repeated mobile PNG/GIF exports for memory growth and resource cleanup.

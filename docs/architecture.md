@@ -90,7 +90,7 @@ doombooth/
 ├── src/
 │   ├── components/
 │   │   ├── ui/                 # shadcn/ui primitives (Button, Card, Dialog, Tabs, ToggleGroup, Tooltip, etc.)
-│   │   ├── landing/            # Theatrical Hero, interactive 2x2 showcase, comic Formats, draggable Stickers playground
+│   │   ├── landing/            # Hero, sample grid, formats, sticker playground, GitHub and App Builders PH links
 │   │   ├── capture/            # CaptureView orchestrator, CameraStage, UploadDropzone, LayoutSelector, SlotStrip
 │   │   ├── studio/             # StudioView, StickerOverlay, StudioToolDock + panels/, ExportPreviewDialog + ExportInspectorPanel
 │   │   ├── states/             # Comic 404 (NotFoundView), EmptyState, ErrorState, AppErrorBoundary, state primitives
